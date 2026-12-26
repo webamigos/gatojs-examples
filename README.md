@@ -35,6 +35,7 @@ The demo passwords are public. The demo data is only for your own computer: the 
 
 | Example                            | What it shows                                                                                                                                    | Look at first                                                 |
 | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------- |
+| [`minimal`](minimal)               | GatoJS with no modules: one company, English                                                                                                     | `src/gato.config.ts`, `.gato/state.json`                      |
 
 Each folder is a complete project with its own README. It also starts without the scripts of this repository: `npm install`, `npm run dev:local`, and `npm run seed:demo` in a second terminal. That way the app uses port 3000.
 

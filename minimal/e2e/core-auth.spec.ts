@@ -1,0 +1,300 @@
+import { expect, test } from "@playwright/test";
+import { expectDevtoolsAbsentFromBuild } from "./devtools-absence";
+import { E2E_ADMIN } from "./env";
+import {
+  en,
+  ENGLISH_CONFIGURED,
+  escapeRegExp,
+  extractLink,
+  getLastMail,
+  LABELS,
+  localePrefix,
+  setNewPassword,
+  signIn,
+  signInThroughApi,
+  t,
+} from "./helpers";
+
+const EN_PREFIX = localePrefix("en");
+
+const JAN = {
+  name: "John Tester",
+  email: "jan@test.pl",
+  password: "JanPassword123!",
+  newPassword: "JanNewPassword456!",
+};
+
+test.describe.configure({ mode: "serial" });
+
+test.describe("core: AUTH_PUBLIC_SIGNUP=false, MULTI_ORG=false", () => {
+  test("the admin invites John, John sets a password and signs in", async ({
+    page,
+  }) => {
+    await signIn(page, E2E_ADMIN.email, E2E_ADMIN.password);
+
+    await page.goto("/users");
+    await page.getByRole("button", { name: LABELS.inviteUser }).click();
+    const dialog = page.getByRole("dialog");
+    await dialog.getByLabel(LABELS.inviteName).fill(JAN.name);
+    await dialog.getByLabel(LABELS.inviteEmail).fill(JAN.email);
+    await dialog.getByRole("button", { name: LABELS.inviteSubmit }).click();
+    await expect(page.getByText(LABELS.invited)).toBeVisible();
+    await expect(page.getByRole("cell", { name: JAN.email })).toBeVisible();
+
+    await page.goto("/audit-log");
+    const auditRows = page.getByRole("table").getByRole("row");
+    await expect(
+      auditRows.filter({ hasText: t("audit-logs.action-member-invited") }),
+    ).toHaveCount(1);
+    await expect(
+      auditRows.filter({ hasText: t("audit-logs.action-invitation-accepted") }),
+    ).toHaveCount(0);
+
+    const mail = await getLastMail(JAN.email);
+    const link = extractLink(mail, "/api/auth/reset-password/");
+    await page.context().clearCookies();
+    await page.goto(link);
+    await expect(page).toHaveURL(/\/set-password\?token=/);
+    await setNewPassword(page, page.url(), JAN.password);
+
+    await signIn(page, JAN.email, JAN.password);
+    await expect(
+      page.getByText(t("dashboard.welcome", { name: JAN.name })),
+    ).toBeVisible();
+
+    const usersResponse = await page.goto("/users");
+    expect(usersResponse?.status()).toBe(404);
+    await expect(
+      page.getByRole("heading", { name: t("common.notFound.title") }),
+    ).toBeVisible();
+  });
+
+  test("sign-up without an invitation returns 403", async ({
+    request,
+    baseURL,
+  }) => {
+    const response = await request.post("/api/auth/sign-up/email", {
+      headers: { Origin: baseURL! },
+      data: {
+        name: "Intruz",
+        email: "intruz@test.pl",
+        password: "IntruzPassword123!",
+      },
+    });
+    expect(response.status()).toBe(403);
+  });
+
+  test("password reset through forgot-password", async ({ page }) => {
+    await page.goto("/forgot-password");
+    await page.getByLabel(LABELS.email).fill(JAN.email);
+    await page.getByRole("button", { name: LABELS.sendLink }).click();
+    await expect(
+      page.getByText(t("auth.forgot-password-sent", { email: JAN.email })),
+    ).toBeVisible();
+
+    await expect
+      .poll(async () => (await getLastMail(JAN.email)).Subject)
+      .toBe(t("auth.emails.password-reset.subject"));
+    const mail = await getLastMail(JAN.email);
+    await setNewPassword(
+      page,
+      extractLink(mail, "/api/auth/reset-password/"),
+      JAN.newPassword,
+    );
+    await expect(page).toHaveURL(/\/sign-in$/);
+
+    await signIn(page, JAN.email, JAN.newPassword);
+    await expect(
+      page.getByText(t("dashboard.welcome", { name: JAN.name })),
+    ).toBeVisible();
+  });
+
+  test("with magic link off the sign-in card has no sign-in link button", async ({
+    page,
+  }) => {
+    test.skip(
+      process.env.E2E_SERVER_ENTRY !== undefined,
+      "the overlay build turns magic link on",
+    );
+    await page.context().clearCookies();
+    await page.goto("/sign-in");
+
+    await expect(
+      page.getByRole("button", { name: LABELS.signInSubmit }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("button", { name: t("auth.magic-link-submit") }),
+    ).toHaveCount(0);
+  });
+
+  test("with two-factor sign-in off the account page has no section and /two-factor is not found", async ({
+    page,
+    baseURL,
+  }) => {
+    test.skip(
+      process.env.E2E_SERVER_ENTRY !== undefined,
+      "the overlay build turns two-factor sign-in on",
+    );
+    await page.context().clearCookies();
+    const response = await page.goto("/two-factor");
+    expect(response?.status()).toBe(404);
+    await expect(
+      page.getByRole("heading", { name: t("common.notFound.title") }),
+    ).toBeVisible();
+
+    await signInThroughApi(page, baseURL!, JAN.email, JAN.newPassword);
+    await page.goto("/account");
+    await expect(
+      page.getByText(t("auth.change-password-title"), { exact: true }).first(),
+    ).toBeVisible();
+    await page.waitForLoadState("networkidle");
+    await expect(
+      page.getByText(t("auth.two-factor-title"), { exact: true }),
+    ).toHaveCount(0);
+  });
+
+  test("an unknown path shows the localized 404 page with a link home", async ({
+    page,
+  }) => {
+    const response = await page.goto("/does-not-exist");
+    expect(response?.status()).toBe(404);
+    await expect(
+      page.getByRole("heading", { name: t("common.notFound.title") }),
+    ).toBeVisible();
+    await expect(
+      page.getByText(t("common.notFound.description")),
+    ).toBeVisible();
+    const home = page.getByRole("link", {
+      name: t("common.notFound.backHome"),
+    });
+    await expect(home).toHaveAttribute("href", "/");
+    await expect(page.getByText("This page could not be found.")).toHaveCount(
+      0,
+    );
+  });
+
+  test("an unknown path under /en shows the English 404 page with a link home", async ({
+    page,
+  }) => {
+    test.skip(!ENGLISH_CONFIGURED, "en is not configured");
+    const response = await page.goto(`${EN_PREFIX}/does-not-exist`);
+    expect(response?.status()).toBe(404);
+    await expect(
+      page.getByRole("heading", { name: en("common.notFound.title") }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("link", { name: en("common.notFound.backHome") }),
+    ).toHaveAttribute("href", EN_PREFIX || "/");
+  });
+
+  test("the 404 link home leads a signed-out user to the sign-in page", async ({
+    page,
+  }) => {
+    await page.context().clearCookies();
+    await page.goto("/does-not-exist");
+    await page
+      .getByRole("link", { name: t("common.notFound.backHome") })
+      .click();
+    await expect(page).toHaveURL(/\/sign-in$/);
+    await expect(page).not.toHaveURL(/\/en\//);
+    await expect(
+      page.getByRole("button", { name: LABELS.signInSubmit }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: t("common.notFound.title") }),
+    ).toHaveCount(0);
+  });
+
+  test("/en sends a signed-out user to the English sign-in page", async ({
+    page,
+  }) => {
+    test.skip(!ENGLISH_CONFIGURED, "en is not configured");
+    await page.context().clearCookies();
+    const response = await page.goto(EN_PREFIX || "/");
+    expect(response?.status()).toBe(200);
+    await expect(page).toHaveURL(
+      new RegExp(`${escapeRegExp(EN_PREFIX)}/sign-in$`),
+    );
+    await expect(
+      page.getByRole("button", {
+        name: en("auth.sign-in-submit"),
+        exact: true,
+      }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: en("common.notFound.title") }),
+    ).toHaveCount(0);
+  });
+
+  test("the owner sets the organization timezone on /organization and the audit log records it", async ({
+    page,
+    baseURL,
+  }) => {
+    await signInThroughApi(page, baseURL!, E2E_ADMIN.email, E2E_ADMIN.password);
+    await page.goto("/dashboard");
+
+    await page
+      .getByRole("link", { name: t("organizations.nav-settings") })
+      .click();
+    await expect(page).toHaveURL(/\/organization$/);
+    await expect(
+      page.getByRole("heading", {
+        level: 1,
+        name: t("organizations.settings-title"),
+      }),
+    ).toBeVisible();
+
+    await page.getByRole("combobox").first().click();
+    await page.getByRole("option", { name: /Europe\/Warsaw$/ }).click();
+    await page
+      .getByRole("button", { name: t("organizations.timezone-save") })
+      .click();
+    await expect(
+      page.getByText(t("organizations.toast-timezone-saved")),
+    ).toBeVisible();
+
+    await page.reload();
+    await expect(page.getByRole("combobox").first()).toContainText(
+      "Europe/Warsaw",
+    );
+
+    await page.goto("/audit-log");
+    await expect(
+      page
+        .getByRole("table")
+        .getByRole("row")
+        .filter({
+          hasText: t("audit-logs.action-organization-timezone-changed"),
+        }),
+    ).toHaveCount(1);
+  });
+
+  test("a member has no organization settings link and /organization is not found", async ({
+    page,
+    baseURL,
+  }) => {
+    await signInThroughApi(page, baseURL!, JAN.email, JAN.newPassword);
+    await page.goto("/dashboard");
+    await expect(
+      page.getByText(t("dashboard.welcome", { name: JAN.name })),
+    ).toBeVisible();
+
+    await expect(
+      page.getByRole("link", { name: t("organizations.nav-settings") }),
+    ).toHaveCount(0);
+    await expect(page.locator('a[href$="/organization"]')).toHaveCount(0);
+
+    const response = await page.goto("/organization");
+    expect(response?.status()).toBe(404);
+    await expect(
+      page.getByRole("heading", { name: t("common.notFound.title") }),
+    ).toBeVisible();
+  });
+
+  test("the dev console is absent from the production build even with GATO_DEVTOOLS=true", async ({
+    page,
+    baseURL,
+  }) => {
+    await expectDevtoolsAbsentFromBuild(page, baseURL!);
+  });
+});

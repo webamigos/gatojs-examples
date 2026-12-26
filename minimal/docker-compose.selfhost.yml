@@ -1,0 +1,69 @@
+x-app-environment: &app-environment
+  DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env.selfhost}@db:5432/gatojs_example_minimal
+
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env.selfhost}
+      POSTGRES_DB: gatojs_example_minimal
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d gatojs_example_minimal"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  migrate:
+    build: .
+    image: ${APP_IMAGE:-gatojs-example-minimal:local}
+    command: ["node_modules/.bin/prisma", "migrate", "deploy"]
+    env_file: .env.selfhost
+    environment: *app-environment
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+  app:
+    build: .
+    image: ${APP_IMAGE:-gatojs-example-minimal:local}
+    env_file: .env.selfhost
+    environment: *app-environment
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    ports:
+      - "${APP_PORT:-3000}:3000"
+    volumes:
+      - uploads:/app/volumes/uploads
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "wget -q -O /dev/null http://127.0.0.1:3000/api/healthcheck",
+        ]
+      interval: 10s
+      timeout: 5s
+      start_period: 30s
+      retries: 5
+    restart: unless-stopped
+  tools:
+    build:
+      context: .
+      target: builder
+    image: gatojs-example-minimal-tools:local
+    profiles: ["tools"]
+    env_file: .env.selfhost
+    environment: *app-environment
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+  # gato:services:start
+  # gato:services:end
+
+volumes:
+  postgres-data: {}
+  uploads: {}
