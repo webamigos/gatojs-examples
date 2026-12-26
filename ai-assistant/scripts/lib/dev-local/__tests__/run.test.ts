@@ -28,9 +28,11 @@ const makeDeps = (root: string, overrides = {}) => ({
   env: {} as Record<string, string | undefined>,
   isFree: vi.fn(async () => true),
   dockerRunning: vi.fn(async () => true),
+  containersUsing: vi.fn<(path: string) => Promise<string[]>>(async () => []),
   compose: vi.fn<
     (args: string[], env?: Record<string, string>) => Promise<number>
   >(async () => 0),
+  databaseIsEmpty: vi.fn(async () => true),
   schema: vi.fn<(args: string[]) => Promise<number>>(async () => 0),
   start: vi.fn<(children: { name: string }[]) => Promise<number>>(
     async () => 130,
@@ -59,7 +61,9 @@ describe("runDevLocal", () => {
         MAILPIT_SMTP_PORT: "1045",
       }),
     );
-    expect(deps.schema).toHaveBeenCalledWith(["prisma", "db", "push"]);
+    expect(deps.schema.mock.calls).toEqual([
+      [["prisma", "migrate", "dev", "--name", "init"]],
+    ]);
     expect(deps.start.mock.calls[0][0].map((c) => c.name)).toEqual(["app"]);
     expect(code).toBe(130);
     expect(
@@ -152,7 +156,7 @@ describe("runDevLocal", () => {
     const deps = makeDeps(root, { ask: vi.fn(async () => "yes please") });
     const code = await runDevLocal(["--reset"], deps);
     expect(deps.ask).toHaveBeenCalledWith(
-      "Delete the local database and uploads volumes of gato-project-local? [y/N]",
+      "Delete the local data of gato-project-local (postgres, redis, minio and uploads in volumes)? [y/N]",
     );
     expect(code).toBe(1);
     expect(deps.compose).not.toHaveBeenCalled();
@@ -220,18 +224,22 @@ describe("runDevLocal start flow", () => {
     return root;
   };
 
-  it("pushes the schema when prisma/migrations is missing", async () => {
+  it("creates the first migration when prisma/migrations is missing", async () => {
     const deps = makeDeps(rootWith({ noDir: true }));
     await runDevLocal([], deps);
-    expect(deps.schema).toHaveBeenCalledWith(["prisma", "db", "push"]);
+    expect(deps.schema.mock.calls).toEqual([
+      [["prisma", "migrate", "dev", "--name", "init"]],
+    ]);
   });
 
-  it("pushes the schema when prisma/migrations holds only files", async () => {
+  it("creates the first migration when prisma/migrations holds only files", async () => {
     const deps = makeDeps(
-      rootWith({ files: ["migration_lock.toml", ".gitkeep"] }),
+      rootWith({ files: ["migration_lock.toml", ".gitignore"] }),
     );
     await runDevLocal([], deps);
-    expect(deps.schema).toHaveBeenCalledWith(["prisma", "db", "push"]);
+    expect(deps.schema.mock.calls).toEqual([
+      [["prisma", "migrate", "dev", "--name", "init"]],
+    ]);
   });
 
   it("deploys migrations when a subfolder sits next to files", async () => {
@@ -479,7 +487,7 @@ describe("runDevLocal with the project's Compose project", () => {
     const deps = makeDeps(rootWithEnv(reusedEnv), { slug: "acme" });
     await runDevLocal(["--reset"], deps);
     expect(deps.ask).toHaveBeenCalledWith(
-      "Delete the local database and uploads volumes of acme-x1y2z3? [y/N]",
+      "Delete the local data of acme-x1y2z3 (postgres, redis, minio and uploads in volumes)? [y/N]",
     );
   });
 

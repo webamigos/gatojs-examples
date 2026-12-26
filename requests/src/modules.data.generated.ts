@@ -9,6 +9,7 @@ import organizationsModule from "@/features/organizations/module";
 import usersModule from "@/features/users/module";
 import auditLogsModule from "@/features/audit-logs/module";
 import numberingModule from "@/features/numbering/module";
+import workflowsModule from "@/features/workflows/module";
 import requestsModule from "@/features/requests/module";
 
-export const modules = applyGatoConfig([accountModule, authModule, dashboardModule, devtoolsModule, organizationsModule, usersModule, auditLogsModule, numberingModule, requestsModule], gatoConfig);
+export const modules = applyGatoConfig([accountModule, authModule, dashboardModule, devtoolsModule, organizationsModule, usersModule, auditLogsModule, numberingModule, workflowsModule, requestsModule], gatoConfig);

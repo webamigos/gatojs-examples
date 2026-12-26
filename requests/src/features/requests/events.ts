@@ -1,10 +1,8 @@
 import { z } from "zod";
+import { statusTransitionEvent } from "@/features/workflows/contracts/transition.schemas";
 import { defineEvents } from "@/shared/lib/events";
 
 export const events = defineEvents({
   "requests.created": z.object({ requestId: z.string() }),
-  "requests.decided": z.object({
-    requestId: z.string(),
-    decision: z.enum(["APPROVED", "REJECTED"]),
-  }),
+  "requests.request-transitioned": statusTransitionEvent,
 });

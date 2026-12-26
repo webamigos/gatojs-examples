@@ -7,7 +7,7 @@ import { containsText } from "@/shared/lib/list/search-text";
 import { prisma } from "@/shared/lib/prisma";
 import type { PaginatedResult } from "@/shared/types/common";
 import { readRequestListFilters } from "../../contracts/request-list.schemas";
-import type { RequestRow } from "../../contracts/request.types";
+import type { RequestWithAuthor } from "../../contracts/request.types";
 
 function searchWhere(
   search: string | undefined,
@@ -21,13 +21,13 @@ function searchWhere(
 
 export async function listRequestsQuery(
   input: unknown,
-): Promise<PaginatedResult<RequestRow>> {
+): Promise<PaginatedResult<RequestWithAuthor>> {
   const { organizationId } = await requireModuleAccess("requests");
   const { page, pageSize, search, sortBy, sortDir } =
     readRequestListFilters(input);
   const where = { organizationId, ...searchWhere(search) };
 
-  const result = await loadPage({
+  return loadPage({
     page,
     pageSize,
     groups: [
@@ -42,24 +42,9 @@ export async function listRequestsQuery(
               { createdAt: "desc" },
               { id: "asc" },
             ],
-            select: {
-              id: true,
-              number: true,
-              title: true,
-              amountCents: true,
-              status: true,
-              createdAt: true,
-              createdBy: { select: { name: true } },
-            },
+            include: { createdBy: { select: { name: true } } },
           }),
       },
     ],
   });
-  return {
-    ...result,
-    items: result.items.map(({ createdBy, ...request }) => ({
-      ...request,
-      authorName: createdBy?.name ?? null,
-    })),
-  };
 }

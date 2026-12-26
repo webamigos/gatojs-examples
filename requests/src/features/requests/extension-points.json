@@ -1,6 +1,6 @@
 {
   "stability": "experimental",
-  "description": "Purchase requests with document numbers and approval",
+  "description": "Purchase requests with document numbers and an approval workflow",
   "nav": {
     "requests.home": {
       "stability": "experimental",
@@ -11,6 +11,10 @@
     "requests.decide": {
       "stability": "experimental",
       "description": "Approve or reject a purchase request"
+    },
+    "requests.reopen": {
+      "stability": "experimental",
+      "description": "Reopen an approved or rejected purchase request"
     }
   },
   "commands": {
@@ -18,9 +22,9 @@
       "stability": "experimental",
       "description": "Create a purchase request with the next number"
     },
-    "requests.decide": {
+    "requests.transition": {
       "stability": "experimental",
-      "description": "Approve or reject a pending purchase request"
+      "description": "Change the status of a purchase request"
     }
   },
   "events": {
@@ -28,9 +32,9 @@
       "stability": "experimental",
       "description": "A purchase request was saved with its number"
     },
-    "requests.decided": {
+    "requests.request-transitioned": {
       "stability": "experimental",
-      "description": "A purchase request was approved or rejected"
+      "description": "The status of a purchase request changed"
     }
   }
 }

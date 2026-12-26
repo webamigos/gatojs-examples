@@ -5,9 +5,10 @@ import { confirmReset, parseArgs } from "./args";
 import { composeProjectName } from "./compose-project";
 import { planDevProcesses } from "./dev-processes-plan";
 import { prepareEnv, writeComposeProjectName } from "./env-file";
+import { emptyFolders, localDataFolders } from "./local-data";
 import { composePorts, pickPorts } from "./ports";
 import { devProcessProblems } from "./processes";
-import { schemaCommand } from "./schema";
+import { schemaPlan } from "./schema";
 import {
   hasWorker,
   installedModules,
@@ -36,7 +37,9 @@ export type DevLocalDeps = {
   env: Record<string, string | undefined>;
   isFree: (port: number) => Promise<boolean>;
   dockerRunning: () => Promise<boolean>;
+  containersUsing: (path: string) => Promise<string[]>;
   compose: (args: string[], env?: Record<string, string>) => Promise<number>;
+  databaseIsEmpty: () => Promise<boolean>;
   schema: (args: string[]) => Promise<number>;
   loadConfig: () => Promise<GatoConfig>;
   start: (children: Child[]) => Promise<number>;
@@ -48,8 +51,18 @@ export type DevLocalDeps = {
 const DOCKER_NOT_RUNNING =
   "Docker is not running: start Docker and run the command again.";
 
+const CONTAINER_ROOT = "/project";
+
+// WHY: `find` would also delete the files of a folder mounted inside the data,
+// and those can live outside the project.
+const EMPTY_FOLDERS_SCRIPT = `if grep " ${CONTAINER_ROOT}/volumes/" /proc/self/mountinfo; then echo "Another folder is mounted inside the local data: unmount it first." >&2; exit 1; fi; find "$@" -mindepth 1 -delete`;
+
 const COMPOSE_FAILURE =
   "docker compose up failed (see its output above). If a port is busy, change DB_PORT, MAILPIT_UI_PORT, MAILPIT_SMTP_PORT or REDIS_PORT in .env.";
+
+const SCHEMA_FAILURE = "Applying the database schema failed";
+
+const DEPLOY_FAILURE = `${SCHEMA_FAILURE}. If Prisma printed P3005, this database was made without migrations. To keep the data, mark each migration whose tables already exist: npx prisma migrate resolve --applied <name>. To start again with an empty database: npm run dev:local -- --reset.`;
 
 function readEnvFile(root: string): Record<string, string> {
   const source = [".env", ".env.example"]
@@ -89,6 +102,23 @@ async function loadDevProcesses(
   return config.dev?.processes ?? [];
 }
 
+async function applySchema(deps: DevLocalDeps): Promise<boolean> {
+  const migrations = listMigrations(deps.root);
+  const { command, note } = await schemaPlan({
+    migrations,
+    isGatoRepository: existsSync(join(deps.root, "gato/gato.json")),
+    databaseIsEmpty: deps.databaseIsEmpty,
+  });
+  if ((await deps.schema(command)) !== 0) {
+    deps.error(migrations.length > 0 ? DEPLOY_FAILURE : SCHEMA_FAILURE);
+    return false;
+  }
+  if (note !== null) {
+    deps.log(note);
+  }
+  return true;
+}
+
 async function up(deps: DevLocalDeps, project: string): Promise<number> {
   const processes = await loadDevProcesses(deps);
   if (!(await deps.dockerRunning())) {
@@ -122,11 +152,7 @@ async function up(deps: DevLocalDeps, project: string): Promise<number> {
     return 1;
   }
 
-  const schemaCode = await deps.schema(
-    schemaCommand(listMigrations(deps.root)),
-  );
-  if (schemaCode !== 0) {
-    deps.error("Applying the database schema failed");
+  if (!(await applySchema(deps))) {
     return 1;
   }
 
@@ -167,20 +193,83 @@ async function up(deps: DevLocalDeps, project: string): Promise<number> {
   return deps.start([...children, ...planned.children]);
 }
 
+async function refuseFoldersInUse(
+  deps: DevLocalDeps,
+  folders: string[],
+): Promise<void> {
+  for (const folder of folders) {
+    const names = await deps.containersUsing(join(deps.root, folder));
+    if (names.length > 0) {
+      throw new Error(
+        `${folder} is used by a running container (${names.join(", ")}). Stop it and run the command again.`,
+      );
+    }
+  }
+}
+
+// WHY: the paths do not come from the mounts of `db`, which a project may have
+// moved. The whole project is mounted, so a link that replaces `volumes`
+// resolves inside the container and never reaches the host.
+function emptyFoldersInContainer(
+  deps: DevLocalDeps,
+  project: string,
+  folders: string[],
+): Promise<number> {
+  return deps.compose([
+    ...["-p", project, "run", "--rm", "--no-deps", "-T"],
+    ...["--user", "0:0", "--entrypoint", "sh"],
+    ...["-v", `${deps.root}:${CONTAINER_ROOT}`, "db"],
+    ...["-c", EMPTY_FOLDERS_SCRIPT, "sh"],
+    ...folders.map((folder) => `${CONTAINER_ROOT}/${folder}`),
+  ]);
+}
+
+async function deleteLocalData(
+  deps: DevLocalDeps,
+  project: string,
+  folders: string[],
+): Promise<number> {
+  const names = folders.join(", ");
+  const deleted = `Deleted the local data in ${names}.`;
+  if ((await emptyFolders(deps.root, folders)) === "emptied") {
+    deps.log(deleted);
+    return 0;
+  }
+  const deleteCode = await emptyFoldersInContainer(deps, project, folders);
+  const downCode = await deps.compose(["-p", project, "down"]);
+  if (deleteCode !== 0) {
+    deps.error(
+      `Deleting the local data failed (see the output above). Delete the contents of ${names} yourself.`,
+    );
+    return 1;
+  }
+  deps.log(deleted);
+  return downCode;
+}
+
 async function reset(
   deps: DevLocalDeps,
   project: string,
   yes: boolean,
 ): Promise<number> {
+  // WHY: called twice: here a link is refused before anything happens, and after
+  // Compose is down it is refused again, as a folder may have changed meanwhile.
+  localDataFolders(deps.root);
   if (!yes) {
     const answer = await deps.ask(
-      `Delete the local database and uploads volumes of ${project}? [y/N]`,
+      `Delete the local data of ${project} (postgres, redis, minio and uploads in volumes)? [y/N]`,
     );
     if (!confirmReset(answer)) {
       return 1;
     }
   }
-  return deps.compose(["-p", project, "down", "-v"]);
+  const downCode = await deps.compose(["-p", project, "down", "-v"]);
+  if (downCode !== 0) {
+    return downCode;
+  }
+  const folders = localDataFolders(deps.root);
+  await refuseFoldersInUse(deps, folders);
+  return folders.length === 0 ? 0 : deleteLocalData(deps, project, folders);
 }
 
 export async function runDevLocal(

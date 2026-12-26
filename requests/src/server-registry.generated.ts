@@ -13,6 +13,7 @@ import organizationsModule from "@/features/organizations/module";
 import usersModule from "@/features/users/module";
 import auditLogsModule from "@/features/audit-logs/module";
 import numberingModule from "@/features/numbering/module";
+import workflowsModule from "@/features/workflows/module";
 import requestsModule from "@/features/requests/module";
 import { envSchema as devtoolsEnvSchema } from "@/features/devtools/env";
 import { auditSink as auditLogsAuditSink } from "@/features/audit-logs/audit-sink";
@@ -30,7 +31,7 @@ export const auditSinks = enabledEntries([{ module: "audit-logs", value: auditLo
 export const logSinks: never[] = [];
 export const moduleEvents = [{ module: "requests", value: requestsEvents }];
 export const moduleSubscribers = enabledModuleEntries([{ module: "organizations", value: organizationsSubscribers }, { module: "users", value: usersSubscribers }, { module: "audit-logs", value: auditLogsSubscribers }], gatoConfig);
-export const moduleCommandHooks = commandHookRegistry({ modules: [accountModule, authModule, dashboardModule, devtoolsModule, organizationsModule, usersModule, auditLogsModule, numberingModule, requestsModule], hooks: [] }, gatoConfig);
+export const moduleCommandHooks = commandHookRegistry({ modules: [accountModule, authModule, dashboardModule, devtoolsModule, organizationsModule, usersModule, auditLogsModule, numberingModule, workflowsModule, requestsModule], hooks: [] }, gatoConfig);
 export const moduleSetups: never[] = [];
 export const moduleJobs = [{ module: "audit-logs", value: auditLogsJobs }];
 export const moduleSchedules = [{ module: "audit-logs", value: auditLogsSchedules }];
@@ -55,6 +56,7 @@ export const moduleMessages: Record<MessageLocale, MessageLoader[]> = {
     { module: "users", value: { key: "users", load: () => import("@/features/users/i18n/en.json").then((m) => m.default) } },
     { module: "audit-logs", value: { key: "audit-logs", load: () => import("@/features/audit-logs/i18n/en.json").then((m) => m.default) } },
     { module: "numbering", value: { key: "numbering", load: () => import("@/features/numbering/i18n/en.json").then((m) => m.default) } },
+    { module: "workflows", value: { key: "workflows", load: () => import("@/features/workflows/i18n/en.json").then((m) => m.default) } },
     { module: "requests", value: { key: "requests", load: () => import("@/features/requests/i18n/en.json").then((m) => m.default) } },
   ], gatoConfig),
   pl: enabledEntries<MessageLoader>([
@@ -66,8 +68,9 @@ export const moduleMessages: Record<MessageLocale, MessageLoader[]> = {
     { module: "users", value: { key: "users", load: () => import("@/features/users/i18n/pl.json").then((m) => m.default) } },
     { module: "audit-logs", value: { key: "audit-logs", load: () => import("@/features/audit-logs/i18n/pl.json").then((m) => m.default) } },
     { module: "numbering", value: { key: "numbering", load: () => import("@/features/numbering/i18n/pl.json").then((m) => m.default) } },
+    { module: "workflows", value: { key: "workflows", load: () => import("@/features/workflows/i18n/pl.json").then((m) => m.default) } },
   ], gatoConfig),
 };
-export const messageNamespaces = ["account", "auth", "dashboard", "devtools", "organizations", "users", "audit-logs", "numbering", "requests"] as const;
+export const messageNamespaces = ["account", "auth", "dashboard", "devtools", "organizations", "users", "audit-logs", "numbering", "workflows", "requests"] as const;
 export const projectMessageOverrides = null;
 export const env = createEnv(moduleEnvSchemas, { mailTransports: mailTransportDescriptors });

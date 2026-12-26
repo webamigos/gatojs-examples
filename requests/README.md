@@ -1,6 +1,6 @@
 # Purchase Requests
 
-An internal tool with one feature of its own: purchase requests. People ask for something, and an admin approves or rejects it. Each request gets a number such as `PR/12/01/2027`. Modules: `numbering` and `audit-logs`.
+An internal tool with one feature of its own: purchase requests. People ask for something, and an admin approves or rejects it. Each request gets a number such as `PR/12/01/2027` and keeps a history of its statuses. Modules: `workflows`, `numbering` and `audit-logs`.
 
 ## Start this example
 
@@ -18,23 +18,31 @@ npm run dev:local
 npm run seed:demo   # in a second terminal, when the app runs
 ```
 
-Accounts (local only, password `demo-password`): `admin@example.com`, `anna@example.com` (admin of Acme, approves requests), `basia@example.com` (member of Acme, only creates requests).
+Accounts (local only, password `demo-password`): `admin@example.com`, `anna@example.com` (admin of Acme, approves requests of other people), `basia@example.com` (member of Acme, only creates requests).
 
 ## What to look at
 
 - Sign in as `basia@example.com`, open **Requests** and add one.
-- Sign in as `anna@example.com` and approve it. Then open **Audit log**.
-- The feature was started with `npx gato new feature requests`. Everything it owns is in `src/features/requests/`, one page and one Prisma file.
+- Sign in as `anna@example.com` and choose **Change status** → **Approve**. **Reject** asks for a reason.
+- Changed your mind? **Reopen** makes the request wait again, also with a reason.
+- Click the number of a request to see its history: who changed the status, when and why. Then open **Audit log**.
+- Look at the request that Anna wrote. She does not see **Approve** there, because nobody approves their own request. `admin@example.com` does.
+- The feature was started with `npx gato new feature requests`. Everything it owns is in `src/features/requests/`, two pages and one Prisma file.
+- The statuses come from the module `workflows` (`npx gato add workflows`): the feature only describes them in `request-workflow.ts`.
 
-| File                                       | What it does                                                          |
-| ------------------------------------------ | --------------------------------------------------------------------- |
-| `src/features/requests/module.ts`          | Menu entry, permission, commands and audit actions                    |
-| `src/features/requests/request-numbers.ts` | The format of the numbers                                             |
-| `src/features/requests/services/commands/` | Create a request; approve or reject it                                |
-| `src/features/requests/services/queries/`  | The list with search, sorting and pages                               |
-| `src/features/requests/__tests__/`         | Unit and integration tests, also for the border between organizations |
-| `prisma/schema/requests.prisma`            | The table                                                             |
-| `projectModules` in `.gato/state.json`     | How GatoJS knows the feature                                          |
+| File                                             | What it does                                                                 |
+| ------------------------------------------------ | ---------------------------------------------------------------------------- |
+| `src/features/requests/module.ts`                | Menu entry, permissions, commands and audit action                           |
+| `src/features/requests/request-workflow.ts`      | The statuses, who may change them, when a reason is needed                   |
+| `src/features/requests/request-numbers.ts`       | The format of the numbers                                                    |
+| `src/features/requests/services/commands/`       | Create a request; change its status                                          |
+| `src/features/requests/services/queries/`        | One request; the list with search, sorting and pages                         |
+| `src/features/requests/services/request-rows.ts` | The status and the possible actions of each request for the signed-in person |
+| `src/app/[locale]/(app)/requests/[id]/page.tsx`  | The page of one request with its history                                     |
+| `src/features/requests/__tests__/`               | Unit and integration tests, also for the border between organizations        |
+| `scripts/lib/demo-requests.ts`                   | The demo requests with their history                                         |
+| `prisma/schema/requests.prisma`                  | The table                                                                    |
+| `projectModules` in `.gato/state.json`           | How GatoJS knows the feature                                                 |
 
 The rest of this file is the README of every GatoJS project.
 

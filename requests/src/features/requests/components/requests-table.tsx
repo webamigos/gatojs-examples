@@ -4,6 +4,8 @@ import { useMemo } from "react";
 import { useTranslations } from "next-intl";
 import { Card, CardContent } from "@/components/ui/card";
 import { DataTable } from "@/components/ui/data-table";
+import { DataTableColumnVisibility } from "@/components/ui/data-table-column-visibility";
+import { useColumnVisibility } from "@/components/ui/use-column-visibility";
 import { ListPagination } from "@/shared/components/list/list-pagination";
 import { ListRegion } from "@/shared/components/list/list-region";
 import { SearchField } from "@/shared/components/list/search-field";
@@ -17,21 +19,15 @@ import { buildRequestColumns } from "./request-columns";
 interface RequestsTableProps {
   result: PaginatedResult<RequestRow>;
   filters: RequestListFilters;
-  canDecide: boolean;
 }
 
-export function RequestsTable({
-  result,
-  filters,
-  canDecide,
-}: RequestsTableProps) {
+export function RequestsTable({ result, filters }: RequestsTableProps) {
   const t = useTranslations("requests");
   const { update, isPending } = useListUrlParams("/requests");
   const { sorting, onSortingChange } = useListSorting(filters, update);
-  const columns = useMemo(
-    () => buildRequestColumns(t, canDecide),
-    [t, canDecide],
-  );
+  const [columnVisibility, setColumnVisibility] =
+    useColumnVisibility("requests");
+  const columns = useMemo(() => buildRequestColumns(t), [t]);
 
   if (result.totalItems === 0 && filters.search === undefined) {
     return <p className="text-sm text-muted-foreground">{t("empty")}</p>;
@@ -39,7 +35,18 @@ export function RequestsTable({
 
   return (
     <div className="space-y-4">
-      <SearchField label={t("search")} value={filters.search} update={update} />
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <SearchField
+          label={t("search")}
+          value={filters.search}
+          update={update}
+        />
+        <DataTableColumnVisibility
+          columns={columns}
+          visibility={columnVisibility}
+          onVisibilityChange={setColumnVisibility}
+        />
+      </div>
       <ListRegion label={t("title")} isPending={isPending}>
         <Card className="py-0">
           <CardContent className="p-0">
@@ -51,6 +58,8 @@ export function RequestsTable({
               sorting={sorting}
               onSortingChange={onSortingChange}
               enableMultiSort={false}
+              columnVisibility={columnVisibility}
+              onColumnVisibilityChange={setColumnVisibility}
             />
           </CardContent>
         </Card>

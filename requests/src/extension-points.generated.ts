@@ -19,8 +19,9 @@ export const extensionPoints = {
     { key: "devtools", module: "devtools", stability: "experimental", description: "Development-only console showing commands, events, queries and requests of the running app" },
     { key: "numbering", module: "numbering", stability: "experimental", description: "Document numbers in a set format, with a counter per organization, key and period" },
     { key: "organizations", module: "organizations", stability: "stable", description: "Organizations, memberships, invitation acceptance and the no-organization page; accept, reject and get invitation hooks may see a link value as the id" },
-    { key: "requests", module: "requests", stability: "experimental", description: "Purchase requests with document numbers and approval" },
+    { key: "requests", module: "requests", stability: "experimental", description: "Purchase requests with document numbers and an approval workflow" },
     { key: "users", module: "users", stability: "stable", description: "Users page: user list, invitations, roles, impersonation. A module's auth.ts before hook runs after the impersonation check: never widen an approved request" },
+    { key: "workflows", module: "workflows", stability: "experimental", description: "Statuses and transitions of a record, described in code, with a history of every change" },
   ],
   navItems: [
     { key: "account.home", module: "account", stability: "stable", description: "Account link in the sidebar" },
@@ -73,7 +74,7 @@ export const extensionPoints = {
     { key: "organizations.member-role-changed", module: "organizations", stability: "stable", description: "The organization role of a member changed", webhook: true },
     { key: "organizations.timezone-changed", module: "organizations", stability: "stable", description: "The organization timezone changed; previous and timezone are the stored values, null meaning the app default", webhook: true },
     { key: "requests.created", module: "requests", stability: "experimental", description: "A purchase request was saved with its number" },
-    { key: "requests.decided", module: "requests", stability: "experimental", description: "A purchase request was approved or rejected" },
+    { key: "requests.request-transitioned", module: "requests", stability: "experimental", description: "The status of a purchase request changed" },
     { key: "users.banned", module: "users", stability: "stable", description: "A user account was suspended, with the reason and the expiry (null when indefinite); user-scoped: organizationId is null; actorUserId is the admin" },
     { key: "users.impersonation-started", module: "users", stability: "stable", description: "An admin or superadmin started impersonating a user, with the reason and the session expiry" },
     { key: "users.impersonation-stopped", module: "users", stability: "stable", description: "The impersonator ended an impersonation session, with its duration in seconds" },
@@ -93,7 +94,7 @@ export const extensionPoints = {
     { key: "organizations.resend-invitation", module: "organizations", stability: "experimental", description: "Resend a pending or expired invitation; emits users.invitation-resent; before hooks run before its role is checked, so also for a person who is then refused" },
     { key: "organizations.update-timezone", module: "organizations", stability: "stable", description: "Change the organization timezone (null = the app default); emits organizations.timezone-changed" },
     { key: "requests.create", module: "requests", stability: "experimental", description: "Create a purchase request with the next number" },
-    { key: "requests.decide", module: "requests", stability: "experimental", description: "Approve or reject a pending purchase request" },
+    { key: "requests.transition", module: "requests", stability: "experimental", description: "Change the status of a purchase request" },
     { key: "users.ban", module: "users", stability: "stable", description: "Suspend a user account for a preset time or indefinitely and end its sessions" },
     { key: "users.invite", module: "users", stability: "stable", description: "Invite a user by email to the organization with a role; the name limits are checked again after module hooks" },
     { key: "users.remove", module: "users", stability: "stable", description: "Remove a user account; refused for the last active administrator and the only owner of an organization" },
@@ -126,6 +127,7 @@ export const extensionPoints = {
     { key: "organizations.manage-settings", module: "organizations", stability: "stable", description: "Change organization settings such as the timezone (default: owner, admin)" },
     { key: "organizations.view-members", module: "organizations", stability: "experimental", description: "List the members with their names and roles through the tool organizations.list-members (default: owner, admin)" },
     { key: "requests.decide", module: "requests", stability: "experimental", description: "Approve or reject a purchase request" },
+    { key: "requests.reopen", module: "requests", stability: "experimental", description: "Reopen an approved or rejected purchase request" },
   ],
   jobs: [
     { key: "audit-logs.prune", module: "audit-logs", stability: "stable", description: "Deletes an organization's audit log entries older than the configured number of days" },
@@ -159,13 +161,13 @@ export const extensionPoints = {
   ],
 } as const satisfies Record<string, readonly ExtensionPoint[]>;
 
-export type ModuleKey = "account" | "audit-logs" | "auth" | "dashboard" | "devtools" | "numbering" | "organizations" | "requests" | "users";
+export type ModuleKey = "account" | "audit-logs" | "auth" | "dashboard" | "devtools" | "numbering" | "organizations" | "requests" | "users" | "workflows";
 export type NavItemId = "account.home" | "audit-logs.list" | "dashboard.home" | "organizations.settings" | "requests.home" | "users.list";
 export type SlotId = "account.sections" | "app.header.actions" | "app.root" | "app.sidebar.footer" | "app.user-menu" | "auth.footer" | "auth.forgot-password.footer" | "auth.forgot-password.header" | "auth.methods" | "auth.reset-password.footer" | "auth.reset-password.header" | "auth.sign-in.footer" | "auth.sign-in.header" | "auth.sign-up.footer" | "auth.sign-up.header" | "dashboard.sections" | "organizations.settings.sections" | "users.table.columns" | "users.table.row-actions";
 export type ComponentHandle = "auth.forgot-password-form" | "auth.reset-password-form" | "auth.sign-in-form" | "auth.sign-up-form" | "users.invite-dialog";
-export type EventName = "account.backup-code-used" | "account.backup-codes-regenerated" | "account.password-changed" | "account.profile-updated" | "account.two-factor-disabled" | "account.two-factor-enabled" | "auth.signed-up" | "organizations.created" | "organizations.deleted" | "organizations.member-added" | "organizations.member-removed" | "organizations.member-role-changed" | "organizations.timezone-changed" | "requests.created" | "requests.decided" | "users.banned" | "users.impersonation-started" | "users.impersonation-stopped" | "users.invitation-accepted" | "users.invitation-canceled" | "users.invitation-resent" | "users.invited" | "users.password-reset-sent" | "users.removed" | "users.role-changed" | "users.sessions-revoked" | "users.two-factor-reset" | "users.unbanned";
-export type CommandKey = "account.update-name" | "organizations.resend-invitation" | "organizations.update-timezone" | "requests.create" | "requests.decide" | "users.ban" | "users.invite" | "users.remove" | "users.reset-two-factor" | "users.revoke-sessions" | "users.send-password-reset" | "users.set-organization-role" | "users.set-role" | "users.start-impersonation" | "users.unban";
-export type PermissionKey = "organizations.manage-settings" | "organizations.view-members" | "requests.decide";
+export type EventName = "account.backup-code-used" | "account.backup-codes-regenerated" | "account.password-changed" | "account.profile-updated" | "account.two-factor-disabled" | "account.two-factor-enabled" | "auth.signed-up" | "organizations.created" | "organizations.deleted" | "organizations.member-added" | "organizations.member-removed" | "organizations.member-role-changed" | "organizations.timezone-changed" | "requests.created" | "requests.request-transitioned" | "users.banned" | "users.impersonation-started" | "users.impersonation-stopped" | "users.invitation-accepted" | "users.invitation-canceled" | "users.invitation-resent" | "users.invited" | "users.password-reset-sent" | "users.removed" | "users.role-changed" | "users.sessions-revoked" | "users.two-factor-reset" | "users.unbanned";
+export type CommandKey = "account.update-name" | "organizations.resend-invitation" | "organizations.update-timezone" | "requests.create" | "requests.transition" | "users.ban" | "users.invite" | "users.remove" | "users.reset-two-factor" | "users.revoke-sessions" | "users.send-password-reset" | "users.set-organization-role" | "users.set-role" | "users.start-impersonation" | "users.unban";
+export type PermissionKey = "organizations.manage-settings" | "organizations.view-members" | "requests.decide" | "requests.reopen";
 export type JobName = "audit-logs.prune" | "audit-logs.prune-accounts" | "audit-logs.prune-dispatch";
 export type ScheduleId = "audit-logs.prune-daily";
 export type MailPoint = "mail.send" | "mail.transport";

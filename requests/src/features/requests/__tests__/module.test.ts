@@ -6,9 +6,13 @@ describe("the requests module", () => {
     expect(requestsModule.roles).toEqual(["owner", "admin", "member"]);
   });
 
-  it("lets owners and admins decide by default, not members", () => {
-    expect(requestsModule.permissions).toMatchObject({
-      "requests.decide": { defaultRoles: ["owner", "admin"] },
-    });
-  });
+  it.each(["requests.decide", "requests.reopen"])(
+    "gives %s to owners and admins by default, not to members",
+    (permission) => {
+      expect(requestsModule.permissions).toHaveProperty(
+        [permission, "defaultRoles"],
+        ["owner", "admin"],
+      );
+    },
+  );
 });

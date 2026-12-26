@@ -8,6 +8,7 @@ import {
   createUser,
   resetDatabase,
 } from "@/test/integration/database";
+import { createRequestCommand } from "../services/commands/create-request-command";
 
 type GetSession = typeof auth.api.getSession;
 
@@ -66,6 +67,18 @@ export async function signInAs(
   });
 }
 
+export function signOut(): void {
+  setSession(null);
+}
+
+export async function createdId(
+  title: string,
+  amount = "120",
+): Promise<string> {
+  const result = await createRequestCommand({ title, amount });
+  return result.data?.id ?? "";
+}
+
 export async function savedRequests(organizationId: string) {
   return withoutTenantScope("test assertion", () =>
     prisma.purchaseRequest.findMany({
@@ -78,6 +91,22 @@ export async function savedRequests(organizationId: string) {
         createdById: true,
       },
       orderBy: { createdAt: "asc" },
+    }),
+  );
+}
+
+export async function historyOf(requestId: string) {
+  return withoutTenantScope("test assertion", () =>
+    prisma.statusChange.findMany({
+      where: { recordId: requestId },
+      select: {
+        transition: true,
+        fromStatus: true,
+        toStatus: true,
+        reason: true,
+        actorUserId: true,
+      },
+      orderBy: [{ createdAt: "asc" }, { id: "asc" }],
     }),
   );
 }
