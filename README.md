@@ -17,7 +17,7 @@ cd gatojs-examples
 npm start minimal
 ```
 
-`npm start` without a name shows a list. The first start installs the packages and takes a minute or two. Later starts take less than half a minute.
+`npm start` without a name shows a list. The first start installs the packages and takes a minute or two. Later starts take about half a minute.
 
 At the end the command prints the address of the app, the e-mails of the demo accounts and their password. `Ctrl+C` stops the app and its containers. The data stays for the next start.
 
