@@ -1,0 +1,24 @@
+enum PurchaseRequestStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model PurchaseRequest {
+  id             String                @id @default(uuid(7)) @db.Uuid
+  organizationId String                @map("organization_id") @db.Uuid
+  createdById    String?               @map("created_by_id") @db.Uuid
+  number         String
+  title          String
+  amountCents    Int                   @map("amount_cents")
+  status         PurchaseRequestStatus @default(PENDING)
+  createdAt      DateTime              @default(now()) @map("created_at") @db.Timestamptz
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  createdBy    User?        @relation(fields: [createdById], references: [id], onDelete: SetNull)
+
+  @@unique([organizationId, number])
+  @@index([organizationId, createdAt])
+  @@index([createdById])
+  @@map("purchase_requests")
+}

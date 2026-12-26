@@ -1,0 +1,96 @@
+import { vi } from "vitest";
+import { auth } from "@/shared/lib/auth";
+import { prisma } from "@/shared/lib/prisma";
+import { withoutTenantScope } from "@/shared/lib/tenant-scope";
+import {
+  createOrganization,
+  createSession,
+  createUser,
+  resetDatabase,
+} from "@/test/integration/database";
+
+type GetSession = typeof auth.api.getSession;
+
+export interface World {
+  anna: string;
+  basia: string;
+  celina: string;
+  acme: string;
+  globex: string;
+}
+
+function setSession(value: object | null): void {
+  vi.spyOn(auth.api, "getSession").mockImplementation(
+    (async () => value) as unknown as GetSession,
+  );
+}
+
+async function person(name: string): Promise<string> {
+  const { id } = await createUser({ email: `${name}@example.com` });
+  return id;
+}
+
+export async function createWorld(): Promise<World> {
+  await resetDatabase();
+  setSession(null);
+  const anna = await person("anna");
+  const basia = await person("basia");
+  const celina = await person("celina");
+  const acme = await createOrganization({
+    name: "Acme",
+    createdAt: new Date("2026-01-01T00:00:00.000Z"),
+    members: [
+      { userId: anna, role: "admin" },
+      { userId: basia, role: "member" },
+    ],
+  });
+  const globex = await createOrganization({
+    name: "Globex",
+    createdAt: new Date("2026-02-01T00:00:00.000Z"),
+    members: [{ userId: celina, role: "owner" }],
+  });
+  return { anna, basia, celina, acme: acme.id, globex: globex.id };
+}
+
+export async function signInAs(
+  userId: string,
+  organizationId: string,
+): Promise<void> {
+  const session = await createSession({
+    userId,
+    activeOrganizationId: organizationId,
+  });
+  setSession({
+    user: { id: userId, role: "user" },
+    session: { id: session.id, activeOrganizationId: organizationId },
+  });
+}
+
+export async function savedRequests(organizationId: string) {
+  return withoutTenantScope("test assertion", () =>
+    prisma.purchaseRequest.findMany({
+      where: { organizationId },
+      select: {
+        number: true,
+        title: true,
+        amountCents: true,
+        status: true,
+        createdById: true,
+      },
+      orderBy: { createdAt: "asc" },
+    }),
+  );
+}
+
+export async function auditedActions(
+  organizationId: string,
+): Promise<string[]> {
+  const rows = await withoutTenantScope("test assertion", () =>
+    prisma.auditLog.findMany({
+      where: { organizationId },
+      select: { action: true },
+      orderBy: { createdAt: "asc" },
+    }),
+  );
+  return rows.map(({ action }) => action);
+}

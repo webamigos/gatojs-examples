@@ -1,0 +1,36 @@
+{
+  "stability": "experimental",
+  "description": "Purchase requests with document numbers and approval",
+  "nav": {
+    "requests.home": {
+      "stability": "experimental",
+      "description": "Requests link in the sidebar"
+    }
+  },
+  "permissions": {
+    "requests.decide": {
+      "stability": "experimental",
+      "description": "Approve or reject a purchase request"
+    }
+  },
+  "commands": {
+    "requests.create": {
+      "stability": "experimental",
+      "description": "Create a purchase request with the next number"
+    },
+    "requests.decide": {
+      "stability": "experimental",
+      "description": "Approve or reject a pending purchase request"
+    }
+  },
+  "events": {
+    "requests.created": {
+      "stability": "experimental",
+      "description": "A purchase request was saved with its number"
+    },
+    "requests.decided": {
+      "stability": "experimental",
+      "description": "A purchase request was approved or rejected"
+    }
+  }
+}

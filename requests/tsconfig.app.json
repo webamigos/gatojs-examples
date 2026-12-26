@@ -1,0 +1,23 @@
+{
+  "extends": "./tsconfig.json",
+  "exclude": [
+    "node_modules",
+    "apps",
+    "packages/gato-cli/**",
+    "packages/create-gato-app/**",
+    "packages/*/dist/**",
+    "gato/**",
+    "docs/**",
+    ".e2e-build/**",
+    "scripts/gato/e2e/overlay/**",
+    ".gato/**",
+    ".superpowers/**",
+    ".claude/**",
+    ".stryker-tmp/**",
+    "reports/**",
+    "**/__tests__/**",
+    "**/*.test.ts",
+    "**/*.test.tsx",
+    "src/test/**"
+  ]
+}

@@ -1,0 +1,96 @@
+model User {
+  id               String    @id @default(uuid(4)) @db.Uuid
+  name             String
+  email            String    @unique
+  role             String    @default("user")
+  emailVerified    Boolean   @default(false) @map("email_verified")
+  image            String?
+  createdAt        DateTime  @default(now()) @map("created_at")
+  updatedAt        DateTime  @updatedAt @map("updated_at")
+  banned           Boolean?  @default(false)
+  banReason        String?   @map("ban_reason")
+  banExpires       DateTime? @map("ban_expires")
+  twoFactorEnabled Boolean?  @default(false) @map("two_factor_enabled")
+
+  sessions    Session[]
+  accounts    Account[]
+  members     Member[]
+  invitations Invitation[]
+  apiCallLogs ApiCallLog[]
+  twoFactor   TwoFactor?
+
+  // gato:relations:start
+  auditLogs AuditLog[]
+  accountAuditSubjectLogs AccountAuditLog[] @relation("AccountAuditSubject")
+  accountAuditActorLogs AccountAuditLog[] @relation("AccountAuditActor")
+  purchaseRequests PurchaseRequest[]
+  // gato:relations:end
+
+  @@map("users")
+}
+
+model Session {
+  id                   String   @id @default(uuid(4)) @db.Uuid
+  expiresAt            DateTime @map("expires_at")
+  token                String   @unique
+  createdAt            DateTime @default(now()) @map("created_at")
+  updatedAt            DateTime @updatedAt @map("updated_at")
+  ipAddress            String?  @map("ip_address")
+  userAgent            String?  @map("user_agent")
+  userId               String   @map("user_id") @db.Uuid
+  activeOrganizationId String?  @map("active_organization_id") @db.Uuid
+  impersonatedBy       String?  @map("impersonated_by") @db.Uuid
+  impersonationReason  String?  @map("impersonation_reason")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([impersonatedBy])
+  @@map("sessions")
+}
+
+model Account {
+  id                    String    @id @default(uuid(4)) @db.Uuid
+  accountId             String    @map("account_id")
+  providerId            String    @map("provider_id")
+  userId                String    @map("user_id") @db.Uuid
+  accessToken           String?   @map("access_token")
+  refreshToken          String?   @map("refresh_token")
+  idToken               String?   @map("id_token")
+  accessTokenExpiresAt  DateTime? @map("access_token_expires_at")
+  refreshTokenExpiresAt DateTime? @map("refresh_token_expires_at")
+  scope                 String?
+  password              String?
+  createdAt             DateTime  @default(now()) @map("created_at")
+  updatedAt             DateTime  @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("accounts")
+}
+
+model TwoFactor {
+  id                      String    @id @default(uuid(4)) @db.Uuid
+  secret                  String
+  backupCodes             String    @map("backup_codes")
+  userId                  String    @unique @map("user_id") @db.Uuid
+  verified                Boolean?  @default(true)
+  failedVerificationCount Int?      @default(0) @map("failed_verification_count")
+  lockedUntil             DateTime? @map("locked_until")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("two_factors")
+}
+
+model Verification {
+  id         String    @id @default(uuid(4)) @db.Uuid
+  identifier String
+  value      String
+  expiresAt  DateTime  @map("expires_at")
+  createdAt  DateTime? @default(now()) @map("created_at")
+  updatedAt  DateTime? @updatedAt @map("updated_at")
+
+  @@map("verifications")
+}

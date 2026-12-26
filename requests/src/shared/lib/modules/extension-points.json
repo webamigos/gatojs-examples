@@ -1,0 +1,30 @@
+{
+  "slots": {
+    "app.header.actions": {
+      "stability": "stable",
+      "description": "Server actions in the app header, rendered with the organization id"
+    },
+    "app.root": {
+      "stability": "experimental",
+      "description": "End of every page, once (public modules only). Contributions render for anonymous visitors: a component must not read the session to show user data here."
+    },
+    "app.sidebar.footer": {
+      "stability": "experimental",
+      "description": "Server contributions under the user menu of the app sidebar, rendered with the organization id"
+    },
+    "app.user-menu": {
+      "stability": "experimental",
+      "description": "Client items in the user menu of the app sidebar, between the email and Sign out"
+    }
+  },
+  "mail": {
+    "mail.send": {
+      "stability": "stable",
+      "description": "Send a transactional email with sendEmail; define templates with defineEmail"
+    },
+    "mail.transport": {
+      "stability": "stable",
+      "description": "Add a mail transport in src/features/<x>/mail-transport.ts with defineMailTransport; select it with MAIL_PROVIDER=<id>"
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "$schema": "./node_modules/@stryker-mutator/core/schema/stryker-schema.json",
+  "testRunner": "vitest",
+  "vitest": {
+    "configFile": "vitest.integration.config.ts",
+    "pool": "forks"
+  },
+  "checkers": [],
+  "tsconfigFile": "tsconfig.json",
+  "mutate": [
+    "src/features/*/services/**/*.ts",
+    "src/features/jobs/outbox/**/*.ts",
+    "src/shared/lib/auth/org-context.ts",
+    "src/shared/lib/auth/require-module-access.ts",
+    "src/shared/lib/auth/two-factor-unlink.ts",
+    "!**/__tests__/**"
+  ],
+  "ignorePatterns": [
+    "/volumes",
+    "/reports",
+    "/packages/*/reports",
+    "/apps/*/reports",
+    ".next",
+    "playwright-report",
+    "test-results",
+    "/docs",
+    ".gato",
+    ".superpowers",
+    ".worktrees",
+    ".claude/skills"
+  ],
+  "concurrency": 1,
+  "incremental": true,
+  "incrementalFile": "reports/stryker-integration-incremental.json",
+  "htmlReporter": {
+    "fileName": "reports/mutation-integration/mutation.html"
+  },
+  "jsonReporter": {
+    "fileName": "reports/mutation-integration/mutation.json"
+  },
+  "reporters": ["html", "json", "clear-text", "progress"],
+  "thresholds": {
+    "high": 80,
+    "low": 70,
+    "break": null
+  },
+  "dryRunTimeoutMinutes": 45,
+  "timeoutMS": 30000,
+  "tempDirName": ".stryker-tmp"
+}
