@@ -1,0 +1,32 @@
+model JobOutbox {
+  id               String    @id @default(uuid(7)) @db.Uuid
+  organizationId   String?   @map("organization_id") @db.Uuid
+  job              String
+  envelope         Json
+  keyHash          String?   @unique @map("key_hash")
+  coalesceKey      String?   @map("coalesce_key")
+  traceparent      String?
+  availableAt      DateTime  @default(now()) @map("available_at") @db.Timestamptz
+  createdAt        DateTime  @default(now()) @map("created_at") @db.Timestamptz
+  dispatchedAt     DateTime? @map("dispatched_at") @db.Timestamptz
+  dispatchAttempts Int       @default(0) @map("dispatch_attempts")
+  lastError        String?   @map("last_error")
+
+  organization Organization? @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@index([dispatchedAt, availableAt, createdAt])
+  @@index([organizationId, createdAt])
+  @@map("job_outbox")
+}
+
+model JobOrganizationSlot {
+  id             String   @id @default(uuid(7)) @db.Uuid
+  organizationId String   @map("organization_id") @db.Uuid
+  scheduleId     String   @map("schedule_id")
+  lastSlotAt     DateTime @map("last_slot_at") @db.Timestamptz
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, scheduleId])
+  @@map("job_organization_slots")
+}

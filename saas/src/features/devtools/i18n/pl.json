@@ -1,0 +1,22 @@
+{
+  "errors": {
+    "guard-state-failed": "Nie udało się odczytać stanu zabezpieczeń"
+  },
+  "mail": {
+    "title": "Poczta",
+    "empty": "Brak wiadomości w tym żądaniu",
+    "content-hidden": "Treść ukryta: wiadomość zawiera tajny link",
+    "no-template": "Brak szablonu",
+    "attachments": "Załączniki",
+    "preview": "Podgląd wiadomości"
+  },
+  "services": {
+    "title": "Usługi",
+    "empty": "Brak wywołań usług w tym żądaniu",
+    "system-call": "Wywołanie systemowe",
+    "attempts": "Próby",
+    "organization": "Organizacja",
+    "user": "Użytkownik",
+    "request": "Żądanie"
+  }
+}

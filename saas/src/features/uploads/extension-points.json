@@ -1,0 +1,53 @@
+{
+  "stability": "stable",
+  "description": "Organization files on disk or in S3 storage",
+  "events": {
+    "uploads.created": {
+      "stability": "experimental",
+      "description": "A file was stored for the organization"
+    },
+    "uploads.deleted": {
+      "stability": "stable",
+      "description": "A file was deleted from the organization and its storage",
+      "webhook": true
+    }
+  },
+  "commands": {
+    "uploads.delete": {
+      "stability": "stable",
+      "description": "Delete a file of the organization from the database and storage"
+    }
+  },
+  "mcpTools": {
+    "uploads.list": {
+      "stability": "experimental",
+      "description": "Lists the files of the organization, newest first, without a storage key or URL; only the caller's own files without uploads.view-all"
+    }
+  },
+  "permissions": {
+    "uploads.delete-others": {
+      "stability": "stable",
+      "description": "Delete files uploaded by other members (default: owner, admin)"
+    },
+    "uploads.view-all": {
+      "stability": "experimental",
+      "description": "See the files of all members in the file list; without it a member sees only their own (default: owner, admin)"
+    }
+  },
+  "jobs": {
+    "uploads.orphans": {
+      "stability": "stable",
+      "description": "Deletes an organization's orphaned files older than the grace period, up to a per-run limit"
+    },
+    "uploads.orphans-dispatch": {
+      "stability": "stable",
+      "description": "Enqueues uploads.orphans for organizations, optionally purging deleted organizations' files"
+    }
+  },
+  "schedules": {
+    "uploads.orphans-daily": {
+      "stability": "stable",
+      "description": "Runs uploads.orphans-dispatch every day at 03:30 with a 24-hour grace period, enabled by default"
+    }
+  }
+}

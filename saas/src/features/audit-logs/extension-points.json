@@ -1,0 +1,36 @@
+{
+  "stability": "stable",
+  "description": "Organization audit log with a sink and redaction of sensitive data",
+  "nav": {
+    "audit-logs.list": {
+      "stability": "stable",
+      "description": "Audit log link in the sidebar"
+    }
+  },
+  "mcpTools": {
+    "audit-logs.list": {
+      "stability": "experimental",
+      "description": "Lists who did what and when in the organization, filtered by action and days, without the changed data"
+    }
+  },
+  "jobs": {
+    "audit-logs.prune": {
+      "stability": "stable",
+      "description": "Deletes an organization's audit log entries older than the configured number of days"
+    },
+    "audit-logs.prune-accounts": {
+      "stability": "stable",
+      "description": "Deletes account audit rows older than the configured number of days"
+    },
+    "audit-logs.prune-dispatch": {
+      "stability": "stable",
+      "description": "Enqueues audit-logs.prune for each organization and audit-logs.prune-accounts once, with the configured retention"
+    }
+  },
+  "schedules": {
+    "audit-logs.prune-daily": {
+      "stability": "stable",
+      "description": "Runs audit-logs.prune-dispatch every day at 03:00 with a 365-day retention, off by default"
+    }
+  }
+}

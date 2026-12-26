@@ -1,0 +1,139 @@
+{
+  "stability": "stable",
+  "description": "Users page: user list, invitations, roles, impersonation. A module's auth.ts before hook runs after the impersonation check: never widen an approved request",
+  "nav": {
+    "users.list": {
+      "stability": "stable",
+      "description": "Users link in the sidebar (Members when MULTI_ORG is on)"
+    }
+  },
+  "slots": {
+    "users.table.row-actions": {
+      "stability": "stable",
+      "description": "Client actions in each row of the users table"
+    },
+    "users.table.columns": {
+      "stability": "experimental",
+      "description": "Client columns added to the users table"
+    }
+  },
+  "components": {
+    "users.invite-dialog": {
+      "stability": "stable",
+      "description": "Dialog that invites a user by email"
+    }
+  },
+  "events": {
+    "users.invited": {
+      "stability": "stable",
+      "description": "A user was invited to the organization by email",
+      "webhook": true
+    },
+    "users.invitation-accepted": {
+      "stability": "stable",
+      "description": "An invitation was accepted by its recipient, on the acceptance page or by signing up with it; not emitted for an admin invite",
+      "webhook": true
+    },
+    "users.invitation-canceled": {
+      "stability": "stable",
+      "description": "An invitation was canceled before it was accepted",
+      "webhook": true
+    },
+    "users.invitation-resent": {
+      "stability": "experimental",
+      "description": "A pending invitation was extended and its email was sent again; also emitted when the email could not be delivered"
+    },
+    "users.banned": {
+      "stability": "stable",
+      "description": "A user account was suspended, with the reason and the expiry (null when indefinite); user-scoped: organizationId is null; actorUserId is the admin"
+    },
+    "users.unbanned": {
+      "stability": "stable",
+      "description": "A suspended user account was restored; user-scoped: organizationId is null; actorUserId is the admin"
+    },
+    "users.password-reset-sent": {
+      "stability": "stable",
+      "description": "An admin sent a password reset link to a user; user-scoped: organizationId is null; actorUserId is the admin"
+    },
+    "users.sessions-revoked": {
+      "stability": "stable",
+      "description": "An admin ended all sessions of a user; user-scoped: organizationId is null; actorUserId is the admin"
+    },
+    "users.removed": {
+      "stability": "stable",
+      "description": "An admin removed a user account; user-scoped: organizationId is null; actorUserId is the admin (null when removed by the admin:remove script)"
+    },
+    "users.role-changed": {
+      "stability": "stable",
+      "description": "A user's global role changed, with the previous and the new role; user-scoped: organizationId is null; actorUserId is the admin (null for admin:create)"
+    },
+    "users.two-factor-reset": {
+      "stability": "experimental",
+      "description": "Two-factor authentication of a user was reset; user-scoped: organizationId is null; actorUserId is the admin (null when reset by a server script)"
+    },
+    "users.impersonation-started": {
+      "stability": "stable",
+      "description": "An admin or superadmin started impersonating a user, with the reason and the session expiry"
+    },
+    "users.impersonation-stopped": {
+      "stability": "stable",
+      "description": "The impersonator ended an impersonation session, with its duration in seconds"
+    }
+  },
+  "commands": {
+    "users.invite": {
+      "stability": "stable",
+      "description": "Invite a user by email to the organization with a role; the name limits are checked again after module hooks"
+    },
+    "users.ban": {
+      "stability": "stable",
+      "description": "Suspend a user account for a preset time or indefinitely and end its sessions"
+    },
+    "users.set-role": {
+      "stability": "stable",
+      "description": "Change a user's global role and refuse to demote the last active administrator"
+    },
+    "users.unban": {
+      "stability": "stable",
+      "description": "Restore a suspended user account"
+    },
+    "users.send-password-reset": {
+      "stability": "stable",
+      "description": "Email a password reset link to a user"
+    },
+    "users.revoke-sessions": {
+      "stability": "stable",
+      "description": "End all sessions of a user"
+    },
+    "users.remove": {
+      "stability": "stable",
+      "description": "Remove a user account; refused for the last active administrator and the only owner of an organization"
+    },
+    "users.start-impersonation": {
+      "stability": "stable",
+      "description": "Sign in as another user with a required reason; refused while already impersonating, for oneself and for targets the actor may not impersonate"
+    },
+    "users.set-organization-role": {
+      "stability": "experimental",
+      "description": "Change a member's role in the active organization; refused for owners, for owner and for roles the assignment rule does not allow"
+    },
+    "users.reset-two-factor": {
+      "stability": "experimental",
+      "description": "Turn off a user's two-factor authentication, end all their sessions and email them; a superadmin only by a superadmin"
+    }
+  },
+  "emails": {
+    "users.welcome": {
+      "stability": "stable",
+      "description": "Welcome email sent to a user created by an admin, with the set-password link"
+    },
+    "users.welcome-sign-in": {
+      "stability": "experimental",
+      "description": "Welcome email sent to a user created by an admin when password sign-in is off, with the link to the sign-in page"
+    },
+    "users.impersonation-notice": {
+      "stability": "stable",
+      "description": "Notice sent to a user when an admin or superadmin starts impersonating them"
+    }
+  }
+}

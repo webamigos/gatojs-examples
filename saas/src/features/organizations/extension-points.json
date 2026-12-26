@@ -1,0 +1,112 @@
+{
+  "stability": "stable",
+  "description": "Organizations, memberships, invitation acceptance and the no-organization page; accept, reject and get invitation hooks may see a link value as the id",
+  "nav": {
+    "organizations.settings": {
+      "stability": "stable",
+      "description": "Organization settings link in the sidebar"
+    }
+  },
+  "slots": {
+    "organizations.settings.sections": {
+      "stability": "experimental",
+      "description": "Server sections on the organization settings page, rendered with the organization id"
+    }
+  },
+  "commands": {
+    "organizations.update-timezone": {
+      "stability": "stable",
+      "description": "Change the organization timezone (null = the app default); emits organizations.timezone-changed"
+    },
+    "organizations.resend-invitation": {
+      "stability": "experimental",
+      "description": "Resend a pending or expired invitation; emits users.invitation-resent; before hooks run before its role is checked, so also for a person who is then refused"
+    }
+  },
+  "events": {
+    "organizations.created": {
+      "stability": "stable",
+      "description": "An organization was created with its owner"
+    },
+    "organizations.deleted": {
+      "stability": "stable",
+      "description": "An organization was deleted with everything that cascades with it; subscribers run after the delete, so they must not write rows for it"
+    },
+    "organizations.member-added": {
+      "stability": "stable",
+      "description": "A user became a member: an accepted invitation, a sign-up that joins the organization, an admin invite, or admin:create adding the owner",
+      "webhook": true
+    },
+    "organizations.member-removed": {
+      "stability": "stable",
+      "description": "A member left, was removed, or had the account removed. Only in the last case the user row is gone and actorUserId is null or an admin from outside",
+      "webhook": true
+    },
+    "organizations.member-role-changed": {
+      "stability": "stable",
+      "description": "The organization role of a member changed",
+      "webhook": true
+    },
+    "organizations.timezone-changed": {
+      "stability": "stable",
+      "description": "The organization timezone changed; previous and timezone are the stored values, null meaning the app default",
+      "webhook": true
+    }
+  },
+  "permissions": {
+    "organizations.manage-settings": {
+      "stability": "stable",
+      "description": "Change organization settings such as the timezone (default: owner, admin)"
+    },
+    "organizations.view-members": {
+      "stability": "experimental",
+      "description": "List the members with their names and roles through the tool organizations.list-members (default: owner, admin)"
+    }
+  },
+  "mcpTools": {
+    "organizations.list-members": {
+      "stability": "experimental",
+      "description": "Lists the members with name, role and suspension, without email addresses"
+    }
+  },
+  "authPaths": {
+    "/organization/create": {
+      "stability": "stable",
+      "description": "better-auth creates an organization; emits organizations.created"
+    },
+    "/organization/invite-member": {
+      "stability": "stable",
+      "description": "better-auth invites a member by email; emits users.invited"
+    },
+    "/organization/cancel-invitation": {
+      "stability": "stable",
+      "description": "better-auth cancels an invitation; emits users.invitation-canceled"
+    },
+    "/organization/accept-invitation": {
+      "stability": "stable",
+      "description": "better-auth accepts an invitation; emits users.invitation-accepted and organizations.member-added; read the id with readInvitationLinkValue"
+    },
+    "/organization/update-member-role": {
+      "stability": "stable",
+      "description": "better-auth changes a member role; emits organizations.member-role-changed"
+    },
+    "/organization/remove-member": {
+      "stability": "stable",
+      "description": "better-auth removes a member; emits organizations.member-removed"
+    },
+    "/organization/leave": {
+      "stability": "stable",
+      "description": "better-auth lets a member leave the organization; emits organizations.member-removed"
+    },
+    "/organization/delete": {
+      "stability": "stable",
+      "description": "better-auth deletes an organization; emits organizations.deleted"
+    }
+  },
+  "emails": {
+    "organizations.invitation": {
+      "stability": "stable",
+      "description": "Invitation email with the link that accepts the invitation"
+    }
+  }
+}

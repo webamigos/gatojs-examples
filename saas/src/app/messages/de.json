@@ -1,0 +1,111 @@
+{
+  "common": {
+    "save": "Speichern",
+    "cancel": "Abbrechen",
+    "close": "Schließen",
+    "delete": "Löschen",
+    "edit": "Bearbeiten",
+    "add": "Hinzufügen",
+    "create": "Erstellen",
+    "search": "Suchen",
+    "loading": "Wird geladen …",
+    "saving": "Wird gespeichert …",
+    "all": "Alle",
+    "yes": "Ja",
+    "no": "Nein",
+    "clear-filters": "Filter zurücksetzen",
+    "select": "Auswählen …",
+    "columns": "Spalten",
+    "columns-aria-label": "Tabellenspalten ein- oder ausblenden",
+    "columns-panel-title": "Sichtbare Spalten",
+    "columns-reset": "Zurücksetzen",
+    "search-placeholder": "Suchen …",
+    "no-results": "Keine Ergebnisse",
+    "notFound": {
+      "title": "Seite nicht gefunden",
+      "description": "Die gesuchte Seite gibt es nicht oder sie wurde verschoben.",
+      "backHome": "Zur Startseite"
+    },
+    "table": {
+      "rows-per-page": "Zeilen pro Seite",
+      "previous": "Zurück",
+      "next": "Weiter",
+      "range": "{from, number}–{to, number} von {total, number}"
+    }
+  },
+  "errors": {
+    "generic": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
+    "connection": "Verbindungsfehler. Bitte versuchen Sie es erneut.",
+    "not-found": "Seite nicht gefunden.",
+    "forbidden": "Zugriff verweigert."
+  },
+  "sidebar": {
+    "open-menu": "Menü öffnen",
+    "close-menu": "Menü schließen",
+    "collapse": "Menü einklappen",
+    "expand": "Menü ausklappen",
+    "logout": "Abmelden",
+    "user-fallback": "Benutzer",
+    "account": "Konto"
+  },
+  "serviceMode": {
+    "banner": "Servicemodus: {name}",
+    "dialog-title": "Servicemodus",
+    "dialog-description": "Sie ändern Daten der Organisation {name} im Servicemodus.",
+    "dialog-cancel": "Abbrechen",
+    "dialog-confirm": "Ändern"
+  },
+  "core": {
+    "errors": {
+      "service-mode-confirmation-required": "Confirm the change in service mode",
+      "session-expired": "Ihre Sitzung ist abgelaufen. Melden Sie sich erneut an.",
+      "denied": "Sie haben keine Berechtigung",
+      "invalid-input": "Ungültige Daten",
+      "impersonation-blocked": "This action is not available while you act as another user. Return to your own account first.",
+      "external-unavailable": "The service is not available right now. Try again in a moment.",
+      "external-timeout": "The service did not respond in time. Try again.",
+      "external-busy": "The service is busy. Try again in a moment.",
+      "external-not-found": "The item was not found.",
+      "external-conflict": "The data has changed. Refresh the page and try again.",
+      "external-rejected": "The service rejected the request.",
+      "external-bad-response": "The service returned an unexpected response."
+    },
+    "auth-errors": {
+      "signup-disabled": "Sign-up is disabled",
+      "signup-handler-failed": "We could not finish creating your account. Try again.",
+      "invitation-invalid": "The invitation is invalid or has expired",
+      "app-not-configured": "The app is not set up yet. Contact the administrator.",
+      "organization-admin-required": "Managing the organization requires the admin role",
+      "user-already-exists": "An account with this email already exists",
+      "password-too-long": "The password is too long",
+      "invalid-name": "The name must be 1 to 100 characters long and must not contain control characters.",
+      "invalid-image": "The image must be an https:// address of at most 2048 characters.",
+      "organization-already-exists": "An organization with this name already exists",
+      "organization-create-forbidden": "You cannot create a new organization",
+      "already-member": "This person is already a member of the organization",
+      "already-invited": "This person has already been invited",
+      "invite-forbidden": "You cannot invite people to this organization",
+      "invitation-limit": "The invitation limit has been reached",
+      "membership-limit": "The organization member limit has been reached",
+      "member-remove-forbidden": "You cannot remove this member",
+      "last-owner": "You cannot leave the organization as its only owner",
+      "invalid-role": "Invalid organization role",
+      "role-not-assignable": "You cannot assign this role",
+      "account-page-only": "This change is only available on the account page."
+    }
+  },
+  "mail": {
+    "errors": {
+      "provider-failed": "The email could not be sent",
+      "invalid-recipient": "Invalid email address",
+      "invalid-header": "Invalid subject or sender name",
+      "attachments-unsupported": "Attachments are not supported",
+      "queue-failed": "The email could not be queued",
+      "too-large": "The email is too large",
+      "attachment-not-found": "Attachment not found",
+      "attachment-forbidden": "No access to the attachment",
+      "attachment-type": "This attachment type is not allowed",
+      "attachment-read-failed": "The attachment could not be read."
+    }
+  }
+}

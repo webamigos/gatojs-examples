@@ -1,0 +1,16 @@
+{
+  "nav": "Konto",
+  "title": "Konto",
+  "user-data": "Persönliche Angaben",
+  "name": "Name",
+  "email": "E-Mail",
+  "description": "Verwalten Sie Ihre Angaben und Ihr Passwort.",
+  "description-passwords-off": "Verwalten Sie Ihre Angaben.",
+  "save-name": "Speichern",
+  "name-saved": "Name gespeichert",
+  "name-invalid": "Geben Sie einen Namen ein (1 bis 100 Zeichen).",
+  "errors": {
+    "name-invalid": "Geben Sie Ihren vollständigen Namen ein (1 bis 100 Zeichen).",
+    "name-save-failed": "Ihr Name konnte nicht gespeichert werden."
+  }
+}
