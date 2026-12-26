@@ -3,8 +3,8 @@ import { CreateRequestForm } from "@/features/requests/components/create-request
 import { RequestsTable } from "@/features/requests/components/requests-table";
 import { readRequestListFilters } from "@/features/requests/contracts/request-list.schemas";
 import { listRequestsQuery } from "@/features/requests/services/queries/list-requests-query";
+import { requestRows } from "@/features/requests/services/request-rows";
 import { PageHeader } from "@/shared/components/page-header";
-import { can } from "@/shared/lib/auth/permissions";
 import { requireModuleAccess } from "@/shared/lib/auth/require-module-access";
 
 interface RequestsPageProps {
@@ -24,15 +24,15 @@ export default async function RequestsPage({
     getTranslations("requests"),
     listRequestsQuery(input),
   ]);
+  const items = await requestRows(context, result.items);
 
   return (
     <div className="space-y-6">
       <PageHeader title={t("title")} />
       <CreateRequestForm />
       <RequestsTable
-        result={result}
+        result={{ ...result, items }}
         filters={readRequestListFilters(input)}
-        canDecide={can(context, "requests.decide")}
       />
     </div>
   );

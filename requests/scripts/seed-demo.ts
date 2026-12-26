@@ -17,7 +17,7 @@ async function main(): Promise<void> {
 
   try {
     const { organizationId } = await createDemoAdmin("Acme");
-    await createDemoMember(organizationId, {
+    const annaId = await createDemoMember(organizationId, {
       email: "anna@example.com",
       name: "Anna",
       role: "admin",
@@ -27,11 +27,11 @@ async function main(): Promise<void> {
       name: "Basia",
       role: "member",
     });
-    await createDemoRequests(organizationId, basiaId);
+    await createDemoRequests(organizationId, { annaId, basiaId });
     console.log(`Sign in with one of these accounts (local only):
 
-  ${DEMO_ADMIN_EMAIL}   manages all users and organizations
-  anna@example.com    admin of Acme, approves requests
+  ${DEMO_ADMIN_EMAIL}   manages all users and organizations, approves requests
+  anna@example.com    admin of Acme, approves requests of other people
   basia@example.com   member of Acme, only creates requests
 
   Password of all three: ${DEMO_PASSWORD}`);

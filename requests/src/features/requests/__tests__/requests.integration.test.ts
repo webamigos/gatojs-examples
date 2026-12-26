@@ -12,11 +12,12 @@ vi.mock(
 
 import { prisma } from "@/shared/lib/prisma";
 import { createRequestCommand } from "../services/commands/create-request-command";
-import { decideRequestCommand } from "../services/commands/decide-request-command";
 import { listRequestsQuery } from "../services/queries/list-requests-query";
 import {
   auditedActions,
+  createdId,
   createWorld,
+  historyOf,
   savedRequests,
   signInAs,
   type World,
@@ -26,11 +27,6 @@ const FIRST_NUMBER = /^PR\/1\/\d{2}\/\d{4}$/;
 const SECOND_NUMBER = /^PR\/2\/\d{2}\/\d{4}$/;
 
 let world: World;
-
-async function createdId(title: string, amount = "120"): Promise<string> {
-  const result = await createRequestCommand({ title, amount });
-  return result.data?.id ?? "";
-}
 
 beforeEach(async () => {
   world = await createWorld();
@@ -69,6 +65,22 @@ describe("creating a request", () => {
     ]);
   });
 
+  it("writes the first line of the history", async () => {
+    await signInAs(world.basia, world.acme);
+
+    const requestId = await createdId("Desk");
+
+    expect(await historyOf(requestId)).toEqual([
+      {
+        transition: null,
+        fromStatus: null,
+        toStatus: "PENDING",
+        reason: null,
+        actorUserId: world.basia,
+      },
+    ]);
+  });
+
   it("counts each organization on its own", async () => {
     await signInAs(world.anna, world.acme);
     await createdId("Desk");
@@ -91,52 +103,6 @@ describe("creating a request", () => {
       error: "Enter a title and an amount such as 120 or 99.50",
     });
     expect(await savedRequests(world.acme)).toEqual([]);
-  });
-});
-
-describe("deciding", () => {
-  it("lets an admin approve a waiting request once", async () => {
-    await signInAs(world.anna, world.acme);
-    const requestId = await createdId("Desk");
-
-    expect(
-      await decideRequestCommand({ requestId, decision: "APPROVED" }),
-    ).toEqual({ success: true });
-    expect(
-      await decideRequestCommand({ requestId, decision: "REJECTED" }),
-    ).toMatchObject({ success: false, code: "requests.already-decided" });
-    expect(await savedRequests(world.acme)).toMatchObject([
-      { status: "APPROVED" },
-    ]);
-    expect(await auditedActions(world.acme)).toEqual([
-      "request.created",
-      "request.approved",
-    ]);
-  });
-
-  it("refuses a member", async () => {
-    await signInAs(world.basia, world.acme);
-    const requestId = await createdId("Desk");
-
-    expect(
-      await decideRequestCommand({ requestId, decision: "APPROVED" }),
-    ).toMatchObject({ success: false, code: "core.denied" });
-    expect(await savedRequests(world.acme)).toMatchObject([
-      { status: "PENDING" },
-    ]);
-  });
-
-  it("does not touch a request of another organization", async () => {
-    await signInAs(world.basia, world.acme);
-    const requestId = await createdId("Desk");
-    await signInAs(world.celina, world.globex);
-
-    expect(
-      await decideRequestCommand({ requestId, decision: "APPROVED" }),
-    ).toMatchObject({ success: false, code: "requests.already-decided" });
-    expect(await savedRequests(world.acme)).toMatchObject([
-      { status: "PENDING" },
-    ]);
   });
 });
 

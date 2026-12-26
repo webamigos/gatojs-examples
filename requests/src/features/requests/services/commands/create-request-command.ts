@@ -1,6 +1,7 @@
 "use server";
 
 import { nextNumber, withUniqueNumber } from "@/features/numbering/api";
+import { startWorkflow } from "@/features/workflows/api";
 import { auditActor, trackAudit } from "@/shared/lib/audit";
 import { defineCommand } from "@/shared/lib/commands/define-command";
 import { runCommand } from "@/shared/lib/commands/run-command";
@@ -9,6 +10,7 @@ import type { OperationResult } from "@/shared/types/common";
 import { createRequestSchema, toCents } from "../../contracts/request.schemas";
 import type { CreatedRequest } from "../../contracts/request.types";
 import { requestNumbers } from "../../request-numbers";
+import { requestWorkflow } from "../../request-workflow";
 
 const createRequest = defineCommand({
   key: "requests.create",
@@ -37,6 +39,7 @@ const createRequest = defineCommand({
           },
           select: { id: true, number: true },
         });
+        await startWorkflow(tx, requestWorkflow, context, created.id);
         await emit("requests.created", { requestId: created.id }, { tx });
         return created;
       }),

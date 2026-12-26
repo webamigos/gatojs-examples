@@ -3016,10 +3016,11 @@
       "manifest": {
         "name": "requests",
         "version": "0.1.0",
-        "description": "Purchase requests with document numbers and approval",
+        "description": "Purchase requests with document numbers and an approval workflow",
         "requires": [
           "audit-logs",
-          "numbering"
+          "numbering",
+          "workflows"
         ],
         "files": [
           "prisma/schema/requests.prisma",

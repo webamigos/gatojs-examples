@@ -2,7 +2,7 @@ import { defineModule } from "@/shared/lib/modules/define-module";
 
 export default defineModule({
   key: "requests",
-  requires: ["audit-logs", "numbering"],
+  requires: ["audit-logs", "numbering", "workflows"],
   nav: [
     {
       id: "requests.home",
@@ -19,11 +19,13 @@ export default defineModule({
       defaultRoles: ["owner", "admin"],
       labelKey: "permission-decide",
     },
+    "requests.reopen": {
+      defaultRoles: ["owner", "admin"],
+      labelKey: "permission-reopen",
+    },
   },
-  commands: ["requests.create", "requests.decide"],
+  commands: ["requests.create", "requests.transition"],
   auditActions: [
     { action: "request.created", labelKey: "action-request-created" },
-    { action: "request.approved", labelKey: "action-request-approved" },
-    { action: "request.rejected", labelKey: "action-request-rejected" },
   ],
 });

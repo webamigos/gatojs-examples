@@ -1,91 +1,100 @@
-import { useFormatter, useTranslations } from "next-intl";
-import { Badge } from "@/components/ui/badge";
+import type { useTranslations } from "next-intl";
 import type { ColumnDef, Row } from "@/components/ui/data-table";
+import { StatusBadge } from "@/features/workflows/components/status-badge";
+import { TransitionActions } from "@/features/workflows/components/transition-actions";
+import { Link } from "@/i18n/routing";
+import { stickyActionsColumn } from "@/shared/components/list/list-columns";
 import { OrganizationTime } from "@/shared/components/timezone/organization-time";
 import type { RequestRow } from "../contracts/request.types";
-import { DecisionButtons } from "./decision-buttons";
+import { transitionRequestCommand } from "../services/commands/transition-request-command";
+import { RequestAmount } from "./request-amount";
 
 interface CellProps {
   row: Row<RequestRow>;
 }
 
-const statusVariants = {
-  PENDING: "warning",
-  APPROVED: "success",
-  REJECTED: "destructive",
-} as const;
+function NumberCell({ row }: CellProps) {
+  const { id, number } = row.original;
+  return (
+    <Link
+      href={`/requests/${id}`}
+      className="font-medium underline-offset-4 hover:underline"
+    >
+      {number}
+    </Link>
+  );
+}
 
 function AmountCell({ row }: CellProps) {
-  const format = useFormatter();
-  return format.number(row.original.amountCents / 100, {
-    style: "currency",
-    currency: "EUR",
-  });
+  return <RequestAmount amountCents={row.original.amountCents} />;
 }
 
 function StatusCell({ row }: CellProps) {
-  const t = useTranslations("requests");
-  const { status } = row.original;
-  return (
-    <Badge variant={statusVariants[status]}>{t(`status-${status}`)}</Badge>
-  );
+  return <StatusBadge view={row.original.statusView} />;
 }
 
 function CreatedCell({ row }: CellProps) {
   return <OrganizationTime date={row.original.createdAt} />;
 }
 
-function DecisionCell({ row }: CellProps) {
-  const { id, number, status } = row.original;
-  return status === "PENDING" ? (
-    <DecisionButtons requestId={id} number={number} />
-  ) : null;
+function ActionsCell({ row }: CellProps) {
+  const { id, number, status, transitions } = row.original;
+  return (
+    <div className="flex justify-end">
+      <TransitionActions
+        action={transitionRequestCommand}
+        recordId={id}
+        recordLabel={number}
+        status={status}
+        transitions={transitions}
+      />
+    </div>
+  );
 }
 
 export function buildRequestColumns(
   t: ReturnType<typeof useTranslations<"requests">>,
-  canDecide: boolean,
 ): ColumnDef<RequestRow>[] {
-  const columns: ColumnDef<RequestRow>[] = [
+  return [
     {
       accessorKey: "number",
-      header: t("field-number"),
+      header: t("column-number"),
+      meta: { label: t("column-number") },
       enableSorting: false,
+      cell: NumberCell,
     },
-    { accessorKey: "title", header: t("column-title"), sortDescFirst: false },
+    {
+      accessorKey: "status",
+      header: t("column-status"),
+      meta: { label: t("column-status") },
+      enableSorting: false,
+      cell: StatusCell,
+    },
+    {
+      accessorKey: "title",
+      header: t("column-title"),
+      meta: { label: t("column-title") },
+      sortDescFirst: false,
+    },
     {
       accessorKey: "amountCents",
       header: t("column-amount"),
+      meta: { label: t("column-amount") },
       cell: AmountCell,
     },
     {
       accessorKey: "authorName",
       header: t("column-author"),
+      meta: { label: t("column-author") },
       enableSorting: false,
-    },
-    {
-      accessorKey: "status",
-      header: t("column-status"),
-      enableSorting: false,
-      cell: StatusCell,
     },
     {
       accessorKey: "createdAt",
       header: t("column-created"),
+      meta: { label: t("column-created") },
       sortDescFirst: true,
       cell: CreatedCell,
     },
-  ];
-  if (!canDecide) {
-    return columns;
-  }
-  return [
-    ...columns,
-    {
-      id: "decision",
-      header: t("column-actions"),
-      enableSorting: false,
-      cell: DecisionCell,
-    },
+    { ...stickyActionsColumn(t("column-actions")), cell: ActionsCell },
   ];
 }

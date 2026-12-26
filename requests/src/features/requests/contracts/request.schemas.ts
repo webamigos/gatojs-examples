@@ -18,11 +18,3 @@ export const createRequestSchema = z.object({
     .regex(AMOUNT_PATTERN)
     .refine((amount) => toCents(amount) > 0),
 });
-
-export const decideRequestSchema = z.object({
-  requestId: z.uuid(),
-  decision: z.enum(["APPROVED", "REJECTED"]),
-});
-
-export type DecideRequestInput = z.input<typeof decideRequestSchema>;
-export type Decision = DecideRequestInput["decision"];

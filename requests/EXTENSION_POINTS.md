@@ -16,7 +16,7 @@ Configure under `modules.<key>` in `src/gato.config.ts`.
 | `devtools` | devtools | experimental | Development-only console showing commands, events, queries and requests of the running app |
 | `numbering` | numbering | experimental | Document numbers in a set format, with a counter per organization, key and period |
 | `organizations` | organizations | stable | Organizations, memberships, invitation acceptance and the no-organization page; accept, reject and get invitation hooks may see a link value as the id |
-| `requests` | requests | experimental | Purchase requests with document numbers and approval |
+| `requests` | requests | experimental | Purchase requests with document numbers and an approval workflow |
 | `users` | users | stable | Users page: user list, invitations, roles, impersonation. A module's auth.ts before hook runs after the impersonation check: never widen an approved request |
 | `workflows` | workflows | experimental | Statuses and transitions of a record, described in code, with a history of every change |
 
@@ -91,7 +91,7 @@ Subscribe from `subscribers.ts`; subscribers run after the operation succeeded.
 | `organizations.member-role-changed` | organizations | stable | The organization role of a member changed | yes |
 | `organizations.timezone-changed` | organizations | stable | The organization timezone changed; previous and timezone are the stored values, null meaning the app default | yes |
 | `requests.created` | requests | experimental | A purchase request was saved with its number |  |
-| `requests.decided` | requests | experimental | A purchase request was approved or rejected |  |
+| `requests.request-transitioned` | requests | experimental | The status of a purchase request changed |  |
 | `users.banned` | users | stable | A user account was suspended, with the reason and the expiry (null when indefinite); user-scoped: organizationId is null; actorUserId is the admin |  |
 | `users.impersonation-started` | users | stable | An admin or superadmin started impersonating a user, with the reason and the session expiry |  |
 | `users.impersonation-stopped` | users | stable | The impersonator ended an impersonation session, with its duration in seconds |  |
@@ -116,7 +116,7 @@ Add `before` hooks from `command-hooks.ts`.
 | `organizations.resend-invitation` | organizations | experimental | Resend a pending or expired invitation; emits users.invitation-resent; before hooks run before its role is checked, so also for a person who is then refused |
 | `organizations.update-timezone` | organizations | stable | Change the organization timezone (null = the app default); emits organizations.timezone-changed |
 | `requests.create` | requests | experimental | Create a purchase request with the next number |
-| `requests.decide` | requests | experimental | Approve or reject a pending purchase request |
+| `requests.transition` | requests | experimental | Change the status of a purchase request |
 | `users.ban` | users | stable | Suspend a user account for a preset time or indefinitely and end its sessions |
 | `users.invite` | users | stable | Invite a user by email to the organization with a role; the name limits are checked again after module hooks |
 | `users.remove` | users | stable | Remove a user account; refused for the last active administrator and the only owner of an organization |
@@ -159,6 +159,7 @@ Check with `can(context, key)` or `requirePermission(key)`; change default roles
 | `organizations.manage-settings` | organizations | stable | Change organization settings such as the timezone (default: owner, admin) |
 | `organizations.view-members` | organizations | experimental | List the members with their names and roles through the tool organizations.list-members (default: owner, admin) |
 | `requests.decide` | requests | experimental | Approve or reject a purchase request |
+| `requests.reopen` | requests | experimental | Reopen an approved or rejected purchase request |
 
 ## Jobs
 

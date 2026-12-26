@@ -1,11 +1,13 @@
 import { createTranslator } from "next-intl";
 import coreMessages from "@/app/messages/en.json";
 import numberingMessages from "@/features/numbering/i18n/en.json";
+import workflowsMessages from "@/features/workflows/i18n/en.json";
 import requestsMessages from "../i18n/en.json";
 
 const messages = {
   ...coreMessages,
   numbering: numberingMessages,
+  workflows: workflowsMessages,
   requests: requestsMessages,
 };
 
