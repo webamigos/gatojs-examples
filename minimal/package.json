@@ -108,7 +108,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.5.3",
     "fast-check": "^4.11.1",
-    "gato-cli": "^0.46.0",
+    "gato-cli": "^0.47.0",
     "husky": "^9.1.7",
     "jsdom": "^29.0.1",
     "lint-staged": "^15.5.2",
