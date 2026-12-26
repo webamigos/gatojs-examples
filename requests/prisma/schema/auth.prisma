@@ -23,6 +23,7 @@ model User {
   auditLogs AuditLog[]
   accountAuditSubjectLogs AccountAuditLog[] @relation("AccountAuditSubject")
   accountAuditActorLogs AccountAuditLog[] @relation("AccountAuditActor")
+  statusChanges StatusChange[]
   purchaseRequests PurchaseRequest[]
   // gato:relations:end
 

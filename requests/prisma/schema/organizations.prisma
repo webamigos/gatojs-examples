@@ -16,6 +16,7 @@ model Organization {
   // gato:relations:start
   auditLogs AuditLog[]
   numberSequences NumberSequence[]
+  statusChanges StatusChange[]
   purchaseRequests PurchaseRequest[]
   // gato:relations:end
 

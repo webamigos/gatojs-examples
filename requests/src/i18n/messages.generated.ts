@@ -8,6 +8,7 @@ import type organizationsEn from "@/features/organizations/i18n/en.json";
 import type usersEn from "@/features/users/i18n/en.json";
 import type auditLogsEn from "@/features/audit-logs/i18n/en.json";
 import type numberingEn from "@/features/numbering/i18n/en.json";
+import type workflowsEn from "@/features/workflows/i18n/en.json";
 import type requestsEn from "@/features/requests/i18n/en.json";
 import type corePl from "@/app/messages/pl.json";
 import type accountPl from "@/features/account/i18n/pl.json";
@@ -18,6 +19,7 @@ import type organizationsPl from "@/features/organizations/i18n/pl.json";
 import type usersPl from "@/features/users/i18n/pl.json";
 import type auditLogsPl from "@/features/audit-logs/i18n/pl.json";
 import type numberingPl from "@/features/numbering/i18n/pl.json";
+import type workflowsPl from "@/features/workflows/i18n/pl.json";
 
 export type GatoMessages = {
   en: typeof coreEn & {
@@ -29,6 +31,7 @@ export type GatoMessages = {
     users: typeof usersEn;
     "audit-logs": typeof auditLogsEn;
     numbering: typeof numberingEn;
+    workflows: typeof workflowsEn;
     requests: typeof requestsEn;
   };
   pl: typeof corePl & {
@@ -40,6 +43,7 @@ export type GatoMessages = {
     users: typeof usersPl;
     "audit-logs": typeof auditLogsPl;
     numbering: typeof numberingPl;
+    workflows: typeof workflowsPl;
   };
 };
 export type MessageLocale = keyof GatoMessages;

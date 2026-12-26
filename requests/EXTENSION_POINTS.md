@@ -18,6 +18,7 @@ Configure under `modules.<key>` in `src/gato.config.ts`.
 | `organizations` | organizations | stable | Organizations, memberships, invitation acceptance and the no-organization page; accept, reject and get invitation hooks may see a link value as the id |
 | `requests` | requests | experimental | Purchase requests with document numbers and approval |
 | `users` | users | stable | Users page: user list, invitations, roles, impersonation. A module's auth.ts before hook runs after the impersonation check: never widen an approved request |
+| `workflows` | workflows | experimental | Statuses and transitions of a record, described in code, with a history of every change |
 
 ## Nav items
 
