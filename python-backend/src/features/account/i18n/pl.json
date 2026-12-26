@@ -1,0 +1,16 @@
+{
+  "nav": "Konto",
+  "title": "Konto",
+  "user-data": "Dane użytkownika",
+  "name": "Imię i nazwisko",
+  "email": "Email",
+  "description": "Zarządzaj swoimi danymi i hasłem.",
+  "description-passwords-off": "Zarządzaj swoimi danymi.",
+  "save-name": "Zapisz",
+  "name-saved": "Zapisano imię i nazwisko",
+  "name-invalid": "Podaj imię i nazwisko (od 1 do 100 znaków).",
+  "errors": {
+    "name-invalid": "Podaj imię i nazwisko (od 1 do 100 znaków).",
+    "name-save-failed": "Nie udało się zapisać imienia i nazwiska."
+  }
+}

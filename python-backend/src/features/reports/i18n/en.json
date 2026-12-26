@@ -1,0 +1,13 @@
+{
+  "nav": "Reports",
+  "title": "Reports",
+  "empty": "No reports yet",
+  "errors": {
+    "create-report-failed": "Could not create report",
+    "create-report-denied": "You do not have access to this action",
+    "create-report-invalid": "Check the entered data",
+    "quota-exceeded": "You have reached the limit of 100 reports"
+  },
+  "new-title": "Title of the new report",
+  "create": "Create report"
+}

@@ -1,0 +1,16 @@
+{
+  "stability": "experimental",
+  "description": "Reports",
+  "nav": {
+    "reports.home": {
+      "stability": "experimental",
+      "description": "Reports link in the sidebar"
+    }
+  },
+  "commands": {
+    "reports.create-report": {
+      "stability": "experimental",
+      "description": "Create report"
+    }
+  }
+}

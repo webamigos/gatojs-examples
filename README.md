@@ -39,6 +39,7 @@ The demo passwords are public. The demo data is only for your own computer: the 
 | [`saas`](saas)                     | Many organizations, public sign-up, three languages, and the modules for audit log, API keys, webhooks, uploads, legal pages and background jobs | `.env.example`, `src/features/legal/`, `scripts/seed-demo.ts` |
 | [`requests`](requests)             | An internal tool with its own feature: purchase requests with numbers and approval                                                               | `src/features/requests/`, `prisma/schema/requests.prisma`     |
 | [`ai-assistant`](ai-assistant)     | Internal articles that an AI app such as Claude Code can search through MCP                                                                      | `src/features/articles/mcp-tools.ts`                          |
+| [`python-backend`](python-backend) | A feature whose data lives in a separate Python service (FastAPI). Also needs [uv](https://docs.astral.sh/uv/getting-started/installation/)      | `src/features/reports/`, `service/`, `src/gato.config.ts`     |
 
 Each folder is a complete project with its own README. It also starts without the scripts of this repository: `npm install`, `npm run dev:local`, and `npm run seed:demo` in a second terminal. That way the app uses port 3000.
 
