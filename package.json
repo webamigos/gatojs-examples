@@ -1,0 +1,14 @@
+{
+  "name": "gatojs-examples",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "start": "node scripts/examples.mjs start",
+    "stop": "node scripts/examples.mjs stop",
+    "reset": "node scripts/examples.mjs reset"
+  }
+}
