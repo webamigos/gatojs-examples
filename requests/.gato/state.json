@@ -1,5 +1,5 @@
 {
-  "gatoVersion": "0.143.4",
+  "gatoVersion": "0.144.0",
   "gatoRepo": "https://github.com/webamigos/gatojs.git",
   "gatoFormat": 27,
   "project": {
@@ -166,10 +166,10 @@
       }
     },
     "core": {
-      "version": "0.99.4",
+      "version": "0.99.5",
       "manifest": {
         "name": "core",
-        "version": "0.99.4",
+        "version": "0.99.5",
         "description": "GatoJS core: auth, organizations, users, account, dashboard",
         "requires": [],
         "files": [
@@ -397,6 +397,8 @@
         "verify": null
       },
       "files": {
+        "package-lock.json": "managed",
+        "package.json": "managed",
         ".agents/skills/gato-code-review/SKILL.md": "a25cf96a037c73c2bbb1cf65655c1b722b8fcd79c84d0c23e23c78bf09968840",
         ".agents/skills/gato-extend/SKILL.md": "123c210f2e65566887b776d01b4cc46f8599781187cf768c2bbad6acf4402fef",
         ".agents/skills/gato-new-module/SKILL.md": "109db34053ec3eb3c61383651c4d7b6f67cf7396ef7c3e0b3df08d79f9137048",
@@ -424,7 +426,7 @@
         ".editorconfig": "49e53afa4ae47ecc7446a8b471792dbbc91575262b3d3b161b063801aa096f5f",
         ".env.example": "6bd083826227249c28e7a201c63dcf57a230cc9cbc5ca6c2fa90b405b81eb343",
         ".env.selfhost.example": "226056d0f5dfd736853279ae215a2cb32e46b1cfd7ed5c336aec82ffa532ad18",
-        ".gato/bin/gato.mjs": "9960886fae4b22fdb44244e6f9ab38d46e04000ddb427de794867d04225d61c5",
+        ".gato/bin/gato.mjs": "12e57b1cbd3ec5cf20ed7c347428610a5697f9592f04e01e1986702c5dc42d81",
         ".github/workflows/ci.yml": "94ed8ef97bd946081a297ba99b3d08069dbe10a78f342e9fb6d3fcc30034c16e",
         ".github/workflows/docker-publish.yml": "f94132c43b14850704131809b37e8a43c90c82d274c245a701a0c51ba763c34e",
         ".github/workflows/e2e-dev-console.yml": "be6146319440cdf4b96278bd46f0fdf8feb1f8d24bb6eddea2575b8c201e85aa",
@@ -497,8 +499,6 @@
         "e2e/write-messages.ts": "6ffc1bd68bcab84b509a72f202ae30494a0044a0cae7fe3de49794a01282ad51",
         "eslint.config.mjs": "2de905833a4d0b5712609eb02ce0e5af588d34803af6abf6f0a7f5328b0e1450",
         "next.config.ts": "3311b516fc25a908079ceb0fa9261b7b7aaf4385b56759875c12c48f2213bfb7",
-        "package-lock.json": "managed",
-        "package.json": "managed",
         "packages/env/package.json": "cd54467140558fb9daaa77c70f6545bd085d4331b2cdb23bf81f2176fab1c5ad",
         "packages/env/src/__tests__/call-log-retention-days.test.ts": "3dde6fd3f8f7a08af5d5d45ad165d1f206b24affc5e5a15afdfdf7dfa7827727",
         "packages/env/src/__tests__/check-build-env.test.ts": "3572431d76159806c4e55ab4b65bd73a0ac6da6cb4640b0ddd8ca6605a98ffec",
