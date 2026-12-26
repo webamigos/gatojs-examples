@@ -1,0 +1,118 @@
+{
+  "stability": "stable",
+  "description": "Sign-in, sign-up and password reset pages; a sign-up before hook may see a link value as invitationId: read it with readInvitationLinkValue",
+  "events": {
+    "auth.signed-up": {
+      "stability": "stable",
+      "description": "A user signed up, with or without an invitation, and got a membership; not emitted for an admin invite"
+    }
+  },
+  "slots": {
+    "auth.footer": {
+      "stability": "experimental",
+      "description": "Footer of the sign-in, sign-up and password pages. Contributions render for anonymous visitors: a component must not read the session to show user data here."
+    },
+    "auth.sign-in.header": {
+      "stability": "experimental",
+      "description": "Header of the sign-in card. Contributions render for anonymous visitors: a component must not read the session to show user data here."
+    },
+    "auth.sign-in.footer": {
+      "stability": "experimental",
+      "description": "Footer of the sign-in card. Contributions render for anonymous visitors: a component must not read the session to show user data here."
+    },
+    "auth.sign-up.header": {
+      "stability": "experimental",
+      "description": "Header of the sign-up card. Contributions render for anonymous visitors: a component must not read the session to show user data here."
+    },
+    "auth.sign-up.footer": {
+      "stability": "experimental",
+      "description": "Footer of the sign-up card. Contributions render for anonymous visitors: a component must not read the session to show user data here."
+    },
+    "auth.forgot-password.header": {
+      "stability": "experimental",
+      "description": "Header of the forgot-password card. Contributions render for anonymous visitors: a component must not read the session to show user data here."
+    },
+    "auth.forgot-password.footer": {
+      "stability": "experimental",
+      "description": "Footer of the forgot-password card. Contributions render for anonymous visitors: a component must not read the session to show user data here."
+    },
+    "auth.reset-password.header": {
+      "stability": "experimental",
+      "description": "Header of the reset-password card. Contributions render for anonymous visitors: a component must not read the session to show user data here."
+    },
+    "auth.reset-password.footer": {
+      "stability": "experimental",
+      "description": "Footer of the reset-password card. Contributions render for anonymous visitors: a component must not read the session to show user data here."
+    },
+    "auth.methods": {
+      "stability": "experimental",
+      "description": "Methods area of the sign-in and sign-up cards. Contributions render for anonymous visitors: a component must not read the session to show user data here."
+    }
+  },
+  "components": {
+    "auth.sign-in-form": {
+      "stability": "experimental",
+      "description": "Replace or wrap the sign-in form. Use authClient only (signIn.magicLink({ email, callbackURL })), no native social POST; stop if data.twoFactorRedirect is true."
+    },
+    "auth.sign-up-form": {
+      "stability": "experimental",
+      "description": "Replace or wrap the sign-up form. A replacement calls authClient, sends signupFields as documented, never posts natively to /api/auth/sign-in/social."
+    },
+    "auth.forgot-password-form": {
+      "stability": "experimental",
+      "description": "Replace or wrap the forgot-password form. A replacement calls authClient."
+    },
+    "auth.reset-password-form": {
+      "stability": "experimental",
+      "description": "Replace or wrap the reset-password form. A replacement calls authClient."
+    }
+  },
+  "emails": {
+    "auth.password-reset": {
+      "stability": "stable",
+      "description": "Password reset email with the reset link"
+    },
+    "auth.email-verification": {
+      "stability": "experimental",
+      "description": "Email address confirmation with the verification link, sent when auth.emailVerification is \"required\""
+    },
+    "auth.magic-link": {
+      "stability": "experimental",
+      "description": "Sign-in email with the one-time magic link, sent when a user asks for one on the sign-in page"
+    },
+    "auth.two-factor-changed": {
+      "stability": "experimental",
+      "description": "Notice that two-factor authentication was turned on, turned off or reset, or that backup codes were created or used; carries no link and no code"
+    }
+  },
+  "authPaths": {
+    "/sign-in/magic-link": {
+      "stability": "experimental",
+      "description": "better-auth requests a sign-in link; GatoJS mails it only to an address that can sign in, and answers the same for every address"
+    },
+    "/magic-link/verify": {
+      "stability": "experimental",
+      "description": "better-auth signs in with a link and may create the user; the sign-up gate decides"
+    },
+    "/two-factor/enable": {
+      "stability": "experimental",
+      "description": "better-auth creates the secret and the backup codes; nothing is on until the first code is confirmed"
+    },
+    "/two-factor/verify-totp": {
+      "stability": "experimental",
+      "description": "better-auth confirms the first code of an enrolment or finishes a sign-in with an app code; GatoJS accepts a code once"
+    },
+    "/two-factor/verify-backup-code": {
+      "stability": "experimental",
+      "description": "better-auth finishes a sign-in with a backup code; each code works once"
+    },
+    "/two-factor/disable": {
+      "stability": "experimental",
+      "description": "better-auth turns the second factor off after a password check; GatoJS ends the other sessions"
+    },
+    "/two-factor/generate-backup-codes": {
+      "stability": "experimental",
+      "description": "better-auth replaces the backup codes after a password check"
+    }
+  }
+}

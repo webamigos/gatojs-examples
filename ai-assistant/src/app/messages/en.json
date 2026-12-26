@@ -1,0 +1,111 @@
+{
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "close": "Close",
+    "delete": "Delete",
+    "edit": "Edit",
+    "add": "Add",
+    "create": "Create",
+    "search": "Search",
+    "loading": "Loading...",
+    "saving": "Saving...",
+    "all": "All",
+    "yes": "Yes",
+    "no": "No",
+    "clear-filters": "Clear filters",
+    "select": "Select...",
+    "columns": "Columns",
+    "columns-aria-label": "Show or hide table columns",
+    "columns-panel-title": "Visible columns",
+    "columns-reset": "Reset",
+    "search-placeholder": "Search...",
+    "no-results": "No results",
+    "notFound": {
+      "title": "Page not found",
+      "description": "The page you are looking for does not exist or has been moved.",
+      "backHome": "Back to the home page"
+    },
+    "table": {
+      "rows-per-page": "Rows per page",
+      "previous": "Previous",
+      "next": "Next",
+      "range": "{from, number}–{to, number} of {total, number}"
+    }
+  },
+  "errors": {
+    "generic": "Something went wrong. Please try again.",
+    "connection": "Connection error. Please try again.",
+    "not-found": "Page not found.",
+    "forbidden": "Access denied."
+  },
+  "sidebar": {
+    "open-menu": "Open menu",
+    "close-menu": "Close menu",
+    "collapse": "Collapse menu",
+    "expand": "Expand menu",
+    "logout": "Sign out",
+    "user-fallback": "User",
+    "account": "Account"
+  },
+  "serviceMode": {
+    "banner": "Service mode: {name}",
+    "dialog-title": "Service mode",
+    "dialog-description": "You are changing data of organization {name} in service mode.",
+    "dialog-cancel": "Cancel",
+    "dialog-confirm": "Change"
+  },
+  "core": {
+    "errors": {
+      "service-mode-confirmation-required": "Confirm the change in service mode",
+      "session-expired": "Your session has expired. Sign in again.",
+      "denied": "You do not have permission",
+      "invalid-input": "Invalid data",
+      "impersonation-blocked": "This action is not available while you act as another user. Return to your own account first.",
+      "external-unavailable": "The service is not available right now. Try again in a moment.",
+      "external-timeout": "The service did not respond in time. Try again.",
+      "external-busy": "The service is busy. Try again in a moment.",
+      "external-not-found": "The item was not found.",
+      "external-conflict": "The data has changed. Refresh the page and try again.",
+      "external-rejected": "The service rejected the request.",
+      "external-bad-response": "The service returned an unexpected response."
+    },
+    "auth-errors": {
+      "signup-disabled": "Sign-up is disabled",
+      "signup-handler-failed": "We could not finish creating your account. Try again.",
+      "invitation-invalid": "The invitation is invalid or has expired",
+      "app-not-configured": "The app is not set up yet. Contact the administrator.",
+      "organization-admin-required": "Managing the organization requires the admin role",
+      "user-already-exists": "An account with this email already exists",
+      "password-too-long": "The password is too long",
+      "invalid-name": "The name must be 1 to 100 characters long and must not contain control characters.",
+      "invalid-image": "The image must be an https:// address of at most 2048 characters.",
+      "organization-already-exists": "An organization with this name already exists",
+      "organization-create-forbidden": "You cannot create a new organization",
+      "already-member": "This person is already a member of the organization",
+      "already-invited": "This person has already been invited",
+      "invite-forbidden": "You cannot invite people to this organization",
+      "invitation-limit": "The invitation limit has been reached",
+      "membership-limit": "The organization member limit has been reached",
+      "member-remove-forbidden": "You cannot remove this member",
+      "last-owner": "You cannot leave the organization as its only owner",
+      "invalid-role": "Invalid organization role",
+      "role-not-assignable": "You cannot assign this role",
+      "account-page-only": "This change is only available on the account page."
+    }
+  },
+  "mail": {
+    "errors": {
+      "provider-failed": "The email could not be sent",
+      "invalid-recipient": "Invalid email address",
+      "invalid-header": "Invalid subject or sender name",
+      "attachments-unsupported": "Attachments are not supported",
+      "queue-failed": "The email could not be queued",
+      "too-large": "The email is too large",
+      "attachment-not-found": "Attachment not found",
+      "attachment-forbidden": "No access to the attachment",
+      "attachment-type": "This attachment type is not allowed",
+      "attachment-read-failed": "The attachment could not be read."
+    }
+  }
+}

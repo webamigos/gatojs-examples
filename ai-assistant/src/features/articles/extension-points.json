@@ -1,0 +1,16 @@
+{
+  "stability": "experimental",
+  "description": "Internal articles that people and AI apps can read",
+  "nav": {
+    "articles.home": {
+      "stability": "experimental",
+      "description": "Articles link in the sidebar"
+    }
+  },
+  "mcpTools": {
+    "articles.search": {
+      "stability": "experimental",
+      "description": "Returns the internal articles of the organization that match a word"
+    }
+  }
+}

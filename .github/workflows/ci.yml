@@ -20,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        example: [minimal, saas, requests]
+        example: [minimal, saas, requests, ai-assistant]
     defaults:
       run:
         working-directory: ${{ matrix.example }}
