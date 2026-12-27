@@ -8,8 +8,8 @@ import { trackAudit } from "@/shared/lib/audit";
 import { prisma } from "@/shared/lib/prisma";
 import { createWebhookSecret } from "@/shared/lib/signing";
 
-const KEY_NAME = "Demo integration";
-const ENDPOINT_DESCRIPTION = "Example: enter your own address, then enable";
+const KEY_NAME = "ERP";
+const ENDPOINT_DESCRIPTION = "ERP: enter your own address, then enable";
 
 type Owner = { organizationId: string; userId: string };
 
@@ -25,7 +25,7 @@ export async function createDemoApiKey({
     return null;
   }
   const { plaintext, displayPrefix } = generateApiKey();
-  const scopes = ["organization:read"];
+  const scopes = ["organization:read", "documents:read"];
   const { id } = await prisma.apiKey.create({
     data: {
       organizationId,
@@ -59,12 +59,12 @@ export async function createDemoEndpoint({
   if (existing !== null) {
     return;
   }
-  const events = ["api-keys.created", "organizations.member-added"];
+  const events = ["documents.added", "documents.deleted"];
   const { id } = await prisma.webhookEndpoint.create({
     data: {
       organizationId,
       createdById: userId,
-      url: "https://hooks.example.com/acme",
+      url: "https://erp.example.com/webhooks/documents",
       description: ENDPOINT_DESCRIPTION,
       events,
       secretCiphertext: await sealSecret(organizationId, createWebhookSecret()),
@@ -80,6 +80,6 @@ export async function createDemoEndpoint({
     action: "webhook.endpoint_created",
     entityType: "webhook_endpoint",
     entityId: id,
-    newData: { host: "hooks.example.com", events },
+    newData: { host: "erp.example.com", events },
   });
 }
