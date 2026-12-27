@@ -1,6 +1,0 @@
-apiVersion: v2
-name: gatojs-example-saas
-description: SaaS Example on Kubernetes - the Next.js app, its database migrations and its uploads volume.
-type: application
-version: 0.1.0
-appVersion: "0.1.0"
