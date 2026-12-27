@@ -41,6 +41,7 @@ const typescriptFiles = ["**/*.{ts,tsx,mts,cts}"];
 export const rules = {
   curly: ["error", "all"],
   eqeqeq: ["error", "always", { null: "ignore" }],
+  "no-alert": "error",
   "no-console": "error",
   "no-nested-ternary": "error",
 };
@@ -51,6 +52,23 @@ export const typescriptRules = {
     { prefer: "type-imports", disallowTypeAnnotations: false },
   ],
 };
+
+const onPurpose = "^_";
+
+export function unusedNames(severity) {
+  return {
+    rules: {
+      "@typescript-eslint/no-unused-vars": [
+        severity,
+        {
+          argsIgnorePattern: onPurpose,
+          varsIgnorePattern: onPurpose,
+          caughtErrorsIgnorePattern: onPurpose,
+        },
+      ],
+    },
+  };
+}
 
 export function restrictedSyntax(extra = []) {
   const anywhere = [...errorNameFromClassName, ...extra];
