@@ -3927,7 +3927,66 @@
       }
     }
   },
-  "projectModules": {},
+  "projectModules": {
+    "customers": {
+      "manifest": {
+        "name": "customers",
+        "version": "0.1.0",
+        "description": "Only the company creates an organization for a new customer",
+        "requires": [],
+        "files": [
+          "src/features/customers/**"
+        ],
+        "dependencies": {},
+        "devDependencies": {},
+        "env": [],
+        "schemaRelations": [],
+        "compose": null,
+        "selfhostCompose": null,
+        "ciSteps": null,
+        "workspaces": [],
+        "scripts": {},
+        "verify": null
+      }
+    },
+    "documents": {
+      "manifest": {
+        "name": "documents",
+        "version": "0.1.0",
+        "description": "Documents that the company and a customer share",
+        "requires": [
+          "api-keys",
+          "audit-logs",
+          "uploads"
+        ],
+        "files": [
+          "prisma/schema/documents.prisma",
+          "src/features/documents/**",
+          "src/app/[locale]/(app)/documents/**",
+          "src/app/api/v1/documents/**"
+        ],
+        "dependencies": {},
+        "devDependencies": {},
+        "env": [],
+        "schemaRelations": [
+          {
+            "model": "Organization",
+            "field": "customerDocuments CustomerDocument[]"
+          },
+          {
+            "model": "User",
+            "field": "customerDocuments CustomerDocument[]"
+          }
+        ],
+        "compose": null,
+        "selfhostCompose": null,
+        "ciSteps": null,
+        "workspaces": [],
+        "scripts": {},
+        "verify": null
+      }
+    }
+  },
   "ejected": {
     ".env.example": {
       "reason": "This example turns on MULTI_ORG",

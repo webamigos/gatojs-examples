@@ -24,6 +24,7 @@ model Organization {
   webhookEvents WebhookEvent[]
   webhookDeliveries WebhookDelivery[]
   webhookAttempts WebhookAttempt[]
+  customerDocuments CustomerDocument[]
   // gato:relations:end
 
   @@map("organizations")

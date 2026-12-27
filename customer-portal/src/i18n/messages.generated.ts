@@ -12,6 +12,8 @@ import type jobsEn from "@/features/jobs/i18n/en.json";
 import type legalEn from "@/features/legal/i18n/en.json";
 import type uploadsEn from "@/features/uploads/i18n/en.json";
 import type webhooksEn from "@/features/webhooks/i18n/en.json";
+import type customersEn from "@/features/customers/i18n/en.json";
+import type documentsEn from "@/features/documents/i18n/en.json";
 import type corePl from "@/app/messages/pl.json";
 import type accountPl from "@/features/account/i18n/pl.json";
 import type authPl from "@/features/auth/i18n/pl.json";
@@ -25,6 +27,8 @@ import type jobsPl from "@/features/jobs/i18n/pl.json";
 import type legalPl from "@/features/legal/i18n/pl.json";
 import type uploadsPl from "@/features/uploads/i18n/pl.json";
 import type webhooksPl from "@/features/webhooks/i18n/pl.json";
+import type customersPl from "@/features/customers/i18n/pl.json";
+import type documentsPl from "@/features/documents/i18n/pl.json";
 import type coreDe from "@/app/messages/de.json";
 import type accountDe from "@/features/account/i18n/de.json";
 import type authDe from "@/features/auth/i18n/de.json";
@@ -38,6 +42,8 @@ import type jobsDe from "@/features/jobs/i18n/de.json";
 import type legalDe from "@/features/legal/i18n/de.json";
 import type uploadsDe from "@/features/uploads/i18n/de.json";
 import type webhooksDe from "@/features/webhooks/i18n/de.json";
+import type customersDe from "@/features/customers/i18n/de.json";
+import type documentsDe from "@/features/documents/i18n/de.json";
 
 export type GatoMessages = {
   en: typeof coreEn & {
@@ -53,6 +59,8 @@ export type GatoMessages = {
     legal: typeof legalEn;
     uploads: typeof uploadsEn;
     webhooks: typeof webhooksEn;
+    customers: typeof customersEn;
+    documents: typeof documentsEn;
   };
   pl: typeof corePl & {
     account: typeof accountPl;
@@ -67,6 +75,8 @@ export type GatoMessages = {
     legal: typeof legalPl;
     uploads: typeof uploadsPl;
     webhooks: typeof webhooksPl;
+    customers: typeof customersPl;
+    documents: typeof documentsPl;
   };
   de: typeof coreDe & {
     account: typeof accountDe;
@@ -81,6 +91,8 @@ export type GatoMessages = {
     legal: typeof legalDe;
     uploads: typeof uploadsDe;
     webhooks: typeof webhooksDe;
+    customers: typeof customersDe;
+    documents: typeof documentsDe;
   };
 };
 export type MessageLocale = keyof GatoMessages;

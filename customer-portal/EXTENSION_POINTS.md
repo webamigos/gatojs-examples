@@ -13,8 +13,10 @@ Configure under `modules.<key>` in `src/gato.config.ts`.
 | `api-keys` | api-keys | stable | Organization API keys with peppered secrets and scopes |
 | `audit-logs` | audit-logs | stable | Organization audit log with a sink and redaction of sensitive data |
 | `auth` | auth | stable | Sign-in, sign-up and password reset pages; a sign-up before hook may see a link value as invitationId: read it with readInvitationLinkValue |
+| `customers` | customers | experimental | Only the company creates an organization for a new customer |
 | `dashboard` | dashboard | stable | Dashboard page and its sections |
 | `devtools` | devtools | experimental | Development-only console showing commands, events, queries and requests of the running app |
+| `documents` | documents | experimental | Documents that the company and a customer share |
 | `encryption` | encryption | stable | Per-organization envelope encryption with data keys wrapped by a master key |
 | `jobs` | jobs | stable | Background jobs and schedules on BullMQ and Redis, enqueued through a transactional outbox |
 | `legal` | legal | stable | Public terms and privacy pages and an opt-in cookie consent banner |
@@ -34,6 +36,7 @@ Reorder or hide under `modules.<module>.nav` in `src/gato.config.ts`.
 | `api-keys.list` | api-keys | stable | API keys link in the sidebar |
 | `audit-logs.list` | audit-logs | stable | Audit log link in the sidebar |
 | `dashboard.home` | dashboard | stable | Dashboard link in the sidebar |
+| `documents.home` | documents | experimental | Documents link in the sidebar |
 | `jobs.admin` | jobs | stable | Jobs admin page link in the sidebar, visible to global admins only |
 | `organizations.settings` | organizations | stable | Organization settings link in the sidebar |
 | `users.list` | users | stable | Users link in the sidebar (Members when MULTI_ORG is on) |
@@ -93,6 +96,8 @@ Subscribe from `subscribers.ts`; subscribers run after the operation succeeded.
 | `api-keys.deleted` | api-keys | stable | An API key was deleted from the organization | yes |
 | `api-keys.revoked` | api-keys | stable | An API key was revoked and no longer authenticates | yes |
 | `auth.signed-up` | auth | stable | A user signed up, with or without an invitation, and got a membership; not emitted for an admin invite |  |
+| `documents.added` | documents | stable | A document was added by the company or sent by the customer | yes |
+| `documents.deleted` | documents | stable | A document was deleted with its file | yes |
 | `jobs.failed` | jobs | stable | An organization job failed for good: its last attempt failed, it failed unrecoverably, or it stalled too often |  |
 | `organizations.created` | organizations | stable | An organization was created with its owner |  |
 | `organizations.deleted` | organizations | stable | An organization was deleted with everything that cascades with it; subscribers run after the delete, so they must not write rows for it |  |
@@ -134,6 +139,9 @@ Add `before` hooks from `command-hooks.ts`.
 | `api-keys.create` | api-keys | stable | Create an API key with a name and scopes |
 | `api-keys.delete` | api-keys | stable | Delete an API key of the organization |
 | `api-keys.revoke` | api-keys | stable | Revoke an API key of the organization |
+| `documents.add` | documents | experimental | Add a document for the customer |
+| `documents.delete` | documents | experimental | Delete a document with its file |
+| `documents.send` | documents | experimental | Send a file from the customer to the company |
 | `jobs.retry` | jobs | stable | Retry a failed job from the admin page; global admins only, audited |
 | `jobs.run-now` | jobs | stable | Enqueue an app-wide schedule's job now from the admin page; global admins only, audited |
 | `organizations.resend-invitation` | organizations | experimental | Resend a pending or expired invitation; emits users.invitation-resent; before hooks run before its role is checked, so also for a person who is then refused |
@@ -185,6 +193,7 @@ Check with `can(context, key)` or `requirePermission(key)`; change default roles
 
 | Key | Module | Label | Description |
 | --- | --- | --- | --- |
+| `documents.manage` | documents | experimental | Add and delete the documents of a customer |
 | `organizations.manage-settings` | organizations | stable | Change organization settings such as the timezone (default: owner, admin) |
 | `organizations.view-members` | organizations | experimental | List the members with their names and roles through the tool organizations.list-members (default: owner, admin) |
 | `uploads.delete-others` | uploads | stable | Delete files uploaded by other members (default: owner, admin) |
