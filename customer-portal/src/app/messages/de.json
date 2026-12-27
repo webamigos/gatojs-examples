@@ -26,6 +26,9 @@
       "description": "Die gesuchte Seite gibt es nicht oder sie wurde verschoben.",
       "backHome": "Zur Startseite"
     },
+    "record-changed": {
+      "reload": "Load the current version"
+    },
     "table": {
       "rows-per-page": "Zeilen pro Seite",
       "previous": "Zurück",
@@ -62,6 +65,8 @@
       "denied": "Sie haben keine Berechtigung",
       "invalid-input": "Ungültige Daten",
       "impersonation-blocked": "This action is not available while you act as another user. Return to your own account first.",
+      "record-changed": "Somebody saved this record first. Your changes are not saved.",
+      "record-not-found": "The record was not found",
       "external-unavailable": "The service is not available right now. Try again in a moment.",
       "external-timeout": "The service did not respond in time. Try again.",
       "external-busy": "The service is busy. Try again in a moment.",
