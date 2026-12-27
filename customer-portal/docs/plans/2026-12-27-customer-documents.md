@@ -77,6 +77,17 @@ World: Anna is `admin` in Acme and in Globex. Carol is `member` of Acme, Dan is 
 3. `?limit=1` with two documents → one item and `hasMore: true`; `?limit=1&offset=1` → the other one and `hasMore: false`.
 4. `?limit=0`, `?limit=101`, `?limit=abc` and `?offset=-1` → 422 and `{ error: "invalid_input" }`.
 
+### The dashboard
+
+The first page after sign-in is the dashboard. `app.homePath` cannot name the page of a project module: the tests of GatoJS switch project modules off and then reject the path.
+
+`LatestDocuments({ documents })` in `src/features/documents/components/latest-documents.tsx`, `documents` is `DocumentRow[]`, the newest first. `src/features/documents/slots.ts` adds it to `dashboard.sections` as `documents.latest`.
+
+1. Seven documents → a heading `Latest documents` and the first five titles, in the given order. The sixth is not there.
+2. A title is a link to the file of the document, its accessible name is the title. The kind and the date (`Jan 20, 2027`) are next to it, outside the link.
+3. A link `All documents` leads to `/documents`, also when there are no documents.
+4. No documents → the text `No documents yet`.
+
 ### Who creates an organization
 
 1. `auth.api.createOrganization` or `POST /api/auth/organization/create` with the session of a user with the global role `user`, also an `admin` of a customer → 403 with the code `ORGANIZATION_ADMIN_REQUIRED`, no organization.
