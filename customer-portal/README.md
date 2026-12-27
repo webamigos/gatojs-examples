@@ -1,13 +1,15 @@
 # Customer Portal
 
-GatoJS set up for many customers: each one has its own organization, anyone can sign up, and the app speaks English, Polish and German. Modules: `audit-logs`, `api-keys`, `webhooks`, `uploads`, `legal` and `jobs` (with the modules they need: `storage` and `encryption`).
+A company shares offers, orders, delivery notes and invoices with its customers in one place. Each customer signs in and sees only their own documents, and can send files back.
+
+The company here is Brightline, a print and packaging firm. It does not exist. Acme and Globex are its customers. Modules: `audit-logs`, `api-keys`, `webhooks`, `uploads`, `legal` and `jobs` (with the modules they need: `storage` and `encryption`). Languages: English, Polish and German.
 
 ## Start this example
 
 From the root of the repository:
 
 ```bash
-npm start saas
+npm start customer-portal
 ```
 
 Or in this folder, without the script of the repository:
@@ -18,28 +20,56 @@ npm run dev:local
 npm run seed:demo   # in a second terminal, when the app runs
 ```
 
-Accounts (local only, password `demo-password`): `admin@example.com`, `anna@example.com` (owner of Acme, member of Globex), `basia@example.com` (owner of Globex).
+Accounts (local only, password `demo-password`):
+
+| Account             | Who it is                                   | What this person sees                         |
+| ------------------- | ------------------------------------------- | --------------------------------------------- |
+| `anna@example.com`  | Works at Brightline, serves Acme and Globex | The documents of both, one customer at a time |
+| `basia@example.com` | Works at Brightline, serves only Globex     | The documents of Globex                       |
+| `carol@example.com` | Works at the customer Acme                  | The documents of Acme                         |
+| `dan@example.com`   | Works at the customer Globex                | The documents of Globex                       |
+| `admin@example.com` | Manages the app at Brightline               | Every customer and every account              |
 
 ## What to look at
 
-- Sign in as `anna@example.com` and change the organization in the sidebar. In Globex, Anna is only a member and sees less.
-- Sign out and create a new account at `/sign-up`. The new person gets a new organization.
-- Call the API with the key that the first start printed. The call appears in the activity of the key under **API keys**.
-- Open **Webhooks**. The example endpoint is off: enter your own address before you turn it on.
-- Sign in as `admin@example.com` and open `/admin/jobs` to see the queues of the worker.
-- Open `/de/terms`. The legal texts are samples: Acme Ltd. does not exist.
-- `uploads` has no page of its own. It gives your features the `<FileUpload>` component and `POST /api/uploads/raw`.
+- **A customer sees only their own documents.** Sign in as `carol@example.com`, then in a private window as `dan@example.com`. The lists have nothing in common.
+- **A link does not help either.** As Carol, copy the address of a **Download** button and open it as Dan. The answer is 404, the same as for a file that does not exist.
+- **The company works with many customers.** Sign in as `anna@example.com` and change the customer at the top of the sidebar. Add a document and look at the list as the customer.
+- **A customer only reads and sends.** Carol has no button to delete or to add an invoice. She can send a file to Brightline, and it appears as “From customer”.
+- **Every change has an author.** As Anna, open **Audit log**.
+- **People come by invitation.** As Anna, open **Members** and invite somebody. The mail is in the local mailbox: the first start printed its address. Choose the role **Member** for people of the customer. **Admin** is for your own staff, because it may add and delete documents.
+- **Only the company adds a customer.** As `admin@example.com`, choose **Create organization** in the list at the top of the sidebar. Everybody else sees this entry too, but the server refuses.
+- **Three languages.** Open `/de/documents` or `/pl/documents`. The terms at `/de/terms` are sample texts.
 
-| File                                   | What it does                                                                                                                                                         |
-| -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `.env.example`                         | `MULTI_ORG=true` and `AUTH_PUBLIC_SIGNUP=true`. It is a GatoJS file, so the change is recorded with `npx gato eject`                                                 |
-| `src/features/legal/legal.config.ts`   | Cookie banner and the terms checkbox at sign-up                                                                                                                      |
-| `src/features/legal/content/`          | Sample terms and privacy policy in three languages                                                                                                                   |
-| `src/features/*/i18n/de.json`          | German texts: menus, sign-in, sign-up, account, organization and legal pages. The other texts are still English, as `npx gato locales` leaves them in a new language |
-| `src/app/api/v1/organization/route.ts` | An endpoint for API keys                                                                                                                                             |
-| `scripts/seed-demo.ts`                 | The accounts and data of this example                                                                                                                                |
+## The link to your ERP
 
-Before you use this set-up for real people, set `auth: { emailVerification: "required" }` in `src/gato.config.ts`, so that a new account needs a confirmed e-mail address.
+Most companies already have their documents in an ERP or an accounting program. Two modules connect it, for one customer at a time:
+
+- **API key**: the ERP reads the list with the key that the first start printed: `GET /api/v1/documents?limit=50&offset=0`. The key belongs to Acme, so it never sees Globex. The calls are under **API keys**. The files themselves are not in the API of this example.
+- **Webhook**: the app tells the ERP about `documents.added` and `documents.deleted`, for instance when a customer sends a file. The example endpoint is off: enter your own address before you turn it on.
+
+## What a customer is here
+
+A customer is an organization of GatoJS. The staff of the company are members of the organizations they serve, with the role **Admin**. The people of the customer have the role **Member**. The same set-up fits the branches of a company or the companies of a group.
+
+This means that customers and staff use the same app. It is not a separate portal with its own address and look. Such a portal is only an idea, and [we collect opinions about it](https://github.com/webamigos/gatojs/discussions/641).
+
+| File                                        | What it does                                                                                                                                                                                                    |
+| ------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/features/documents/module.ts`          | Menu entry, the permission `documents.manage`, the allowed files, audit actions and the scope for an API key                                                                                                    |
+| `src/features/documents/services/commands/` | Add, send and delete a document                                                                                                                                                                                 |
+| `src/features/documents/services/queries/`  | The list with search, a filter, sorting and pages                                                                                                                                                               |
+| `src/features/documents/command-hooks.ts`   | Nobody deletes a file while a document needs it                                                                                                                                                                 |
+| `src/app/api/v1/documents/route.ts`         | The list for an API key                                                                                                                                                                                         |
+| `src/features/documents/__tests__/`         | Tests, also for the border between two customers                                                                                                                                                                |
+| `src/features/customers/auth.ts`            | Only a global admin creates an organization                                                                                                                                                                     |
+| `src/features/documents/slots.ts`           | The newest documents on the dashboard, the first page after sign-in                                                                                                                                             |
+| `src/features/legal/`                       | Cookie banner and sample terms in three languages                                                                                                                                                               |
+| `src/features/*/i18n/de.json`               | German texts for documents, files, sign-in, account and legal pages. Most pages for staff (members, audit log, API keys, webhooks, jobs) are still English, as `npx gato locales` leaves them in a new language |
+| `.env.example`                              | `MULTI_ORG=true` and `AUTH_PUBLIC_SIGNUP=false`: many customers, by invitation only                                                                                                                             |
+| `scripts/seed-demo.ts`                      | The accounts and documents of this example                                                                                                                                                                      |
+| `docs/plans/`                               | The plan of the feature, written before the code                                                                                                                                                                |
+| `projectModules` in `.gato/state.json`      | How GatoJS knows the two features of this project                                                                                                                                                               |
 
 The rest of this file is the README of every GatoJS project.
 
