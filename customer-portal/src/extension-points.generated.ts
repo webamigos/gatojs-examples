@@ -121,7 +121,7 @@ export const extensionPoints = {
     { key: "documents.delete", module: "documents", stability: "experimental", description: "Delete a document with its file" },
     { key: "documents.send", module: "documents", stability: "experimental", description: "Send a file from the customer to the company" },
     { key: "jobs.retry", module: "jobs", stability: "stable", description: "Retry a failed job from the admin page; global admins only, audited" },
-    { key: "jobs.run-now", module: "jobs", stability: "stable", description: "Enqueue an app-wide schedule's job now from the admin page; global admins only, audited" },
+    { key: "jobs.run-now", module: "jobs", stability: "stable", description: "Enqueue a schedule's job now from the admin page, an organization schedule for the active organization only; global admins only, audited" },
     { key: "organizations.resend-invitation", module: "organizations", stability: "experimental", description: "Resend a pending or expired invitation; emits users.invitation-resent; before hooks run before its role is checked, so also for a person who is then refused" },
     { key: "organizations.update-timezone", module: "organizations", stability: "stable", description: "Change the organization timezone (null = the app default); emits organizations.timezone-changed" },
     { key: "uploads.delete", module: "uploads", stability: "stable", description: "Delete a file of the organization from the database and storage" },

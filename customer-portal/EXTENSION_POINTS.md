@@ -143,7 +143,7 @@ Add `before` hooks from `command-hooks.ts`.
 | `documents.delete` | documents | experimental | Delete a document with its file |
 | `documents.send` | documents | experimental | Send a file from the customer to the company |
 | `jobs.retry` | jobs | stable | Retry a failed job from the admin page; global admins only, audited |
-| `jobs.run-now` | jobs | stable | Enqueue an app-wide schedule's job now from the admin page; global admins only, audited |
+| `jobs.run-now` | jobs | stable | Enqueue a schedule's job now from the admin page, an organization schedule for the active organization only; global admins only, audited |
 | `organizations.resend-invitation` | organizations | experimental | Resend a pending or expired invitation; emits users.invitation-resent; before hooks run before its role is checked, so also for a person who is then refused |
 | `organizations.update-timezone` | organizations | stable | Change the organization timezone (null = the app default); emits organizations.timezone-changed |
 | `uploads.delete` | uploads | stable | Delete a file of the organization from the database and storage |
