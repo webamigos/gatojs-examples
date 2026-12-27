@@ -1,19 +1,19 @@
 {
-  "action-upload-created": "File uploaded",
-  "action-upload-deleted": "File deleted",
-  "error-too-large": "File is too large",
-  "error-unsupported-type": "Unsupported file type",
-  "error-generic": "Could not upload the file",
-  "error-too-slow": "Your connection is too slow for this file. Try again on a faster one.",
-  "progress": "{percent}% sent",
-  "uploaded": "File uploaded: {name}",
-  "cancel": "Cancel upload",
-  "file-label": "Choose a file",
-  "permission-delete-others": "Delete files uploaded by others",
-  "permission-view-all": "See all files",
+  "action-upload-created": "Datei hochgeladen",
+  "action-upload-deleted": "Datei gelöscht",
+  "error-too-large": "Die Datei ist zu groß",
+  "error-unsupported-type": "Dieser Dateityp ist nicht erlaubt",
+  "error-generic": "Die Datei konnte nicht hochgeladen werden",
+  "error-too-slow": "Ihre Verbindung ist zu langsam für diese Datei. Versuchen Sie es mit einer schnelleren.",
+  "progress": "{percent} % gesendet",
+  "uploaded": "Datei hochgeladen: {name}",
+  "cancel": "Hochladen abbrechen",
+  "file-label": "Datei auswählen",
+  "permission-delete-others": "Dateien anderer Personen löschen",
+  "permission-view-all": "Alle Dateien sehen",
   "errors": {
-    "delete-failed": "Could not delete the file",
-    "delete-denied": "You do not have permission to delete this file",
-    "unknown_purpose": "Unknown upload purpose"
+    "delete-failed": "Die Datei konnte nicht gelöscht werden",
+    "delete-denied": "Sie dürfen diese Datei nicht löschen",
+    "unknown_purpose": "Unbekannter Zweck der Datei"
   }
 }
