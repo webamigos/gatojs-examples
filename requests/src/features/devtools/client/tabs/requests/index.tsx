@@ -9,12 +9,14 @@ import {
   requestChildRow,
   requestChildren,
   requestRows,
+  statusTone,
   type RequestDetail,
   type RequestRow,
 } from "../../../contracts/views/requests";
 import type { DevtoolsEntry } from "@/shared/lib/devtools/kinds";
 import { useEntries } from "../../use-entries";
 import { TabEmpty } from "../tab-empty";
+import { WindowedRows } from "../windowed-rows";
 
 function RequestDetails({
   id,
@@ -67,17 +69,18 @@ function RequestTitle({ row }: { row: RequestRow }) {
     );
   }
   const tone = methodTone(row.method);
+  const name = row.toolName ?? row.commandKey;
   return (
-    <span className="flex min-w-0 flex-1 items-center gap-2">
+    <span className="flex min-w-0 flex-[1_1_12rem] items-center gap-2">
       <Badge variant={tone} data-tone={tone} className="font-mono">
         {row.method}
       </Badge>{" "}
       <span className="min-w-0 wrap-anywhere font-mono text-xs text-foreground">
         {row.path}
       </span>
-      {row.commandKey === null ? null : (
+      {name === null ? null : (
         <span className="min-w-0 wrap-anywhere font-mono text-xs text-muted-foreground">
-          {` · ${row.commandKey}`}
+          {` · ${name}`}
         </span>
       )}
     </span>
@@ -113,7 +116,7 @@ function RequestItem({
       >
         <RequestTitle row={row} />
         {row.detail === null ? null : (
-          <span className="text-xs text-muted-foreground">
+          <span className="min-w-0 wrap-anywhere text-xs text-muted-foreground">
             {detailText(row.detail)}
           </span>
         )}
@@ -122,7 +125,8 @@ function RequestItem({
         ) : null}
         {row.status === null ? null : (
           <Badge
-            variant="secondary"
+            variant={statusTone(row.status)}
+            data-tone={statusTone(row.status)}
             aria-label={t("statusLabel", { status: row.status })}
           >
             {row.status}
@@ -148,7 +152,7 @@ function RequestItem({
 export function RequestsTab() {
   const t = useTranslations("requests");
   const entries = useEntries();
-  const rows = requestRows(entries);
+  const rows = useMemo(() => requestRows(entries), [entries]);
   const [openSeq, setOpenSeq] = useState<number | null>(null);
 
   if (rows.length === 0) {
@@ -156,8 +160,12 @@ export function RequestsTab() {
   }
 
   return (
-    <ul className="flex flex-col divide-y divide-border">
-      {rows.map((row) => (
+    <WindowedRows
+      rows={rows}
+      chosenSeq={openSeq}
+      className="flex flex-col divide-y divide-border"
+    >
+      {(row) => (
         <RequestItem
           key={row.seq}
           row={row}
@@ -165,7 +173,7 @@ export function RequestsTab() {
           onToggle={() => setOpenSeq(openSeq === row.seq ? null : row.seq)}
           entries={entries}
         />
-      ))}
-    </ul>
+      )}
+    </WindowedRows>
   );
 }

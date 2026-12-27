@@ -2,5 +2,6 @@
 import gatoConfig from "@/gato.config";
 import { enabledModuleEntries } from "@/shared/lib/modules/gato-config";
 import { devtoolsTabs as devtoolsDevtoolsTabs } from "@/features/devtools/devtools";
+import { devtoolsTabs as mcpDevtoolsTabs } from "@/features/mcp/devtools";
 
-export const moduleDevtoolsTabs = enabledModuleEntries([{ module: "devtools", value: devtoolsDevtoolsTabs }], gatoConfig);
+export const moduleDevtoolsTabs = enabledModuleEntries([{ module: "devtools", value: devtoolsDevtoolsTabs }, { module: "mcp", value: mcpDevtoolsTabs }], gatoConfig);
