@@ -1,0 +1,28 @@
+{
+  "documents.added": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "documentId": {
+        "type": "string"
+      },
+      "kind": {
+        "type": "string",
+        "enum": ["OFFER", "ORDER", "DELIVERY_NOTE", "INVOICE", "FROM_CUSTOMER"]
+      }
+    },
+    "required": ["documentId", "kind"],
+    "additionalProperties": false
+  },
+  "documents.deleted": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "properties": {
+      "documentId": {
+        "type": "string"
+      }
+    },
+    "required": ["documentId"],
+    "additionalProperties": false
+  }
+}

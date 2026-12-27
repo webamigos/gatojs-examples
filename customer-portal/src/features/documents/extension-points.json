@@ -1,0 +1,42 @@
+{
+  "stability": "experimental",
+  "description": "Documents that the company and a customer share",
+  "nav": {
+    "documents.home": {
+      "stability": "experimental",
+      "description": "Documents link in the sidebar"
+    }
+  },
+  "permissions": {
+    "documents.manage": {
+      "stability": "experimental",
+      "description": "Add and delete the documents of a customer"
+    }
+  },
+  "commands": {
+    "documents.add": {
+      "stability": "experimental",
+      "description": "Add a document for the customer"
+    },
+    "documents.send": {
+      "stability": "experimental",
+      "description": "Send a file from the customer to the company"
+    },
+    "documents.delete": {
+      "stability": "experimental",
+      "description": "Delete a document with its file"
+    }
+  },
+  "events": {
+    "documents.added": {
+      "stability": "stable",
+      "description": "A document was added by the company or sent by the customer",
+      "webhook": true
+    },
+    "documents.deleted": {
+      "stability": "stable",
+      "description": "A document was deleted with its file",
+      "webhook": true
+    }
+  }
+}

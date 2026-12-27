@@ -1,0 +1,26 @@
+enum CustomerDocumentKind {
+  OFFER
+  ORDER
+  DELIVERY_NOTE
+  INVOICE
+  FROM_CUSTOMER
+}
+
+model CustomerDocument {
+  id             String               @id @default(uuid(7)) @db.Uuid
+  organizationId String               @map("organization_id") @db.Uuid
+  createdById    String?              @map("created_by_id") @db.Uuid
+  uploadId       String               @unique @map("upload_id") @db.Uuid
+  fileName       String               @map("file_name")
+  title          String
+  kind           CustomerDocumentKind
+  date           DateTime             @db.Date
+  createdAt      DateTime             @default(now()) @map("created_at") @db.Timestamptz
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  createdBy    User?        @relation(fields: [createdById], references: [id], onDelete: SetNull)
+
+  @@index([organizationId, date])
+  @@index([createdById])
+  @@map("customer_documents")
+}

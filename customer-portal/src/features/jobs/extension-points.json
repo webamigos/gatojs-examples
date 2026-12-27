@@ -1,0 +1,64 @@
+{
+  "stability": "stable",
+  "description": "Background jobs and schedules on BullMQ and Redis, enqueued through a transactional outbox",
+  "jobs": {
+    "jobs.outbox-prune": {
+      "stability": "stable",
+      "description": "Deletes outbox rows dispatched more than 7 days ago, in batches; pending rows are kept"
+    },
+    "jobs.purge-organization": {
+      "stability": "stable",
+      "description": "Removes a deleted organization's waiting, delayed and prioritized jobs from every queue under the prefix; active jobs are left to finish"
+    },
+    "jobs.organization-schedules-tick": {
+      "stability": "stable",
+      "description": "Every minute, enqueues the organization schedules that are due; runs one at a time"
+    },
+    "jobs.send-mail": {
+      "stability": "stable",
+      "description": "Queued organization mail, 5 attempts; Redis keeps done jobs 1 h, failed 7 days; Postgres outbox (body, recipient) pruned 7 days after dispatch"
+    },
+    "jobs.send-system-mail": {
+      "stability": "stable",
+      "description": "Delivers app-wide mail queued by sendEmail without an organization; same retries and retention as jobs.send-mail"
+    }
+  },
+  "schedules": {
+    "jobs.outbox-prune-daily": {
+      "stability": "stable",
+      "description": "Runs jobs.outbox-prune every day at 04:15, enabled by default"
+    },
+    "jobs.organization-schedules-tick-minutely": {
+      "stability": "stable",
+      "description": "Runs jobs.organization-schedules-tick every minute in UTC, enabled by default"
+    }
+  },
+  "events": {
+    "jobs.failed": {
+      "stability": "stable",
+      "description": "An organization job failed for good: its last attempt failed, it failed unrecoverably, or it stalled too often"
+    }
+  },
+  "nav": {
+    "jobs.admin": {
+      "stability": "stable",
+      "description": "Jobs admin page link in the sidebar, visible to global admins only"
+    }
+  },
+  "commands": {
+    "jobs.retry": {
+      "stability": "stable",
+      "description": "Retry a failed job from the admin page; global admins only, audited"
+    },
+    "jobs.run-now": {
+      "stability": "stable",
+      "description": "Enqueue a schedule's job now from the admin page, an organization schedule for the active organization only; global admins only, audited"
+    }
+  },
+  "devtoolsTabs": {
+    "jobs.queues": {
+      "stability": "experimental",
+      "description": "Enqueues of the request and queue counts in the dev console"
+    }
+  }
+}
