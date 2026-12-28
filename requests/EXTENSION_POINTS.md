@@ -18,7 +18,7 @@ Configure under `modules.<key>` in `src/gato.config.ts`.
 | `organizations` | organizations | stable | Organizations, memberships, invitation acceptance and the no-organization page; accept, reject and get invitation hooks may see a link value as the id |
 | `requests` | requests | experimental | Purchase requests with document numbers and an approval workflow |
 | `users` | users | stable | Users page: user list, invitations, roles, impersonation. A module's auth.ts before hook runs after the impersonation check: never widen an approved request |
-| `workflows` | workflows | experimental | Statuses and transitions of a record, described in code, with a history of every change |
+| `workflows` | workflows | experimental | Statuses and transitions of a record, described in code, with fields, conditions and a history of every change |
 
 ## Nav items
 
@@ -105,6 +105,7 @@ Subscribe from `subscribers.ts`; subscribers run after the operation succeeded.
 | `users.sessions-revoked` | users | stable | An admin ended all sessions of a user; user-scoped: organizationId is null; actorUserId is the admin |  |
 | `users.two-factor-reset` | users | experimental | Two-factor authentication of a user was reset; user-scoped: organizationId is null; actorUserId is the admin (null when reset by a server script) |  |
 | `users.unbanned` | users | stable | A suspended user account was restored; user-scoped: organizationId is null; actorUserId is the admin |  |
+| `workflows.waiting-mail-changed` | workflows | experimental | A person turned the mail about waiting records on or off for themselves in the organization; carries only the new setting |  |
 
 ## Commands
 
@@ -127,6 +128,7 @@ Add `before` hooks from `command-hooks.ts`.
 | `users.set-role` | users | stable | Change a user's global role and refuse to demote the last active administrator |
 | `users.start-impersonation` | users | stable | Sign in as another user with a required reason; refused while already impersonating, for oneself and for targets the actor may not impersonate |
 | `users.unban` | users | stable | Restore a suspended user account |
+| `workflows.set-waiting-mail` | workflows | experimental | Turn the mail about waiting records on or off for the signed-in member in the active organization |
 
 ## Better-auth paths
 
@@ -170,6 +172,8 @@ Enqueue with `enqueueJob(origin, name, payload)`; declare jobs in a module's `jo
 | `audit-logs.prune` | audit-logs | stable | Deletes an organization's audit log entries older than the configured number of days |
 | `audit-logs.prune-accounts` | audit-logs | stable | Deletes account audit rows older than the configured number of days |
 | `audit-logs.prune-dispatch` | audit-logs | stable | Enqueues audit-logs.prune for each organization and audit-logs.prune-accounts once, with the configured retention |
+| `workflows.expire` | workflows | experimental | Makes the automatic transition of every record that waits longer than afterDays, each in its own transaction and with its event |
+| `workflows.waiting-digest` | workflows | experimental | Queues one mail per member with the records that started to wait since the last mail and the reminders that are due |
 
 ## Schedules
 
@@ -178,6 +182,8 @@ Declared in a module's `jobs.ts`; the jobs worker runs them on their cron.
 | Key | Module | Label | Description |
 | --- | --- | --- | --- |
 | `audit-logs.prune-daily` | audit-logs | stable | Runs audit-logs.prune-dispatch every day at 03:00 with a 365-day retention, off by default |
+| `workflows.expire-overdue` | workflows | experimental | Runs workflows.expire four times a day in the organization's timezone, off by default |
+| `workflows.waiting-digest-daily` | workflows | experimental | Runs workflows.waiting-digest at 8:00 on working days in the organization's timezone, off by default |
 
 ## Mail
 
@@ -202,6 +208,7 @@ Replace under `modules.<module>.emails` in `src/gato.config.ts` with `overrideEm
 | `users.impersonation-notice` | users | stable | Notice sent to a user when an admin or superadmin starts impersonating them |
 | `users.welcome` | users | stable | Welcome email sent to a user created by an admin, with the set-password link |
 | `users.welcome-sign-in` | users | experimental | Welcome email sent to a user created by an admin when password sign-in is off, with the link to the sign-in page |
+| `workflows.waiting-digest` | workflows | experimental | Lists up to 10 records that wait for the person, with links and the number of the others |
 
 ## Messages
 

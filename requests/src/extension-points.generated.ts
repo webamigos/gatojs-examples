@@ -21,7 +21,7 @@ export const extensionPoints = {
     { key: "organizations", module: "organizations", stability: "stable", description: "Organizations, memberships, invitation acceptance and the no-organization page; accept, reject and get invitation hooks may see a link value as the id" },
     { key: "requests", module: "requests", stability: "experimental", description: "Purchase requests with document numbers and an approval workflow" },
     { key: "users", module: "users", stability: "stable", description: "Users page: user list, invitations, roles, impersonation. A module's auth.ts before hook runs after the impersonation check: never widen an approved request" },
-    { key: "workflows", module: "workflows", stability: "experimental", description: "Statuses and transitions of a record, described in code, with a history of every change" },
+    { key: "workflows", module: "workflows", stability: "experimental", description: "Statuses and transitions of a record, described in code, with fields, conditions and a history of every change" },
   ],
   navItems: [
     { key: "account.home", module: "account", stability: "stable", description: "Account link in the sidebar" },
@@ -88,6 +88,7 @@ export const extensionPoints = {
     { key: "users.sessions-revoked", module: "users", stability: "stable", description: "An admin ended all sessions of a user; user-scoped: organizationId is null; actorUserId is the admin" },
     { key: "users.two-factor-reset", module: "users", stability: "experimental", description: "Two-factor authentication of a user was reset; user-scoped: organizationId is null; actorUserId is the admin (null when reset by a server script)" },
     { key: "users.unbanned", module: "users", stability: "stable", description: "A suspended user account was restored; user-scoped: organizationId is null; actorUserId is the admin" },
+    { key: "workflows.waiting-mail-changed", module: "workflows", stability: "experimental", description: "A person turned the mail about waiting records on or off for themselves in the organization; carries only the new setting" },
   ],
   commands: [
     { key: "account.update-name", module: "account", stability: "stable", description: "Change your own name; self command, hooks get a SelfContext" },
@@ -105,6 +106,7 @@ export const extensionPoints = {
     { key: "users.set-role", module: "users", stability: "stable", description: "Change a user's global role and refuse to demote the last active administrator" },
     { key: "users.start-impersonation", module: "users", stability: "stable", description: "Sign in as another user with a required reason; refused while already impersonating, for oneself and for targets the actor may not impersonate" },
     { key: "users.unban", module: "users", stability: "stable", description: "Restore a suspended user account" },
+    { key: "workflows.set-waiting-mail", module: "workflows", stability: "experimental", description: "Turn the mail about waiting records on or off for the signed-in member in the active organization" },
   ],
   authPaths: [
     { key: "/magic-link/verify", module: "auth", stability: "experimental", description: "better-auth signs in with a link and may create the user; the sign-up gate decides" },
@@ -133,9 +135,13 @@ export const extensionPoints = {
     { key: "audit-logs.prune", module: "audit-logs", stability: "stable", description: "Deletes an organization's audit log entries older than the configured number of days" },
     { key: "audit-logs.prune-accounts", module: "audit-logs", stability: "stable", description: "Deletes account audit rows older than the configured number of days" },
     { key: "audit-logs.prune-dispatch", module: "audit-logs", stability: "stable", description: "Enqueues audit-logs.prune for each organization and audit-logs.prune-accounts once, with the configured retention" },
+    { key: "workflows.expire", module: "workflows", stability: "experimental", description: "Makes the automatic transition of every record that waits longer than afterDays, each in its own transaction and with its event" },
+    { key: "workflows.waiting-digest", module: "workflows", stability: "experimental", description: "Queues one mail per member with the records that started to wait since the last mail and the reminders that are due" },
   ],
   schedules: [
     { key: "audit-logs.prune-daily", module: "audit-logs", stability: "stable", description: "Runs audit-logs.prune-dispatch every day at 03:00 with a 365-day retention, off by default" },
+    { key: "workflows.expire-overdue", module: "workflows", stability: "experimental", description: "Runs workflows.expire four times a day in the organization's timezone, off by default" },
+    { key: "workflows.waiting-digest-daily", module: "workflows", stability: "experimental", description: "Runs workflows.waiting-digest at 8:00 on working days in the organization's timezone, off by default" },
   ],
   mail: [
     { key: "mail.send", module: "app", stability: "stable", description: "Send a transactional email with sendEmail; define templates with defineEmail" },
@@ -150,6 +156,7 @@ export const extensionPoints = {
     { key: "users.impersonation-notice", module: "users", stability: "stable", description: "Notice sent to a user when an admin or superadmin starts impersonating them" },
     { key: "users.welcome", module: "users", stability: "stable", description: "Welcome email sent to a user created by an admin, with the set-password link" },
     { key: "users.welcome-sign-in", module: "users", stability: "experimental", description: "Welcome email sent to a user created by an admin when password sign-in is off, with the link to the sign-in page" },
+    { key: "workflows.waiting-digest", module: "workflows", stability: "experimental", description: "Lists up to 10 records that wait for the person, with links and the number of the others" },
   ],
   devtoolsTabs: [
     { key: "devtools.mail", module: "devtools", stability: "experimental", description: "Mail tab: masked recipient, delivery and sandboxed preview of each message sent in the request; secret-link mail content is hidden" },
@@ -165,10 +172,10 @@ export type ModuleKey = "account" | "audit-logs" | "auth" | "dashboard" | "devto
 export type NavItemId = "account.home" | "audit-logs.list" | "dashboard.home" | "organizations.settings" | "requests.home" | "users.list";
 export type SlotId = "account.sections" | "app.header.actions" | "app.root" | "app.sidebar.footer" | "app.user-menu" | "auth.footer" | "auth.forgot-password.footer" | "auth.forgot-password.header" | "auth.methods" | "auth.reset-password.footer" | "auth.reset-password.header" | "auth.sign-in.footer" | "auth.sign-in.header" | "auth.sign-up.footer" | "auth.sign-up.header" | "dashboard.sections" | "organizations.settings.sections" | "users.table.columns" | "users.table.row-actions";
 export type ComponentHandle = "auth.forgot-password-form" | "auth.reset-password-form" | "auth.sign-in-form" | "auth.sign-up-form" | "users.invite-dialog";
-export type EventName = "account.backup-code-used" | "account.backup-codes-regenerated" | "account.password-changed" | "account.profile-updated" | "account.two-factor-disabled" | "account.two-factor-enabled" | "auth.signed-up" | "organizations.created" | "organizations.deleted" | "organizations.member-added" | "organizations.member-removed" | "organizations.member-role-changed" | "organizations.timezone-changed" | "requests.created" | "requests.request-transitioned" | "users.banned" | "users.impersonation-started" | "users.impersonation-stopped" | "users.invitation-accepted" | "users.invitation-canceled" | "users.invitation-resent" | "users.invited" | "users.password-reset-sent" | "users.removed" | "users.role-changed" | "users.sessions-revoked" | "users.two-factor-reset" | "users.unbanned";
-export type CommandKey = "account.update-name" | "organizations.resend-invitation" | "organizations.update-timezone" | "requests.create" | "requests.transition" | "users.ban" | "users.invite" | "users.remove" | "users.reset-two-factor" | "users.revoke-sessions" | "users.send-password-reset" | "users.set-organization-role" | "users.set-role" | "users.start-impersonation" | "users.unban";
+export type EventName = "account.backup-code-used" | "account.backup-codes-regenerated" | "account.password-changed" | "account.profile-updated" | "account.two-factor-disabled" | "account.two-factor-enabled" | "auth.signed-up" | "organizations.created" | "organizations.deleted" | "organizations.member-added" | "organizations.member-removed" | "organizations.member-role-changed" | "organizations.timezone-changed" | "requests.created" | "requests.request-transitioned" | "users.banned" | "users.impersonation-started" | "users.impersonation-stopped" | "users.invitation-accepted" | "users.invitation-canceled" | "users.invitation-resent" | "users.invited" | "users.password-reset-sent" | "users.removed" | "users.role-changed" | "users.sessions-revoked" | "users.two-factor-reset" | "users.unbanned" | "workflows.waiting-mail-changed";
+export type CommandKey = "account.update-name" | "organizations.resend-invitation" | "organizations.update-timezone" | "requests.create" | "requests.transition" | "users.ban" | "users.invite" | "users.remove" | "users.reset-two-factor" | "users.revoke-sessions" | "users.send-password-reset" | "users.set-organization-role" | "users.set-role" | "users.start-impersonation" | "users.unban" | "workflows.set-waiting-mail";
 export type PermissionKey = "organizations.manage-settings" | "organizations.view-members" | "requests.decide" | "requests.reopen";
-export type JobName = "audit-logs.prune" | "audit-logs.prune-accounts" | "audit-logs.prune-dispatch";
-export type ScheduleId = "audit-logs.prune-daily";
+export type JobName = "audit-logs.prune" | "audit-logs.prune-accounts" | "audit-logs.prune-dispatch" | "workflows.expire" | "workflows.waiting-digest";
+export type ScheduleId = "audit-logs.prune-daily" | "workflows.expire-overdue" | "workflows.waiting-digest-daily";
 export type MailPoint = "mail.send" | "mail.transport";
-export type EmailTemplateId = "auth.email-verification" | "auth.magic-link" | "auth.password-reset" | "auth.two-factor-changed" | "organizations.invitation" | "users.impersonation-notice" | "users.welcome" | "users.welcome-sign-in";
+export type EmailTemplateId = "auth.email-verification" | "auth.magic-link" | "auth.password-reset" | "auth.two-factor-changed" | "organizations.invitation" | "users.impersonation-notice" | "users.welcome" | "users.welcome-sign-in" | "workflows.waiting-digest";

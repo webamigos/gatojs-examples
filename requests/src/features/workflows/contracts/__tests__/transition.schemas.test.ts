@@ -15,8 +15,6 @@ vi.mock("next-intl/server", () => {
 });
 
 import {
-  reasonSchema,
-  requiredReasonSchema,
   statusTransitionEvent,
   transitionInputSchema,
   type StatusTransition,
@@ -48,6 +46,22 @@ describe("transitionInputSchema", () => {
     });
   });
 
+  it("keeps the round of an approval, up to 64 characters", () => {
+    expect(
+      transitionInputSchema.parse({ ...input, round: "a1".repeat(32) }),
+    ).toEqual({
+      recordId: "01a27925-0900-7000-8000-000000000001",
+      transition: "cancel",
+      from: "submitted",
+      round: "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+    });
+    expect(accepts({ round: "a".repeat(65) })).toBe(false);
+  });
+
+  it.each([null, 7, ["a"], { not: "a" }])("refuses the round %j", (round) => {
+    expect(accepts({ round })).toBe(false);
+  });
+
   it("trims the reason", () => {
     expect(
       transitionInputSchema.parse({ ...input, reason: "  late  " }).reason,
@@ -63,11 +77,38 @@ describe("transitionInputSchema", () => {
     ).toBe("01a27925-0900-7000-8000-000000000001");
   });
 
-  it("counts the reason without outer spaces, up to 1,000 characters", () => {
-    expect(accepts({ reason: "x".repeat(1000) })).toBe(true);
-    expect(accepts({ reason: ` ${"x".repeat(1000)} ` })).toBe(true);
-    expect(accepts({ reason: "x".repeat(1001) })).toBe(false);
+  it.each([1000, 1001, 5000])(
+    "leaves a reason of %i characters to the engine, which has a message for its length",
+    (length) => {
+      expect(accepts({ reason: "x".repeat(length) })).toBe(true);
+    },
+  );
+
+  it.each([
+    ["a null character", "a\u0000b"],
+    ["only a null character", "\u0000"],
+    ["half of a character at the end", "x\ud800"],
+    ["half of a character at the start", "\ude00x"],
+    ["the halves of a character in the wrong order", "\ude00\ud83d"],
+  ])("refuses a reason with %s, which cannot be stored", (_what, reason) => {
+    expect(accepts({ reason })).toBe(false);
   });
+
+  it.each([[7], [["a"]], [{ not: "a" }], [null]])(
+    "refuses the reason %j",
+    (reason) => {
+      expect(accepts({ reason })).toBe(false);
+    },
+  );
+
+  it.each(["Sold \u{1f600}", "Dupli\u200bcate", "\u200b\u2060", "\u0007"])(
+    "keeps the reason %j as it is",
+    (reason) => {
+      expect(transitionInputSchema.parse({ ...input, reason }).reason).toBe(
+        reason,
+      );
+    },
+  );
 
   it("leaves a blank reason to the engine, which knows if one is required", () => {
     expect(accepts({ reason: "   " })).toBe(true);
@@ -128,32 +169,37 @@ describe("transitionInputSchema", () => {
   );
 });
 
-function messagesOf(schema: z.ZodType, value: unknown): string[] {
-  return (schema.safeParse(value).error?.issues ?? []).map(
-    ({ message }) => message,
-  );
-}
-
-describe("the message of a refused reason", () => {
-  it("is the code of a reason that is too long", () => {
-    const reason = "x".repeat(1001);
-
-    expect(messagesOf(reasonSchema, reason)).toEqual([
-      "workflows.reason-too-long",
-    ]);
-    expect(messagesOf(requiredReasonSchema, reason)).toEqual([
-      "workflows.reason-too-long",
-    ]);
-    expect(messagesOf(transitionInputSchema, { ...input, reason })).toEqual([
-      "workflows.reason-too-long",
-    ]);
+describe("the values of a transition", () => {
+  it("are kept as they were sent, for the schema of the transition", () => {
+    expect(
+      transitionInputSchema.parse({
+        ...input,
+        values: { paidOn: "2027-03-05", rows: [1, { a: null }], done: false },
+      }).values,
+    ).toEqual({ paidOn: "2027-03-05", rows: [1, { a: null }], done: false });
   });
 
-  it.each(["", "   "])("is the code of a missing reason for %j", (reason) => {
-    expect(messagesOf(requiredReasonSchema, reason)).toEqual([
-      "workflows.reason-required",
-    ]);
-    expect(messagesOf(reasonSchema, reason)).toEqual([]);
+  it("can be missing or empty", () => {
+    expect(transitionInputSchema.parse(input)).not.toHaveProperty("values");
+    expect(
+      transitionInputSchema.parse({ ...input, values: {} }).values,
+    ).toEqual({});
+  });
+
+  it.each([[null], [7], ["paidOn"], [[]], [["2027-03-05"]], [true]])(
+    "cannot be %j",
+    (values) => {
+      expect(accepts({ values })).toBe(false);
+    },
+  );
+
+  it("have names of at most 64 characters", () => {
+    expect(accepts({ values: { ["x".repeat(64)]: 1 } })).toBe(true);
+    expect(accepts({ values: { ["x".repeat(65)]: 1 } })).toBe(false);
+  });
+
+  it("leave their size to the engine, which has a message for it", () => {
+    expect(accepts({ values: { note: "x".repeat(20_000) } })).toBe(true);
   });
 });
 
@@ -167,6 +213,24 @@ describe("statusTransitionEvent", () => {
       "transition",
       "workflow",
     ]);
+  });
+
+  it("drops values and a reason that somebody adds to the change", () => {
+    expect(
+      statusTransitionEvent.parse({
+        ...change,
+        reason: "Duplicate",
+        values: { paidOn: "2027-03-05" },
+        keptValues: { paidOn: "2027-03-05" },
+      }),
+    ).toEqual({
+      workflow: "requests.sample",
+      recordId: "01a27925-0900-7000-8000-000000000001",
+      statusChangeId: "01a27925-0900-7000-8000-000000000002",
+      transition: "cancel",
+      from: "submitted",
+      to: "cancelled",
+    });
   });
 
   it("gives back a change as it is", () => {

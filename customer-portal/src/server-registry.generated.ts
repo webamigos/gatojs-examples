@@ -67,6 +67,7 @@ export const moduleMailTransports: never[] = [];
 export const mailTransportDescriptors: never[] = [];
 export const signupFieldDefinitions = enabledModuleEntries([{ module: "legal", value: legalSignupFields }], gatoConfig);
 export const signupHandlers = enabledModuleEntries([{ module: "legal", value: legalSignupHandler }], gatoConfig);
+export const moduleWorkflows: never[] = [];
 export type MessageLoader = { key: string; load: () => Promise<Record<string, unknown>> };
 export const coreMessages: Record<MessageLocale, () => Promise<Record<string, unknown>>> = {
   en: () => import("@/app/messages/en.json").then((m) => m.default),
