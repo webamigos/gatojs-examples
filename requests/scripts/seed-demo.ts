@@ -16,25 +16,34 @@ async function main(): Promise<void> {
   const { prisma } = await import("@/shared/lib/prisma");
 
   try {
-    const { organizationId } = await createDemoAdmin("Acme");
-    const annaId = await createDemoMember(organizationId, {
-      email: "anna@example.com",
-      name: "Anna",
+    const { organizationId } = await createDemoAdmin(
+      "Northwind Rentals",
+      "Nora Whitfield",
+    );
+    const danielId = await createDemoMember(organizationId, {
+      email: "daniel@example.com",
+      name: "Daniel Reyes",
       role: "admin",
     });
-    const basiaId = await createDemoMember(organizationId, {
-      email: "basia@example.com",
-      name: "Basia",
+    const priyaId = await createDemoMember(organizationId, {
+      email: "priya@example.com",
+      name: "Priya Raman",
+      role: "accountant",
+    });
+    const ellenId = await createDemoMember(organizationId, {
+      email: "ellen@example.com",
+      name: "Ellen Marsh",
       role: "member",
     });
-    await createDemoRequests(organizationId, { annaId, basiaId });
+    await createDemoRequests(organizationId, { danielId, priyaId, ellenId });
     console.log(`Sign in with one of these accounts (local only):
 
-  ${DEMO_ADMIN_EMAIL}   manages all users and organizations, approves requests
-  anna@example.com    admin of Acme, approves requests of other people
-  basia@example.com   member of Acme, only creates requests
+  ${DEMO_ADMIN_EMAIL}   Nora Whitfield, owner of Northwind Rentals: manages users, gives the department approval
+  daniel@example.com  Daniel Reyes, admin: gives the department approval
+  priya@example.com   Priya Raman, accountant: gives the finance approval from 5,000 EUR
+  ellen@example.com   Ellen Marsh, member: only creates requests
 
-  Password of all three: ${DEMO_PASSWORD}`);
+  Password of all four: ${DEMO_PASSWORD}`);
   } finally {
     await prisma.$disconnect();
   }

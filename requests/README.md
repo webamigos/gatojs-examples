@@ -1,6 +1,6 @@
 # Purchase Requests
 
-An internal tool with one feature of its own: purchase requests. People ask for something, and an admin approves or rejects it. Each request gets a number such as `PR/12/01/2027` and keeps a history of its statuses. Modules: `workflows`, `numbering` and `audit-logs`.
+An internal tool with one feature of its own: purchase requests. People ask for something, and the department approves or rejects it. A request of 5,000 EUR or more also needs the approval of finance. Each request gets a number such as `PR/12/01/2027` and keeps a history of its statuses and approvals. Modules: `workflows`, `numbering` and `audit-logs`.
 
 ## Start this example
 
@@ -18,31 +18,42 @@ npm run dev:local
 npm run seed:demo   # in a second terminal, when the app runs
 ```
 
-Accounts (local only, password `demo-password`): `admin@example.com`, `anna@example.com` (admin of Acme, approves requests of other people), `basia@example.com` (member of Acme, only creates requests).
+The demo company is Northwind Rentals, with 13 requests. Accounts (local only, password `demo-password`):
+
+| Account              | Person         | Role in Northwind Rentals | What they do                                          |
+| -------------------- | -------------- | ------------------------- | ----------------------------------------------------- |
+| `admin@example.com`  | Nora Whitfield | owner                     | Manages users; gives the department approval          |
+| `daniel@example.com` | Daniel Reyes   | admin                     | Gives the department approval                         |
+| `priya@example.com`  | Priya Raman    | Accountant (custom role)  | Gives the finance approval of requests from 5,000 EUR |
+| `ellen@example.com`  | Ellen Marsh    | member                    | Writes requests                                       |
 
 ## What to look at
 
-- Sign in as `basia@example.com`, open **Requests** and add one.
-- Sign in as `anna@example.com` and choose **Change status** → **Approve**. **Reject** asks for a reason.
-- Changed your mind? **Reopen** makes the request wait again, also with a reason.
-- Click the number of a request to see its history: who changed the status, when and why. Then open **Audit log**.
-- Look at the request that Anna wrote. She does not see **Approve** there, because nobody approves their own request. `admin@example.com` does.
+- **Two approvals.** Sign in as `priya@example.com` and open **Waiting for me**. "Forklift battery" shows "Waiting · 1 of 2": Daniel gave the department approval, and it waits for finance. Open it, choose **Change status** → **Approve**. The dialog shows the title, the amount and the author before you confirm. The status becomes "Approved".
+- **One approval is enough below 5,000 EUR.** Sign in as `daniel@example.com` and approve "Front desk laptops" (4,999 EUR). It is approved at once. Priya does not see it in her list: her approval is not needed.
+- **Finance only through the role.** Daniel and Nora cannot give the finance approval: after Daniel's approval of "Generator repair" (5,200 EUR), Nora has nothing to approve there. To let somebody approve for finance, give them the role Accountant among the members of the organization.
+- **A history with approvals.** Open "Two cargo vans (lease)": an approval, a rejection by finance with its reason, a reopen with a new quote, and a new approval. A changed amount, or a reopen, starts the approvals again.
+- **Reject and reopen.** **Reject** asks for a reason. **Reopen** makes the request wait again, also with a reason.
+- Nobody approves their own request: Daniel does not see **Approve** on "Office chairs, 4 pieces", which he wrote. Nora does.
 - The feature was started with `npx gato new feature requests`. Everything it owns is in `src/features/requests/`, two pages and one Prisma file.
-- The statuses come from the module `workflows` (`npx gato add workflows`): the feature only describes them in `request-workflow.ts`.
+- The statuses come from the module `workflows` (`npx gato add workflows`): the feature only describes them in `request-workflow.ts`. How it works: [Workflows](https://docs.gatojs.com/modules/workflows), the sections on approvals by several people and on "Waiting for me".
 
-| File                                             | What it does                                                                 |
-| ------------------------------------------------ | ---------------------------------------------------------------------------- |
-| `src/features/requests/module.ts`                | Menu entry, permissions, commands and audit action                           |
-| `src/features/requests/request-workflow.ts`      | The statuses, who may change them, when a reason is needed                   |
-| `src/features/requests/request-numbers.ts`       | The format of the numbers                                                    |
-| `src/features/requests/services/commands/`       | Create a request; change its status                                          |
-| `src/features/requests/services/queries/`        | One request; the list with search, sorting and pages                         |
-| `src/features/requests/services/request-rows.ts` | The status and the possible actions of each request for the signed-in person |
-| `src/app/[locale]/(app)/requests/[id]/page.tsx`  | The page of one request with its history                                     |
-| `src/features/requests/__tests__/`               | Unit and integration tests, also for the border between organizations        |
-| `scripts/lib/demo-requests.ts`                   | The demo requests with their history                                         |
-| `prisma/schema/requests.prisma`                  | The table                                                                    |
-| `projectModules` in `.gato/state.json`           | How GatoJS knows the feature                                                 |
+| File                                                   | What it does                                                                    |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------- |
+| `src/features/requests/module.ts`                      | Menu entries (also **Waiting for me**), permissions, commands and audit action  |
+| `src/features/requests/request-workflow.ts`            | The statuses, who may change them, when a reason is needed, who has to approve  |
+| `src/features/requests/workflows.ts`                   | Puts the requests on the page **Waiting for me** (`/waiting`)                   |
+| `src/gato.config.ts`                                   | The custom role Accountant, with the finance approval                           |
+| `src/features/requests/request-numbers.ts`             | The format of the numbers                                                       |
+| `src/features/requests/services/commands/`             | Create a request; change its status                                             |
+| `src/features/requests/services/queries/`              | One request; the list with search, sorting and pages                            |
+| `src/features/requests/services/request-rows.ts`       | The status, the approvals given so far and the possible actions of each request |
+| `src/features/requests/components/request-summary.tsx` | What the approval dialog shows                                                  |
+| `src/app/[locale]/(app)/requests/[id]/page.tsx`        | The page of one request with its history                                        |
+| `src/features/requests/__tests__/`                     | Unit and integration tests, also for the border between organizations           |
+| `scripts/lib/demo-requests.ts`                         | The demo requests with their history                                            |
+| `prisma/schema/requests.prisma`                        | The table, with `statusSince`: the time a request entered its status            |
+| `projectModules` in `.gato/state.json`                 | How GatoJS knows the feature                                                    |
 
 The rest of this file is the README of every GatoJS project.
 
