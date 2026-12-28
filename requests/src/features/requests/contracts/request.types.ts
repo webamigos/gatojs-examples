@@ -17,6 +17,7 @@ export interface RequestRow {
   createdAt: Date;
   status: string;
   statusView: StatusView;
+  approvalNote?: string;
   transitions: TransitionView[];
 }
 

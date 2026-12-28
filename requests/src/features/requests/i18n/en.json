@@ -1,6 +1,8 @@
 {
   "nav": "Requests",
+  "nav-waiting": "Waiting for me",
   "title": "Purchase requests",
+  "request": "Purchase request",
   "empty": "No requests yet",
   "search": "Search by number or title",
   "column-number": "Number",
@@ -22,6 +24,8 @@
   "transition-reopen": "Reopen",
   "history": "History",
   "permission-decide": "Approve and reject purchase requests",
+  "permission-approve-department": "Give the department approval of purchase requests",
+  "permission-approve-finance": "Give the finance approval of purchase requests from 5,000 EUR",
   "permission-reopen": "Reopen purchase requests that were approved or rejected",
   "action-request-created": "Purchase request created",
   "errors": {

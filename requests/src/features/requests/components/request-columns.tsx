@@ -8,6 +8,7 @@ import { OrganizationTime } from "@/shared/components/timezone/organization-time
 import type { RequestRow } from "../contracts/request.types";
 import { transitionRequestCommand } from "../services/commands/transition-request-command";
 import { RequestAmount } from "./request-amount";
+import { RequestSummary } from "./request-summary";
 
 interface CellProps {
   row: Row<RequestRow>;
@@ -30,7 +31,8 @@ function AmountCell({ row }: CellProps) {
 }
 
 function StatusCell({ row }: CellProps) {
-  return <StatusBadge view={row.original.statusView} />;
+  const { statusView, approvalNote } = row.original;
+  return <StatusBadge view={statusView} note={approvalNote} />;
 }
 
 function CreatedCell({ row }: CellProps) {
@@ -38,7 +40,8 @@ function CreatedCell({ row }: CellProps) {
 }
 
 function ActionsCell({ row }: CellProps) {
-  const { id, number, status, transitions } = row.original;
+  const { id, number, title, amountCents, authorName, status, transitions } =
+    row.original;
   return (
     <div className="flex justify-end">
       <TransitionActions
@@ -47,6 +50,13 @@ function ActionsCell({ row }: CellProps) {
         recordLabel={number}
         status={status}
         transitions={transitions}
+        summary={
+          <RequestSummary
+            title={title}
+            amountCents={amountCents}
+            authorName={authorName}
+          />
+        }
       />
     </div>
   );

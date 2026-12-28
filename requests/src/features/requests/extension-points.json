@@ -5,12 +5,24 @@
     "requests.home": {
       "stability": "experimental",
       "description": "Requests link in the sidebar"
+    },
+    "requests.waiting": {
+      "stability": "experimental",
+      "description": "Link to the purchase requests that wait for my decision"
     }
   },
   "permissions": {
     "requests.decide": {
       "stability": "experimental",
       "description": "Approve or reject a purchase request"
+    },
+    "requests.approve-department": {
+      "stability": "experimental",
+      "description": "Give the department approval of a purchase request"
+    },
+    "requests.approve-finance": {
+      "stability": "experimental",
+      "description": "Give the finance approval of a purchase request of 5,000 EUR or more"
     },
     "requests.reopen": {
       "stability": "experimental",
