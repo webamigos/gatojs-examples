@@ -371,7 +371,7 @@ describe("approving a request of 5,000 EUR or more", () => {
 
   it("does not let a second admin give the finance approval", async () => {
     await approveAsSignedIn(largeId);
-    const round = await roundReadBy(world.anna, largeId);
+    const round = await roundReadBy(world.erik, largeId);
     await signInAs(world.dora, world.acme);
 
     expect(await approve(largeId, round)).toEqual(NOT_NEEDED);
@@ -380,7 +380,7 @@ describe("approving a request of 5,000 EUR or more", () => {
 
   it("does not let the owner give the finance approval", async () => {
     await approveAsSignedIn(largeId);
-    const round = await roundReadBy(world.anna, largeId);
+    const round = await roundReadBy(world.erik, largeId);
     await signInAs(world.olga, world.acme);
 
     expect(await approve(largeId, round)).toEqual(NOT_NEEDED);
