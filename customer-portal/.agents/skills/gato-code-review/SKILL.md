@@ -66,12 +66,24 @@ A document number (`numbering`, ADR-116):
 A record with a status (`workflows`, ADR-118):
 
 - A write to the status field outside the engine (`update`, `updateMany`, raw SQL) is a finding: it skips the permission, the rules and the history. Allowed: the first status in `create`, an import followed by `startWorkflow`, a migration.
-- `refuse` has no side effects: no query, no write, no call, no log. The page calls it too. The date of the last change comes only from a field named `updatedAt`.
+- `refuse` has no side effects: no query, no write, no call, no log. The page calls it too. The date of the last change comes only from a field named `updatedAt`; the `since` field also keeps its old value.
 - A delete command calls `deleteStatusHistory` in the same transaction, after it deletes the record. Without it the reasons stay. Before it, a change made at the same time can leave its row behind.
 - A command that calls `runTransition` with `emitEvent` returns the result of `emitEvent` from the callback. With `async (tx, change) => { await emitEvent(…); }` the code compiles, but `afterCommit` is lost and normal subscribers do not run. (`emit` of the command needs no such care, and `runSystemTransition` does not compile without the result.) The event is emitted with this `tx`.
 - `permission: null` lets everyone with access to the module make the change: ask for a reason. The command that enqueues a job with `runSystemTransition` checks the permission itself.
 - A command with `applyTransition` calls `auditTransition` after the commit.
+- Approvals (ADR-122): `covers: []` needs a reason, and a field that people approve but that is not in `covers` is a finding. An edit of child rows, for example the lines of an invoice, calls `restartWaiting` in its transaction.
 - `availableTransitions` gets the whole record on the server. Only the fields that the page shows go to the client. A page that hides some records checks the record before `StatusHistory`.
+
+A record that can be archived (ADR-123):
+
+- A write to `archivedAt`, `archivedById` or `archiveReason` outside `runArchive`, `runRestore` and their callback is a finding: it skips the reason, the audit row and the event. Allowed: an import step with its `tx`, a migration.
+- `anyArchiveState` needs a visible reason: the page of one record, a delete, the lookup of an import. In a list, a count or an export it shows archived rows as active.
+- A delete with `archivedAt: null` leaves the archived rows behind. Ask whether that is meant.
+- Raw SQL on an archivable table names `archived_at`.
+- A command that adds a child reads its parent first, with the default filter. The foreign key accepts an archived parent.
+- The callback of `runArchive` and `runRestore` emits the event with its `tx`. `command-events-guard` does not see a write inside a shared function, so it does not report a missing event.
+- A reason in the payload of an event needs a stated need: it can hold personal data, and events can go to webhooks.
+- An import step that looks for an existing record of an archivable model asks with `archivedAt: anyArchiveState`.
 
 ## 3. Service mode
 
