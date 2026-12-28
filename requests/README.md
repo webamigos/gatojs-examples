@@ -2,6 +2,29 @@
 
 An internal tool with one feature of its own: purchase requests. People ask for something, and the department approves or rejects it. A request of 5,000 EUR or more also needs the approval of finance. Each request gets a number such as `PR/12/01/2027` and keeps a history of its statuses and approvals. Modules: `workflows`, `numbering` and `audit-logs`.
 
+## Screenshots
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/request-history-dark.png">
+  <img src="docs/screenshots/request-history-light.png" alt="A purchase request with its history: an approval, a rejection by finance with its reason, a reopen and a new approval" width="720">
+</picture>
+
+_A purchase request with its history: an approval, a rejection by finance with its reason, a reopen and a new approval._
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/waiting-for-me-dark.png">
+  <img src="docs/screenshots/waiting-for-me-light.png" alt="Waiting for me of Priya, the Accountant: the requests that need the finance approval" width="720">
+</picture>
+
+_Waiting for me of Priya, the Accountant: the requests that need the finance approval._
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/approve-dialog-dark.png">
+  <img src="docs/screenshots/approve-dialog-light.png" alt="The approval dialog shows the title, the amount and the author before you confirm" width="720">
+</picture>
+
+_The approval dialog shows the title, the amount and the author before you confirm._
+
 ## Start this example
 
 From the root of the repository:

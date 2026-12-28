@@ -2,6 +2,29 @@
 
 GatoJS with no modules: one company, English, no public sign-up. This is what `npm create gato-app` gives you before you add anything.
 
+## Screenshots
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/users-dark.png">
+  <img src="docs/screenshots/users-light.png" alt="The Users page of the admin: the global role, the status and the role in the organization of each person" width="720">
+</picture>
+
+_The Users page of the admin: the global role, the status and the role in the organization of each person._
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/dashboard-dark.png">
+  <img src="docs/screenshots/dashboard-light.png" alt="The dashboard of Basia, a member: a shorter menu" width="720">
+</picture>
+
+_The dashboard of Basia, a member: a shorter menu._
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/sign-in-dark.png">
+  <img src="docs/screenshots/sign-in-light.png" alt="The sign-in page" width="720">
+</picture>
+
+_The sign-in page._
+
 ## Start this example
 
 From the root of the repository:

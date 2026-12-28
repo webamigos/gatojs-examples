@@ -2,6 +2,15 @@
 
 The app keeps its reports in a separate Python service, written with FastAPI. The browser talks only to the app. The app signs each request to the service and says for which organization it is.
 
+## Screenshots
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/reports-dark.png">
+  <img src="docs/screenshots/reports-light.png" alt="The Reports page: the list comes from the Python service" width="720">
+</picture>
+
+_The Reports page: the list comes from the Python service._
+
 ## Start this example
 
 You also need [uv](https://docs.astral.sh/uv/getting-started/installation/), which runs the Python service. It downloads Python packages at the first start.

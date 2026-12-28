@@ -2,6 +2,29 @@
 
 A company with internal articles that people read in the app and that an AI app such as Claude Code can search. Module: `mcp`, and one feature of its own with one read-only tool. There is no AI model in this app: the AI app of the user connects to it.
 
+## Screenshots
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/connect-ai-app-dark.png">
+  <img src="docs/screenshots/connect-ai-app-light.png" alt="Anna allows Claude Code to read the data of Acme" width="720">
+</picture>
+
+_Anna allows Claude Code to read the data of Acme._
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/connected-apps-dark.png">
+  <img src="docs/screenshots/connected-apps-light.png" alt="The Account page lists the connected AI apps and disconnects them" width="720">
+</picture>
+
+_The Account page lists the connected AI apps and disconnects them._
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/articles-dark.png">
+  <img src="docs/screenshots/articles-light.png" alt="The articles that the AI app searches" width="720">
+</picture>
+
+_The articles that the AI app searches._
+
 ## Start this example
 
 From the root of the repository:
