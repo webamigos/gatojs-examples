@@ -21,7 +21,7 @@ export const extensionPoints = {
     { key: "organizations", module: "organizations", stability: "stable", description: "Organizations, memberships, invitation acceptance and the no-organization page; accept, reject and get invitation hooks may see a link value as the id" },
     { key: "requests", module: "requests", stability: "experimental", description: "Purchase requests with document numbers and an approval workflow" },
     { key: "users", module: "users", stability: "stable", description: "Users page: user list, invitations, roles, impersonation. A module's auth.ts before hook runs after the impersonation check: never widen an approved request" },
-    { key: "workflows", module: "workflows", stability: "experimental", description: "Statuses and transitions of a record, described in code, with a history of every change" },
+    { key: "workflows", module: "workflows", stability: "experimental", description: "Statuses and transitions of a record, described in code, with fields, conditions and a history of every change" },
   ],
   navItems: [
     { key: "account.home", module: "account", stability: "stable", description: "Account link in the sidebar" },
