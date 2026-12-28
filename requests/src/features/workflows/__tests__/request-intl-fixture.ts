@@ -1,11 +1,13 @@
 import { createTranslator } from "next-intl";
+import workflowsEn from "../i18n/en.json";
+import workflowsPl from "../i18n/pl.json";
 
-type TestLocale = "en" | "pl";
+export type TestLocale = "en" | "pl";
 
 type TranslationsArgument =
   string | { namespace?: string; locale?: string } | undefined;
 
-const MESSAGES = {
+export const MESSAGES = {
   en: {
     requests: {
       "status-draft": "Draft",
@@ -15,8 +17,24 @@ const MESSAGES = {
       "transition-submit": "Submit",
       "transition-approve": "Approve",
       "transition-cancel": "Cancel",
+      order: "Order",
+      "status-planned": "Planned",
+      "status-open": "Open",
+      "status-closed": "Closed",
       payment: { waiting: "Waiting", paid: "Paid", pay: "Pay" },
     },
+    invoices: {
+      invoice: "Invoice",
+      "status-draft": "Draft",
+      "status-submitted": "Submitted",
+      "status-approved": "Approved",
+      "status-rejected": "Rejected",
+      "transition-submit": "Submit",
+      "transition-approve": "Approve",
+      "transition-reject": "Reject",
+      "transition-withdraw": "Withdraw",
+    },
+    workflows: workflowsEn,
   },
   pl: {
     requests: {
@@ -27,8 +45,24 @@ const MESSAGES = {
       "transition-submit": "Złóż",
       "transition-approve": "Zatwierdź",
       "transition-cancel": "Anuluj",
+      order: "Zamówienie",
+      "status-planned": "Planowane",
+      "status-open": "Otwarte",
+      "status-closed": "Zamknięte",
       payment: { waiting: "Oczekuje", paid: "Opłacony", pay: "Opłać" },
     },
+    invoices: {
+      invoice: "Faktura",
+      "status-draft": "Szkic",
+      "status-submitted": "Złożona",
+      "status-approved": "Zatwierdzona",
+      "status-rejected": "Odrzucona",
+      "transition-submit": "Złóż",
+      "transition-approve": "Zatwierdź",
+      "transition-reject": "Odrzuć",
+      "transition-withdraw": "Wycofaj",
+    },
+    workflows: workflowsPl,
   },
 };
 

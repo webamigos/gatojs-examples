@@ -17,6 +17,7 @@ model Organization {
   auditLogs AuditLog[]
   numberSequences NumberSequence[]
   statusChanges StatusChange[]
+  workflowMailSettings WorkflowMailSetting[]
   purchaseRequests PurchaseRequest[]
   // gato:relations:end
 

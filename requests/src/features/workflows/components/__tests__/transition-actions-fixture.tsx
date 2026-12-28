@@ -1,5 +1,6 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import type { ReactNode } from "react";
 import { vi } from "vitest";
 import { ServiceModeProvider } from "@/shared/components/service-mode/service-mode-provider";
 import { TestIntlProvider } from "@/test/intl";
@@ -14,6 +15,7 @@ export const ORGANIZATION_ID = "01a27925-0900-7000-8000-00000000000a";
 
 export const APPROVE: TransitionView = {
   name: "approve",
+  to: "approved",
   label: "Approve",
   reason: null,
   destructive: false,
@@ -21,6 +23,7 @@ export const APPROVE: TransitionView = {
 
 export const CANCEL: TransitionView = {
   name: "cancel",
+  to: "cancelled",
   label: "Cancel request",
   reason: "required",
   destructive: true,
@@ -28,6 +31,7 @@ export const CANCEL: TransitionView = {
 
 export const RETURN: TransitionView = {
   name: "return",
+  to: "draft",
   label: "Return to author",
   reason: "optional",
   destructive: false,
@@ -35,6 +39,7 @@ export const RETURN: TransitionView = {
 
 export const DISCARD: TransitionView = {
   name: "discard",
+  to: "cancelled",
   label: "Discard",
   reason: null,
   destructive: true,
@@ -64,6 +69,7 @@ export function renderActions({
   status = "submitted",
   listens = true,
   recordLabel,
+  summary,
 }: {
   locale?: WorkflowLocale;
   serviceMode?: boolean;
@@ -71,6 +77,7 @@ export function renderActions({
   status?: string;
   listens?: boolean;
   recordLabel?: string;
+  summary?: ReactNode;
 } = {}) {
   const action = vi.fn<Action>(async () => SUCCESS);
   const onChanged = vi.fn();
@@ -78,6 +85,7 @@ export function renderActions({
     shownStatus: string,
     shownRecord = RECORD_ID,
     shownTransitions = transitions,
+    shownSummary = summary,
   ) => (
     <TestIntlProvider locale={locale} messages={workflowMessages[locale]}>
       <ServiceModeProvider
@@ -91,6 +99,7 @@ export function renderActions({
           recordLabel={recordLabel}
           status={shownStatus}
           transitions={shownTransitions}
+          summary={shownSummary}
           onChanged={listens ? onChanged : undefined}
         />
       </ServiceModeProvider>
@@ -103,6 +112,10 @@ export function renderActions({
     container,
     showStatus: (next: string) => rerender(page(next)),
     showNoTransitions: () => rerender(page(status, RECORD_ID, [])),
+    showTransitions: (next: TransitionView[]) =>
+      rerender(page(status, RECORD_ID, next)),
+    showChanged: (next: TransitionView[], nextSummary: ReactNode) =>
+      rerender(page(status, RECORD_ID, next, nextSummary)),
     showRecord: (next: string) => rerender(page(status, next)),
     user: userEvent.setup(),
   };

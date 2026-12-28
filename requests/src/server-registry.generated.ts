@@ -17,11 +17,13 @@ import workflowsModule from "@/features/workflows/module";
 import requestsModule from "@/features/requests/module";
 import { envSchema as devtoolsEnvSchema } from "@/features/devtools/env";
 import { auditSink as auditLogsAuditSink } from "@/features/audit-logs/audit-sink";
+import { events as workflowsEvents } from "@/features/workflows/events";
 import { events as requestsEvents } from "@/features/requests/events";
 import { subscribers as organizationsSubscribers } from "@/features/organizations/subscribers";
 import { subscribers as usersSubscribers } from "@/features/users/subscribers";
 import { subscribers as auditLogsSubscribers } from "@/features/audit-logs/subscribers";
 import { jobs as auditLogsJobs, schedules as auditLogsSchedules } from "@/features/audit-logs/jobs";
+import { jobs as workflowsJobs, schedules as workflowsSchedules } from "@/features/workflows/jobs";
 
 export { modules };
 export { gatoConfig };
@@ -29,18 +31,19 @@ export const moduleEnvSchemas = enabledEntries([{ module: "devtools", value: dev
 export const authPlugins: never[] = [];
 export const auditSinks = enabledEntries([{ module: "audit-logs", value: auditLogsAuditSink }], gatoConfig);
 export const logSinks: never[] = [];
-export const moduleEvents = [{ module: "requests", value: requestsEvents }];
+export const moduleEvents = [{ module: "workflows", value: workflowsEvents }, { module: "requests", value: requestsEvents }];
 export const moduleSubscribers = enabledModuleEntries([{ module: "organizations", value: organizationsSubscribers }, { module: "users", value: usersSubscribers }, { module: "audit-logs", value: auditLogsSubscribers }], gatoConfig);
 export const moduleCommandHooks = commandHookRegistry({ modules: [accountModule, authModule, dashboardModule, devtoolsModule, organizationsModule, usersModule, auditLogsModule, numberingModule, workflowsModule, requestsModule], hooks: [] }, gatoConfig);
 export const moduleSetups: never[] = [];
-export const moduleJobs = [{ module: "audit-logs", value: auditLogsJobs }];
-export const moduleSchedules = [{ module: "audit-logs", value: auditLogsSchedules }];
+export const moduleJobs = [{ module: "audit-logs", value: auditLogsJobs }, { module: "workflows", value: workflowsJobs }];
+export const moduleSchedules = [{ module: "audit-logs", value: auditLogsSchedules }, { module: "workflows", value: workflowsSchedules }];
 export const jobRuntimes: never[] = [];
 export const moduleMailAttachmentSources: never[] = [];
 export const moduleMailTransports: never[] = [];
 export const mailTransportDescriptors: never[] = [];
 export const signupFieldDefinitions: never[] = [];
 export const signupHandlers: never[] = [];
+export const moduleWorkflows: never[] = [];
 export type MessageLoader = { key: string; load: () => Promise<Record<string, unknown>> };
 export const coreMessages: Record<MessageLocale, () => Promise<Record<string, unknown>>> = {
   en: () => import("@/app/messages/en.json").then((m) => m.default),
