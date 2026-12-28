@@ -24,11 +24,14 @@ export function assertLocal(env: Record<string, string | undefined>): void {
   }
 }
 
-export async function createDemoAdmin(organizationName: string) {
+export async function createDemoAdmin(
+  organizationName: string,
+  name = "Demo Admin",
+) {
   return adminCreate({
     email: DEMO_ADMIN_EMAIL,
     password: DEMO_PASSWORD,
-    name: "Demo Admin",
+    name,
     orgName: organizationName,
     yes: true,
     interactive: false,
@@ -58,7 +61,7 @@ async function ensureUser(email: string, name: string): Promise<string> {
 
 export async function createDemoMember(
   organizationId: string,
-  person: { email: string; name: string; role: OrgRole },
+  person: { email: string; name: string; role: OrgRole | "accountant" },
 ): Promise<string> {
   const userId = await ensureUser(person.email, person.name);
   await prisma.member.upsert({

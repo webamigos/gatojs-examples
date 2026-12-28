@@ -17,6 +17,7 @@ import { getRequestQuery } from "../services/queries/get-request-query";
 import { listRequestsQuery } from "../services/queries/list-requests-query";
 import { requestRows } from "../services/request-rows";
 import {
+  approvalRoundFor,
   createdId,
   createWorld,
   signInAs,
@@ -124,6 +125,7 @@ describe("the rows of the list", () => {
       recordId: requestId,
       transition: "approve",
       from: "PENDING",
+      round: await approvalRoundFor(requestId),
     });
 
     expect(await rowsOnTheList()).toMatchObject([
@@ -132,5 +134,61 @@ describe("the rows of the list", () => {
         transitions: [{ name: "reopen", label: "Reopen", reason: "required" }],
       },
     ]);
+  });
+});
+
+describe("the rows of the list with two approvals", () => {
+  let largeId: string;
+
+  beforeEach(async () => {
+    await signInAs(world.basia, world.acme);
+    largeId = await createdId("Server", "5000");
+    await signInAs(world.anna, world.acme);
+    await transitionRequestCommand({
+      recordId: largeId,
+      transition: "approve",
+      from: "PENDING",
+      round: await approvalRoundFor(largeId),
+    });
+  });
+
+  it("show the accountant that one of two approvals is given", async () => {
+    await signInAs(world.erik, world.acme);
+
+    const [row] = await rowsOnTheList();
+
+    expect(row).toMatchObject({
+      id: largeId,
+      status: "PENDING",
+      approvalNote: "1 of 2",
+    });
+    expect(row?.transitions).toMatchObject([
+      { name: "approve", approval: { given: 1, needed: 2 } },
+      { name: "reject" },
+    ]);
+  });
+
+  it("do not offer the admin who approved to approve again", async () => {
+    const [row] = await rowsOnTheList();
+
+    expect(row?.transitions.map(({ name }) => name)).toEqual(["reject"]);
+    expect(row?.approvalNote).toBe("1 of 2");
+  });
+
+  it("have no approval note for a request that one approval is enough for", async () => {
+    await signInAs(world.basia, world.acme);
+    const smallId = await createdId("Desk", "120");
+    await signInAs(world.anna, world.acme);
+
+    const rows = await rowsOnTheList();
+
+    expect(rows.find(({ id }) => id === smallId)).toMatchObject({
+      status: "PENDING",
+      transitions: [
+        { name: "approve", approval: { given: 0, needed: 1 } },
+        { name: "reject" },
+      ],
+    });
+    expect(rows.find(({ id }) => id === smallId)?.approvalNote).toBeUndefined();
   });
 });

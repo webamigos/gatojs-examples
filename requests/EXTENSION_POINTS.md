@@ -31,6 +31,7 @@ Reorder or hide under `modules.<module>.nav` in `src/gato.config.ts`.
 | `dashboard.home` | dashboard | stable | Dashboard link in the sidebar |
 | `organizations.settings` | organizations | stable | Organization settings link in the sidebar |
 | `requests.home` | requests | experimental | Requests link in the sidebar |
+| `requests.waiting` | requests | experimental | Link to the purchase requests that wait for my decision |
 | `users.list` | users | stable | Users link in the sidebar (Members when MULTI_ORG is on) |
 
 ## Slots
@@ -160,6 +161,8 @@ Check with `can(context, key)` or `requirePermission(key)`; change default roles
 | --- | --- | --- | --- |
 | `organizations.manage-settings` | organizations | stable | Change organization settings such as the timezone (default: owner, admin) |
 | `organizations.view-members` | organizations | experimental | List the members with their names and roles through the tool organizations.list-members (default: owner, admin) |
+| `requests.approve-department` | requests | experimental | Give the department approval of a purchase request |
+| `requests.approve-finance` | requests | experimental | Give the finance approval of a purchase request of 5,000 EUR or more |
 | `requests.decide` | requests | experimental | Approve or reject a purchase request |
 | `requests.reopen` | requests | experimental | Reopen an approved or rejected purchase request |
 

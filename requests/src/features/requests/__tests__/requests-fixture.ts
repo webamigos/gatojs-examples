@@ -1,5 +1,7 @@
 import { vi } from "vitest";
+import { availableTransitions } from "@/features/workflows/server";
 import { auth } from "@/shared/lib/auth";
+import { getOrgContext } from "@/shared/lib/auth/org-context";
 import { prisma } from "@/shared/lib/prisma";
 import { withoutTenantScope } from "@/shared/lib/tenant-scope";
 import {
@@ -8,7 +10,9 @@ import {
   createUser,
   resetDatabase,
 } from "@/test/integration/database";
+import { requestWorkflow } from "../request-workflow";
 import { createRequestCommand } from "../services/commands/create-request-command";
+import { getRequestQuery } from "../services/queries/get-request-query";
 
 type GetSession = typeof auth.api.getSession;
 
@@ -16,6 +20,10 @@ export interface World {
   anna: string;
   basia: string;
   celina: string;
+  dora: string;
+  erik: string;
+  olga: string;
+  fiona: string;
   acme: string;
   globex: string;
 }
@@ -37,12 +45,18 @@ export async function createWorld(): Promise<World> {
   const anna = await person("anna");
   const basia = await person("basia");
   const celina = await person("celina");
+  const dora = await person("dora");
+  const erik = await person("erik");
+  const olga = await person("olga");
+  const fiona = await person("fiona");
   const acme = await createOrganization({
     name: "Acme",
     createdAt: new Date("2026-01-01T00:00:00.000Z"),
     members: [
       { userId: anna, role: "admin" },
       { userId: basia, role: "member" },
+      { userId: dora, role: "admin" },
+      { userId: olga, role: "owner" },
     ],
   });
   const globex = await createOrganization({
@@ -50,7 +64,23 @@ export async function createWorld(): Promise<World> {
     createdAt: new Date("2026-02-01T00:00:00.000Z"),
     members: [{ userId: celina, role: "owner" }],
   });
-  return { anna, basia, celina, acme: acme.id, globex: globex.id };
+  await prisma.member.createMany({
+    data: [
+      { organizationId: acme.id, userId: erik, role: "accountant" },
+      { organizationId: globex.id, userId: fiona, role: "accountant" },
+    ],
+  });
+  return {
+    anna,
+    basia,
+    celina,
+    dora,
+    erik,
+    olga,
+    fiona,
+    acme: acme.id,
+    globex: globex.id,
+  };
 }
 
 export async function signInAs(
@@ -77,6 +107,21 @@ export async function createdId(
 ): Promise<string> {
   const result = await createRequestCommand({ title, amount });
   return result.data?.id ?? "";
+}
+
+export async function approvalRoundFor(
+  requestId: string,
+): Promise<string | undefined> {
+  const request = await getRequestQuery(requestId);
+  if (request === null) {
+    return undefined;
+  }
+  const transitions = await availableTransitions(
+    requestWorkflow,
+    await getOrgContext(),
+    request,
+  );
+  return transitions.find(({ name }) => name === "approve")?.approval?.round;
 }
 
 export async function savedRequests(organizationId: string) {

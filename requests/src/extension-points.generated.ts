@@ -29,6 +29,7 @@ export const extensionPoints = {
     { key: "dashboard.home", module: "dashboard", stability: "stable", description: "Dashboard link in the sidebar" },
     { key: "organizations.settings", module: "organizations", stability: "stable", description: "Organization settings link in the sidebar" },
     { key: "requests.home", module: "requests", stability: "experimental", description: "Requests link in the sidebar" },
+    { key: "requests.waiting", module: "requests", stability: "experimental", description: "Link to the purchase requests that wait for my decision" },
     { key: "users.list", module: "users", stability: "stable", description: "Users link in the sidebar (Members when MULTI_ORG is on)" },
   ],
   slots: [
@@ -128,6 +129,8 @@ export const extensionPoints = {
   permissions: [
     { key: "organizations.manage-settings", module: "organizations", stability: "stable", description: "Change organization settings such as the timezone (default: owner, admin)" },
     { key: "organizations.view-members", module: "organizations", stability: "experimental", description: "List the members with their names and roles through the tool organizations.list-members (default: owner, admin)" },
+    { key: "requests.approve-department", module: "requests", stability: "experimental", description: "Give the department approval of a purchase request" },
+    { key: "requests.approve-finance", module: "requests", stability: "experimental", description: "Give the finance approval of a purchase request of 5,000 EUR or more" },
     { key: "requests.decide", module: "requests", stability: "experimental", description: "Approve or reject a purchase request" },
     { key: "requests.reopen", module: "requests", stability: "experimental", description: "Reopen an approved or rejected purchase request" },
   ],
@@ -169,12 +172,12 @@ export const extensionPoints = {
 } as const satisfies Record<string, readonly ExtensionPoint[]>;
 
 export type ModuleKey = "account" | "audit-logs" | "auth" | "dashboard" | "devtools" | "numbering" | "organizations" | "requests" | "users" | "workflows";
-export type NavItemId = "account.home" | "audit-logs.list" | "dashboard.home" | "organizations.settings" | "requests.home" | "users.list";
+export type NavItemId = "account.home" | "audit-logs.list" | "dashboard.home" | "organizations.settings" | "requests.home" | "requests.waiting" | "users.list";
 export type SlotId = "account.sections" | "app.header.actions" | "app.root" | "app.sidebar.footer" | "app.user-menu" | "auth.footer" | "auth.forgot-password.footer" | "auth.forgot-password.header" | "auth.methods" | "auth.reset-password.footer" | "auth.reset-password.header" | "auth.sign-in.footer" | "auth.sign-in.header" | "auth.sign-up.footer" | "auth.sign-up.header" | "dashboard.sections" | "organizations.settings.sections" | "users.table.columns" | "users.table.row-actions";
 export type ComponentHandle = "auth.forgot-password-form" | "auth.reset-password-form" | "auth.sign-in-form" | "auth.sign-up-form" | "users.invite-dialog";
 export type EventName = "account.backup-code-used" | "account.backup-codes-regenerated" | "account.password-changed" | "account.profile-updated" | "account.two-factor-disabled" | "account.two-factor-enabled" | "auth.signed-up" | "organizations.created" | "organizations.deleted" | "organizations.member-added" | "organizations.member-removed" | "organizations.member-role-changed" | "organizations.timezone-changed" | "requests.created" | "requests.request-transitioned" | "users.banned" | "users.impersonation-started" | "users.impersonation-stopped" | "users.invitation-accepted" | "users.invitation-canceled" | "users.invitation-resent" | "users.invited" | "users.password-reset-sent" | "users.removed" | "users.role-changed" | "users.sessions-revoked" | "users.two-factor-reset" | "users.unbanned" | "workflows.waiting-mail-changed";
 export type CommandKey = "account.update-name" | "organizations.resend-invitation" | "organizations.update-timezone" | "requests.create" | "requests.transition" | "users.ban" | "users.invite" | "users.remove" | "users.reset-two-factor" | "users.revoke-sessions" | "users.send-password-reset" | "users.set-organization-role" | "users.set-role" | "users.start-impersonation" | "users.unban" | "workflows.set-waiting-mail";
-export type PermissionKey = "organizations.manage-settings" | "organizations.view-members" | "requests.decide" | "requests.reopen";
+export type PermissionKey = "organizations.manage-settings" | "organizations.view-members" | "requests.approve-department" | "requests.approve-finance" | "requests.decide" | "requests.reopen";
 export type JobName = "audit-logs.prune" | "audit-logs.prune-accounts" | "audit-logs.prune-dispatch" | "workflows.expire" | "workflows.waiting-digest";
 export type ScheduleId = "audit-logs.prune-daily" | "workflows.expire-overdue" | "workflows.waiting-digest-daily";
 export type MailPoint = "mail.send" | "mail.transport";

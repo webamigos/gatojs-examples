@@ -12,6 +12,7 @@ model PurchaseRequest {
   title          String
   amountCents    Int                   @map("amount_cents")
   status         PurchaseRequestStatus @default(PENDING)
+  statusSince    DateTime              @default(now()) @map("status_since") @db.Timestamptz
   createdAt      DateTime              @default(now()) @map("created_at") @db.Timestamptz
 
   organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
@@ -19,6 +20,7 @@ model PurchaseRequest {
 
   @@unique([organizationId, number])
   @@index([organizationId, createdAt])
+  @@index([organizationId, status, statusSince])
   @@index([createdById])
   @@map("purchase_requests")
 }

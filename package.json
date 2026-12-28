@@ -9,6 +9,7 @@
   "scripts": {
     "start": "node scripts/examples.mjs start",
     "stop": "node scripts/examples.mjs stop",
-    "reset": "node scripts/examples.mjs reset"
+    "reset": "node scripts/examples.mjs reset",
+    "screenshots": "node scripts/screenshots/capture.mjs"
   }
 }

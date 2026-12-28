@@ -1,9 +1,12 @@
 import { defineWorkflow } from "@/features/workflows/define-workflow";
 
+export const FINANCE_APPROVAL_FROM_CENTS = 500_000;
+
 export const requestWorkflow = defineWorkflow({
   key: "requests.request",
   model: "PurchaseRequest",
   field: "status",
+  since: "statusSince",
   initial: "PENDING",
   statuses: {
     PENDING: { labelKey: "status-PENDING", badge: "warning" },
@@ -16,6 +19,13 @@ export const requestWorkflow = defineWorkflow({
       to: "APPROVED",
       permission: "requests.decide",
       labelKey: "transition-approve",
+      approvals: {
+        covers: ["amountCents", "createdById"],
+        needs: ({ amountCents }) =>
+          amountCents >= FINANCE_APPROVAL_FROM_CENTS
+            ? ["requests.approve-department", "requests.approve-finance"]
+            : ["requests.approve-department"],
+      },
       refuse: (request, { userId }) =>
         userId !== null && request.createdById === userId
           ? "requests.own-request"

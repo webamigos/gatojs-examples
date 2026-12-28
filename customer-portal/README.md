@@ -4,6 +4,29 @@ A company shares offers, orders, delivery notes and invoices with its customers 
 
 The company here is Brightline, a print and packaging firm. It does not exist. Acme and Globex are its customers. Modules: `audit-logs`, `api-keys`, `webhooks`, `uploads`, `legal` and `jobs` (with the modules they need: `storage` and `encryption`). Languages: English, Polish and German.
 
+## Screenshots
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/customer-documents-dark.png">
+  <img src="docs/screenshots/customer-documents-light.png" alt="Carol of the customer Acme sees only the documents of Acme and sends a file to Brightline" width="720">
+</picture>
+
+_Carol of the customer Acme sees only the documents of Acme and sends a file to Brightline._
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/staff-documents-dark.png">
+  <img src="docs/screenshots/staff-documents-light.png" alt="Anna of Brightline adds and deletes the documents of Acme" width="720">
+</picture>
+
+_Anna of Brightline adds and deletes the documents of Acme._
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/customer-switcher-dark.png">
+  <img src="docs/screenshots/customer-switcher-light.png" alt="Anna changes the customer at the top of the sidebar" width="720">
+</picture>
+
+_Anna changes the customer at the top of the sidebar._
+
 ## Start this example
 
 From the root of the repository:

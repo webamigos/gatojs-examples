@@ -2,6 +2,7 @@ import { ArrowLeft } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { RequestDetails } from "@/features/requests/components/request-details";
+import { RequestSummary } from "@/features/requests/components/request-summary";
 import { requestWorkflow } from "@/features/requests/request-workflow";
 import { transitionRequestCommand } from "@/features/requests/services/commands/transition-request-command";
 import { getRequestQuery } from "@/features/requests/services/queries/get-request-query";
@@ -42,13 +43,20 @@ export default async function RequestPage({ params }: RequestPageProps) {
         description={row.number}
         actions={
           <>
-            <StatusBadge view={row.statusView} />
+            <StatusBadge view={row.statusView} note={row.approvalNote} />
             <TransitionActions
               action={transitionRequestCommand}
               recordId={row.id}
               recordLabel={row.number}
               status={row.status}
               transitions={row.transitions}
+              summary={
+                <RequestSummary
+                  title={row.title}
+                  amountCents={row.amountCents}
+                  authorName={row.authorName}
+                />
+              }
             />
           </>
         }

@@ -11,6 +11,14 @@ export default defineModule({
       icon: "file-text",
       order: 20,
     },
+    {
+      id: "requests.waiting",
+      href: "/waiting",
+      labelKey: "nav-waiting",
+      icon: "inbox",
+      order: 15,
+      permission: "requests.decide",
+    },
   ],
   routePrefixes: ["/requests"],
   roles: ["owner", "admin", "member"],
@@ -18,6 +26,14 @@ export default defineModule({
     "requests.decide": {
       defaultRoles: ["owner", "admin"],
       labelKey: "permission-decide",
+    },
+    "requests.approve-department": {
+      defaultRoles: ["owner", "admin"],
+      labelKey: "permission-approve-department",
+    },
+    "requests.approve-finance": {
+      defaultRoles: [],
+      labelKey: "permission-approve-finance",
     },
     "requests.reopen": {
       defaultRoles: ["owner", "admin"],
