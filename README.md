@@ -46,36 +46,31 @@ The demo passwords are public. The demo data is only for your own computer: the 
 <tr>
 <td><a href="minimal"><code>minimal</code></a><br>
 <a href="minimal"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="minimal/docs/screenshots/users-dark.png">
-  <img src="minimal/docs/screenshots/users-light.png" alt="The Users page of the admin: the global role, the status and the role in the organization of each person" width="400">
+<img src="minimal/docs/screenshots/users-light.png" alt="The Users page of the admin: the global role, the status and the role in the organization of each person" width="400">
 </picture></a>
 </td>
 <td><a href="customer-portal"><code>customer-portal</code></a><br>
 <a href="customer-portal"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="customer-portal/docs/screenshots/customer-documents-dark.png">
-  <img src="customer-portal/docs/screenshots/customer-documents-light.png" alt="Carol of the customer Acme sees only the documents of Acme and sends a file to Brightline" width="400">
+<img src="customer-portal/docs/screenshots/customer-documents-light.png" alt="Carol of the customer Acme sees only the documents of Acme and sends a file to Brightline" width="400">
 </picture></a>
 </td>
 </tr>
 <tr>
 <td><a href="requests"><code>requests</code></a><br>
 <a href="requests"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="requests/docs/screenshots/request-history-dark.png">
-  <img src="requests/docs/screenshots/request-history-light.png" alt="A purchase request with its history: an approval, a rejection by finance with its reason, a reopen and a new approval" width="400">
+<img src="requests/docs/screenshots/request-history-light.png" alt="A purchase request with its history: an approval, a rejection by finance with its reason, a reopen and a new approval" width="400">
 </picture></a>
 </td>
 <td><a href="ai-assistant"><code>ai-assistant</code></a><br>
 <a href="ai-assistant"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="ai-assistant/docs/screenshots/connect-ai-app-dark.png">
-  <img src="ai-assistant/docs/screenshots/connect-ai-app-light.png" alt="Anna allows Claude Code to read the data of Acme" width="400">
+<img src="ai-assistant/docs/screenshots/connect-ai-app-light.png" alt="Anna allows Claude Code to read the data of Acme" width="400">
 </picture></a>
 </td>
 </tr>
 <tr>
 <td><a href="python-backend"><code>python-backend</code></a><br>
 <a href="python-backend"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="python-backend/docs/screenshots/reports-dark.png">
-  <img src="python-backend/docs/screenshots/reports-light.png" alt="The Reports page: the list comes from the Python service" width="400">
+<img src="python-backend/docs/screenshots/reports-light.png" alt="The Reports page: the list comes from the Python service" width="400">
 </picture></a>
 </td>
 </tr>

@@ -4,24 +4,15 @@ An internal tool with one feature of its own: purchase requests. People ask for 
 
 ## Screenshots
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/request-history-dark.png">
-  <img src="docs/screenshots/request-history-light.png" alt="A purchase request with its history: an approval, a rejection by finance with its reason, a reopen and a new approval" width="720">
-</picture>
+<img src="docs/screenshots/request-history-light.png" alt="A purchase request with its history: an approval, a rejection by finance with its reason, a reopen and a new approval" width="720">
 
 _A purchase request with its history: an approval, a rejection by finance with its reason, a reopen and a new approval._
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/waiting-for-me-dark.png">
-  <img src="docs/screenshots/waiting-for-me-light.png" alt="Waiting for me of Priya, the Accountant: the requests that need the finance approval" width="720">
-</picture>
+<img src="docs/screenshots/waiting-for-me-light.png" alt="Waiting for me of Priya, the Accountant: the requests that need the finance approval" width="720">
 
 _Waiting for me of Priya, the Accountant: the requests that need the finance approval._
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/approve-dialog-dark.png">
-  <img src="docs/screenshots/approve-dialog-light.png" alt="The approval dialog shows the title, the amount and the author before you confirm" width="720">
-</picture>
+<img src="docs/screenshots/approve-dialog-light.png" alt="The approval dialog shows the title, the amount and the author before you confirm" width="720">
 
 _The approval dialog shows the title, the amount and the author before you confirm._
 

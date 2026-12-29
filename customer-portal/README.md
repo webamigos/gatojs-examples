@@ -6,24 +6,15 @@ The company here is Brightline, a print and packaging firm. It does not exist. A
 
 ## Screenshots
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/customer-documents-dark.png">
-  <img src="docs/screenshots/customer-documents-light.png" alt="Carol of the customer Acme sees only the documents of Acme and sends a file to Brightline" width="720">
-</picture>
+<img src="docs/screenshots/customer-documents-light.png" alt="Carol of the customer Acme sees only the documents of Acme and sends a file to Brightline" width="720">
 
 _Carol of the customer Acme sees only the documents of Acme and sends a file to Brightline._
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/staff-documents-dark.png">
-  <img src="docs/screenshots/staff-documents-light.png" alt="Anna of Brightline adds and deletes the documents of Acme" width="720">
-</picture>
+<img src="docs/screenshots/staff-documents-light.png" alt="Anna of Brightline adds and deletes the documents of Acme" width="720">
 
 _Anna of Brightline adds and deletes the documents of Acme._
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/customer-switcher-dark.png">
-  <img src="docs/screenshots/customer-switcher-light.png" alt="Anna changes the customer at the top of the sidebar" width="720">
-</picture>
+<img src="docs/screenshots/customer-switcher-light.png" alt="Anna changes the customer at the top of the sidebar" width="720">
 
 _Anna changes the customer at the top of the sidebar._
 

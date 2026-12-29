@@ -4,10 +4,7 @@ The app keeps its reports in a separate Python service, written with FastAPI. Th
 
 ## Screenshots
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/reports-dark.png">
-  <img src="docs/screenshots/reports-light.png" alt="The Reports page: the list comes from the Python service" width="720">
-</picture>
+<img src="docs/screenshots/reports-light.png" alt="The Reports page: the list comes from the Python service" width="720">
 
 _The Reports page: the list comes from the Python service._
 

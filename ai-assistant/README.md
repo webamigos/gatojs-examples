@@ -4,24 +4,15 @@ A company with internal articles that people read in the app and that an AI app 
 
 ## Screenshots
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/connect-ai-app-dark.png">
-  <img src="docs/screenshots/connect-ai-app-light.png" alt="Anna allows Claude Code to read the data of Acme" width="720">
-</picture>
+<img src="docs/screenshots/connect-ai-app-light.png" alt="Anna allows Claude Code to read the data of Acme" width="720">
 
 _Anna allows Claude Code to read the data of Acme._
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/connected-apps-dark.png">
-  <img src="docs/screenshots/connected-apps-light.png" alt="The Account page lists the connected AI apps and disconnects them" width="720">
-</picture>
+<img src="docs/screenshots/connected-apps-light.png" alt="The Account page lists the connected AI apps and disconnects them" width="720">
 
 _The Account page lists the connected AI apps and disconnects them._
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/articles-dark.png">
-  <img src="docs/screenshots/articles-light.png" alt="The articles that the AI app searches" width="720">
-</picture>
+<img src="docs/screenshots/articles-light.png" alt="The articles that the AI app searches" width="720">
 
 _The articles that the AI app searches._
 
