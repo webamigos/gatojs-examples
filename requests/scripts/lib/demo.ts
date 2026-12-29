@@ -1,7 +1,9 @@
+import { resolveTargetEnv } from "@gatojs/env";
 import { adminCreate } from "./admin-create";
 import { auth } from "@/shared/lib/auth";
 import type { OrgRole } from "@/shared/lib/auth/roles";
 import { prisma } from "@/shared/lib/prisma";
+import { assertSeedAllowed } from "@/shared/lib/seed/assert-seed-allowed";
 
 export const DEMO_PASSWORD = "demo-password";
 export const DEMO_ADMIN_EMAIL = "admin@example.com";
@@ -12,12 +14,10 @@ export class NotLocalError extends Error {
   name = "NotLocalError";
 }
 
-export function assertLocal(env: Record<string, string | undefined>): void {
-  if (env.TARGET_ENV !== "local") {
-    throw new NotLocalError(
-      `Demo data is only for TARGET_ENV=local (got: "${env.TARGET_ENV ?? ""}")`,
-    );
-  }
+export function assertDemoAllowed(
+  env: Record<string, string | undefined>,
+): void {
+  assertSeedAllowed(resolveTargetEnv(env));
   const url = env.DATABASE_URL ?? "";
   if (!URL.canParse(url) || !LOCAL_HOSTS.includes(new URL(url).hostname)) {
     throw new NotLocalError("Demo data is only for a database on localhost");
