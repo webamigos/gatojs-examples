@@ -5,13 +5,13 @@ dotenv.config({ path: [".env.local", ".env"], quiet: true });
 
 async function main(): Promise<void> {
   const {
-    assertLocal,
+    assertDemoAllowed,
     createDemoAdmin,
     createDemoMember,
     DEMO_ADMIN_EMAIL,
     DEMO_PASSWORD,
   } = await import("./lib/demo");
-  assertLocal(process.env);
+  assertDemoAllowed(process.env);
   const { createDemoRequests } = await import("./lib/demo-requests");
   const { prisma } = await import("@/shared/lib/prisma");
 
