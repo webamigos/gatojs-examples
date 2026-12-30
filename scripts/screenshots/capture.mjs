@@ -27,7 +27,8 @@ if (example === undefined || shots[example] === undefined) {
   process.exit(2);
 }
 
-const folder = join(root, example);
+const frontend = join(root, example, "frontend");
+const folder = existsSync(frontend) ? frontend : join(root, example);
 const outDir = join(folder, "docs/screenshots");
 const requireFromExample = createRequire(join(folder, "package.json"));
 

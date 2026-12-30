@@ -2849,7 +2849,7 @@
       "manifest": {
         "name": "reports",
         "version": "0.1.0",
-        "description": "Reports kept by the FastAPI service in service/",
+        "description": "Reports kept by the FastAPI service in backend/",
         "requires": [],
         "files": [
           "src/features/reports/**",
@@ -2867,12 +2867,6 @@
           {
             "name": "REPORTS_SERVICE_SECRET",
             "example": "whsec_ZGV2LW9ubHktc2VydmljZS1zZWNyZXQtY2hhbmdlbWU=",
-            "selfhostExample": "",
-            "required": false
-          },
-          {
-            "name": "REPORTS_DATABASE",
-            "example": "../volumes/reports.db",
             "selfhostExample": "",
             "required": false
           }
