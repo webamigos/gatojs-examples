@@ -1,0 +1,16 @@
+{
+  "stability": "experimental",
+  "description": "Sales of the branches with a dashboard",
+  "nav": {
+    "sales.home": {
+      "stability": "experimental",
+      "description": "Sales link in the sidebar"
+    }
+  },
+  "permissions": {
+    "sales.view-all-branches": {
+      "stability": "experimental",
+      "description": "See the sales of every branch, not only of the branches a person manages"
+    }
+  }
+}

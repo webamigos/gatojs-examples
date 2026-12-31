@@ -1,0 +1,150 @@
+{
+  "common": {
+    "save": "Zapisz",
+    "cancel": "Anuluj",
+    "close": "Zamknij",
+    "delete": "Usuń",
+    "edit": "Edytuj",
+    "add": "Dodaj",
+    "create": "Utwórz",
+    "search": "Szukaj",
+    "loading": "Ładowanie...",
+    "saving": "Zapisywanie...",
+    "all": "Wszystko",
+    "yes": "Tak",
+    "no": "Nie",
+    "clear-filters": "Wyczyść filtry",
+    "select": "Wybierz...",
+    "select-open": "Pokaż listę",
+    "select-clear": "Wyczyść",
+    "select-empty": "Brak wyników",
+    "select-searching": "Szukam…",
+    "select-more": "Wpisz więcej, aby zawęzić listę",
+    "select-error": "Nie udało się wczytać listy",
+    "select-retry": "Spróbuj ponownie",
+    "day-calendar": "Kalendarz",
+    "day-open-calendar": "Otwórz kalendarz",
+    "day-previous-month": "Poprzedni miesiąc",
+    "day-next-month": "Następny miesiąc",
+    "day-invalid": "Wpisz datę, na przykład {example}",
+    "day-from": "Od",
+    "day-to": "Do",
+    "day-range-order": "Pierwszy dzień jest po ostatnim",
+    "number-invalid": "Wpisz liczbę, na przykład {example}",
+    "columns": "Kolumny",
+    "columns-aria-label": "Pokaż lub ukryj kolumny tabeli",
+    "columns-panel-title": "Widoczne kolumny",
+    "columns-reset": "Domyślne",
+    "search-placeholder": "Szukaj...",
+    "no-results": "Brak wyników",
+    "notFound": {
+      "title": "Nie znaleziono strony",
+      "description": "Strona, której szukasz, nie istnieje albo została przeniesiona.",
+      "backHome": "Wróć na stronę główną"
+    },
+    "record-changed": {
+      "reload": "Wczytaj aktualną wersję"
+    },
+    "table": {
+      "rows-per-page": "Wierszy na stronę",
+      "previous": "Poprzednia",
+      "next": "Następna",
+      "range": "{from, number}–{to, number} z {total, number}"
+    }
+  },
+  "errors": {
+    "generic": "Wystąpił błąd. Spróbuj ponownie.",
+    "connection": "Wystąpił błąd połączenia. Spróbuj ponownie.",
+    "not-found": "Nie znaleziono strony.",
+    "forbidden": "Brak dostępu."
+  },
+  "sidebar": {
+    "main-menu": "Menu główne",
+    "open-menu": "Otwórz menu",
+    "close-menu": "Zamknij menu",
+    "collapse": "Zwiń menu",
+    "expand": "Rozwiń menu",
+    "logout": "Wyloguj",
+    "user-fallback": "Użytkownik",
+    "account": "Konto"
+  },
+  "serviceMode": {
+    "banner": "Tryb serwisowy: {name}",
+    "dialog-title": "Tryb serwisowy",
+    "dialog-description": "Zmieniasz dane organizacji {name} w trybie serwisowym.",
+    "dialog-cancel": "Anuluj",
+    "dialog-confirm": "Zmień"
+  },
+  "archive": {
+    "archive": "Archiwizuj",
+    "archive-of": "Archiwizuj: {record}",
+    "restore": "Przywróć",
+    "restore-of": "Przywróć: {record}",
+    "confirm-title": "Przenieść do archiwum?",
+    "confirm-description": "Rekord zniknie z list. Możesz go później przywrócić.",
+    "toast-archived": "Przeniesiono do archiwum",
+    "toast-restored": "Przywrócono",
+    "reason-label": "Powód",
+    "filter-active": "Aktywne",
+    "filter-archived": "Archiwum"
+  },
+  "core": {
+    "errors": {
+      "service-mode-confirmation-required": "Potwierdź zmianę w trybie serwisowym",
+      "session-expired": "Sesja wygasła. Zaloguj się ponownie.",
+      "denied": "Brak uprawnień",
+      "invalid-input": "Nieprawidłowe dane",
+      "impersonation-blocked": "Ta czynność jest niedostępna, gdy działasz jako inny użytkownik. Wróć najpierw do własnego konta.",
+      "record-changed": "Ktoś zapisał ten rekord wcześniej. Twoje zmiany nie są zapisane.",
+      "record-not-found": "Nie znaleziono rekordu",
+      "already-archived": "Ten rekord jest już w archiwum",
+      "not-archived": "Tego rekordu nie ma w archiwum",
+      "archive-reason-required": "Podaj powód archiwizacji",
+      "archive-reason-too-long": "Powód archiwizacji może mieć najwyżej 1000 znaków",
+      "external-unavailable": "Usługa jest teraz niedostępna. Spróbuj ponownie za chwilę.",
+      "external-timeout": "Usługa nie odpowiedziała na czas. Spróbuj ponownie.",
+      "external-busy": "Usługa jest przeciążona. Spróbuj ponownie za chwilę.",
+      "external-not-found": "Nie znaleziono elementu.",
+      "external-conflict": "Dane się zmieniły. Odśwież stronę i spróbuj ponownie.",
+      "external-rejected": "Usługa odrzuciła żądanie.",
+      "external-bad-response": "Usługa zwróciła nieoczekiwaną odpowiedź."
+    },
+    "auth-errors": {
+      "signup-disabled": "Rejestracja jest wyłączona",
+      "signup-handler-failed": "Nie udało się dokończyć zakładania konta. Spróbuj ponownie.",
+      "invitation-invalid": "Zaproszenie jest nieprawidłowe lub wygasło",
+      "app-not-configured": "Aplikacja nie jest jeszcze skonfigurowana. Skontaktuj się z administratorem.",
+      "organization-admin-required": "Zarządzanie organizacją wymaga roli administratora",
+      "user-already-exists": "Konto z tym adresem e-mail już istnieje",
+      "password-too-long": "Hasło jest za długie",
+      "invalid-name": "Imię i nazwisko musi mieć od 1 do 100 znaków i nie może zawierać znaków sterujących.",
+      "invalid-image": "Zdjęcie musi być adresem https:// o długości najwyżej 2048 znaków.",
+      "organization-already-exists": "Organizacja o tej nazwie już istnieje",
+      "organization-create-forbidden": "Nie możesz utworzyć nowej organizacji",
+      "already-member": "Ta osoba jest już członkiem organizacji",
+      "already-invited": "Ta osoba ma już zaproszenie",
+      "invite-forbidden": "Nie możesz zapraszać do tej organizacji",
+      "invitation-limit": "Osiągnięto limit zaproszeń",
+      "membership-limit": "Osiągnięto limit członków organizacji",
+      "member-remove-forbidden": "Nie możesz usunąć tego członka",
+      "last-owner": "Nie możesz opuścić organizacji jako jedyny właściciel",
+      "invalid-role": "Nieprawidłowa rola w organizacji",
+      "role-not-assignable": "Nie możesz nadać tej roli",
+      "account-page-only": "Tę zmianę można wprowadzić tylko na stronie konta."
+    }
+  },
+  "mail": {
+    "errors": {
+      "provider-failed": "Nie udało się wysłać wiadomości",
+      "invalid-recipient": "Nieprawidłowy adres e-mail",
+      "invalid-header": "Nieprawidłowy temat lub nazwa nadawcy",
+      "attachments-unsupported": "Załączniki nie są obsługiwane",
+      "queue-failed": "Nie udało się zakolejkować wiadomości",
+      "too-large": "Wiadomość jest za duża",
+      "attachment-not-found": "Nie znaleziono załącznika",
+      "attachment-forbidden": "Brak dostępu do załącznika",
+      "attachment-type": "Niedozwolony typ załącznika",
+      "attachment-read-failed": "Nie udało się odczytać załącznika."
+    }
+  }
+}
