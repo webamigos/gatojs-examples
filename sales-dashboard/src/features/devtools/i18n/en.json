@@ -1,0 +1,23 @@
+{
+  "errors": {
+    "guard-state-failed": "Could not read the guard state"
+  },
+  "mail": {
+    "title": "Mail",
+    "empty": "No mail recorded yet",
+    "content-hidden": "Content hidden: the message carries a secret link",
+    "no-template": "No template",
+    "attachments": "Attachments",
+    "preview": "Message preview",
+    "too-long": "This mail is too long for the preview"
+  },
+  "services": {
+    "title": "Services",
+    "empty": "No service calls recorded yet",
+    "system-call": "System call",
+    "attempts": "Attempts",
+    "organization": "Organization",
+    "user": "User",
+    "request": "Request"
+  }
+}

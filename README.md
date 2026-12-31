@@ -39,6 +39,7 @@ The demo passwords are public. The demo data is only for your own computer: the 
 | [`minimal`](minimal)                 | GatoJS with no modules: one company, English                                                                                                       | `src/gato.config.ts`, `.gato/state.json`          |
 | [`customer-portal`](customer-portal) | A company shares documents with its customers, and each customer sees only their own. Invitations, three languages, an API and webhooks for an ERP | `src/features/documents/`, `scripts/seed-demo.ts` |
 | [`requests`](requests)               | An internal tool with its own feature: purchase requests with numbers, approvals by one or two people, a "Waiting for me" list and the history     | `src/features/requests/request-workflow.ts`       |
+| [`sales-dashboard`](sales-dashboard) | Sales of a company with several branches: numbers with a trend, a chart and rankings of a chosen period. Branch managers see only their branch     | `src/app/[locale]/(app)/sales/page.tsx`           |
 | [`ai-assistant`](ai-assistant)       | Internal articles that an AI app such as Claude Code can search through MCP                                                                        | `src/features/articles/mcp-tools.ts`              |
 | [`python-backend`](python-backend)   | A feature whose data lives in a separate Python service (FastAPI). Also needs [uv](https://docs.astral.sh/uv/getting-started/installation/)        | `frontend/src/features/reports/`, `backend/`      |
 
@@ -64,14 +65,20 @@ The demo passwords are public. The demo data is only for your own computer: the 
   <img src="requests/docs/screenshots/request-history-light.png" alt="A purchase request with its history: an approval, a rejection by finance with its reason, a reopen and a new approval" width="400">
 </picture></a>
 </td>
+<td><a href="sales-dashboard"><code>sales-dashboard</code></a><br>
+<a href="sales-dashboard"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="sales-dashboard/docs/screenshots/sales-dark.png">
+  <img src="sales-dashboard/docs/screenshots/sales-light.png" alt="The Sales page: revenue, orders and average order value with their trends, and a chart of revenue by branch and week" width="400">
+</picture></a>
+</td>
+</tr>
+<tr>
 <td><a href="ai-assistant"><code>ai-assistant</code></a><br>
 <a href="ai-assistant"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="ai-assistant/docs/screenshots/connect-ai-app-dark.png">
   <img src="ai-assistant/docs/screenshots/connect-ai-app-light.png" alt="Anna allows Claude Code to read the data of Acme" width="400">
 </picture></a>
 </td>
-</tr>
-<tr>
 <td><a href="python-backend"><code>python-backend</code></a><br>
 <a href="python-backend"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="python-backend/frontend/docs/screenshots/reports-dark.png">

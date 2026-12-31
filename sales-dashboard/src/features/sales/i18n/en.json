@@ -1,0 +1,18 @@
+{
+  "nav": "Sales",
+  "title": "Sales",
+  "permission-view-all-branches": "See the sales of every branch",
+  "description-branch": "Branch: {name}",
+  "no-branch": "You do not manage a branch yet. Ask an owner of the company.",
+  "branch": "Branch",
+  "branch-all": "All branches",
+  "revenue": "Revenue",
+  "orders": "Orders",
+  "average-order": "Average order value",
+  "revenue-by-day": "Revenue by branch and day",
+  "revenue-by-week": "Revenue by branch and week",
+  "revenue-by-month": "Revenue by branch and month",
+  "branch-ranking": "Revenue by branch",
+  "product-ranking": "Best products",
+  "empty": "No sales in this period"
+}

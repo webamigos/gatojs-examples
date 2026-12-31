@@ -1,0 +1,53 @@
+{
+  "$schema": "./node_modules/@stryker-mutator/core/schema/stryker-schema.json",
+  "testRunner": "vitest",
+  "vitest": {
+    "pool": "forks"
+  },
+  "checkers": ["typescript"],
+  "tsconfigFile": "tsconfig.json",
+  "mutate": [
+    "src/shared/lib/**/*.ts",
+    "src/shared/utils/**/*.ts",
+    "src/features/**/services/**/*.ts",
+    "src/features/jobs/outbox/**/*.ts",
+    "src/features/**/contracts/**/*.ts",
+    "src/features/charts/*.ts",
+    "src/features/mcp/auth.ts",
+    "src/features/mcp/env.ts",
+    "src/i18n/**/*.ts",
+    "src/app/api/**/*.ts",
+    "scripts/lib/**/*.ts",
+    "packages/*/src/**/*.ts",
+    "!**/__tests__/**",
+    "!**/*.test.ts",
+    "!packages/gato-cli/**",
+    "!packages/create-gato-app/**"
+  ],
+  "ignorePatterns": [
+    "/volumes",
+    "/reports",
+    "/packages/*/reports",
+    "/apps/*/reports",
+    ".next",
+    "playwright-report",
+    "test-results",
+    "/docs",
+    "/.gato/*",
+    "!/.gato/state.json",
+    "!/.gato/bin/",
+    ".superpowers",
+    ".worktrees",
+    ".claude/skills"
+  ],
+  "incremental": true,
+  "incrementalFile": "reports/stryker-incremental.json",
+  "reporters": ["html", "json", "clear-text", "progress"],
+  "thresholds": {
+    "high": 85,
+    "low": 75,
+    "break": 75
+  },
+  "timeoutMS": 15000,
+  "tempDirName": ".stryker-tmp"
+}

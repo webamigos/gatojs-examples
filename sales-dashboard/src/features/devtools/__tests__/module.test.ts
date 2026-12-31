@@ -1,0 +1,43 @@
+// @vitest-environment node
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+import { moduleByKey } from "@/shared/lib/auth/permissions";
+
+const repoRoot = path.resolve(import.meta.dirname, "../../../..");
+const readText = (relative: string) =>
+  readFileSync(path.join(repoRoot, relative), "utf8");
+const readJson = (relative: string): Record<string, unknown> =>
+  JSON.parse(readText(relative)) as Record<string, unknown>;
+
+describe("devtools module registration", () => {
+  it("is registered with the console route prefix, public, without navigation", () => {
+    expect(moduleByKey("devtools")).toMatchObject({
+      key: "devtools",
+      public: true,
+      nav: [],
+      routePrefixes: ["/gato-devtools"],
+    });
+  });
+});
+
+describe("devtools extension points file", () => {
+  it("is experimental with the console description", () => {
+    expect(readJson("src/features/devtools/extension-points.json")).toEqual({
+      stability: "experimental",
+      description:
+        "Development-only console showing commands, events, queries and requests of the running app",
+      devtoolsTabs: {
+        "devtools.mail": {
+          stability: "experimental",
+          description:
+            "Mail tab: masked recipient, delivery and sandboxed preview of each message sent in the request; secret-link mail content is hidden",
+        },
+        "devtools.services": {
+          stability: "experimental",
+          description: expect.stringMatching(/^Services tab: \S/),
+        },
+      },
+    });
+  });
+});

@@ -44,6 +44,25 @@ export const shots = {
       ],
     },
   ],
+  "sales-dashboard": [
+    { name: "sales", url: "/sales?period=90d", user: "admin@example.com" },
+    {
+      name: "sales-lists",
+      url: "/sales?period=90d",
+      user: "admin@example.com",
+      actions: [
+        {
+          type: "scrollTo",
+          selector: "ol[aria-label='Best products'] li:last-child",
+        },
+      ],
+    },
+    {
+      name: "branch-manager",
+      url: "/sales?period=90d",
+      user: "pavel@example.com",
+    },
+  ],
   "customer-portal": [
     {
       name: "customer-documents",
