@@ -4,7 +4,7 @@ export default defineGatoConfig({
   dev: {
     processes: [
       {
-        name: "reports",
+        name: "backend",
         command: "uv",
         args: [
           "run",
@@ -12,12 +12,12 @@ export default defineGatoConfig({
           "--with-requirements",
           "requirements.txt",
           "--env-file",
-          "../.env",
+          ".env",
           "uvicorn",
           "main:app",
           "--reload",
         ],
-        cwd: "service",
+        cwd: "../backend",
         portEnv: "UVICORN_PORT",
         urlEnv: "REPORTS_SERVICE_URL",
       },

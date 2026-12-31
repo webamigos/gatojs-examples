@@ -34,13 +34,13 @@ The demo passwords are public. The demo data is only for your own computer: the 
 
 ## Examples
 
-| Example                              | What it shows                                                                                                                                      | Look at first                                             |
-| ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- |
-| [`minimal`](minimal)                 | GatoJS with no modules: one company, English                                                                                                       | `src/gato.config.ts`, `.gato/state.json`                  |
-| [`customer-portal`](customer-portal) | A company shares documents with its customers, and each customer sees only their own. Invitations, three languages, an API and webhooks for an ERP | `src/features/documents/`, `scripts/seed-demo.ts`         |
-| [`requests`](requests)               | An internal tool with its own feature: purchase requests with numbers, approvals by one or two people, a "Waiting for me" list and the history     | `src/features/requests/request-workflow.ts`               |
-| [`ai-assistant`](ai-assistant)       | Internal articles that an AI app such as Claude Code can search through MCP                                                                        | `src/features/articles/mcp-tools.ts`                      |
-| [`python-backend`](python-backend)   | A feature whose data lives in a separate Python service (FastAPI). Also needs [uv](https://docs.astral.sh/uv/getting-started/installation/)        | `src/features/reports/`, `service/`, `src/gato.config.ts` |
+| Example                              | What it shows                                                                                                                                      | Look at first                                     |
+| ------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- |
+| [`minimal`](minimal)                 | GatoJS with no modules: one company, English                                                                                                       | `src/gato.config.ts`, `.gato/state.json`          |
+| [`customer-portal`](customer-portal) | A company shares documents with its customers, and each customer sees only their own. Invitations, three languages, an API and webhooks for an ERP | `src/features/documents/`, `scripts/seed-demo.ts` |
+| [`requests`](requests)               | An internal tool with its own feature: purchase requests with numbers, approvals by one or two people, a "Waiting for me" list and the history     | `src/features/requests/request-workflow.ts`       |
+| [`ai-assistant`](ai-assistant)       | Internal articles that an AI app such as Claude Code can search through MCP                                                                        | `src/features/articles/mcp-tools.ts`              |
+| [`python-backend`](python-backend)   | A feature whose data lives in a separate Python service (FastAPI). Also needs [uv](https://docs.astral.sh/uv/getting-started/installation/)        | `frontend/src/features/reports/`, `backend/`      |
 
 <table>
 <tr>
@@ -74,14 +74,14 @@ The demo passwords are public. The demo data is only for your own computer: the 
 <tr>
 <td><a href="python-backend"><code>python-backend</code></a><br>
 <a href="python-backend"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="python-backend/docs/screenshots/reports-dark.png">
-  <img src="python-backend/docs/screenshots/reports-light.png" alt="The Reports page: the list comes from the Python service" width="400">
+  <source media="(prefers-color-scheme: dark)" srcset="python-backend/frontend/docs/screenshots/reports-dark.png">
+  <img src="python-backend/frontend/docs/screenshots/reports-light.png" alt="The Reports page: the list comes from the Python service" width="400">
 </picture></a>
 </td>
 </tr>
 </table>
 
-Each folder is a complete project with its own README. It also starts without the scripts of this repository: `npm install`, `npm run dev:local`, and `npm run seed:demo` in a second terminal. That way the app uses port 3000.
+Each folder is a complete project with its own README. It also starts without the scripts of this repository: `npm install`, `npm run dev:local`, and `npm run seed:demo` in a second terminal. In `python-backend` run them in `frontend/`, after the step in its README. That way the app uses port 3000.
 
 ## Start your own project
 

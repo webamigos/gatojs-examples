@@ -2,6 +2,7 @@ import { spawn, spawnSync } from "node:child_process";
 import { createHash, randomBytes } from "node:crypto";
 import {
   closeSync,
+  copyFileSync,
   existsSync,
   mkdirSync,
   openSync,
@@ -34,12 +35,18 @@ function listExamples() {
   return readdirSync(root, { withFileTypes: true })
     .filter((entry) => entry.isDirectory())
     .map((entry) => entry.name)
-    .filter((name) => existsSync(join(root, name, ".gato/state.json")))
+    .filter((name) => existsSync(join(folderOf(name), ".gato/state.json")))
     .sort();
 }
 
 function folderOf(name) {
-  return join(root, name);
+  const frontend = join(root, name, "frontend");
+  return existsSync(frontend) ? frontend : join(root, name);
+}
+
+function backendOf(name) {
+  const backend = join(root, name, "backend");
+  return existsSync(backend) ? backend : null;
 }
 
 function runFile(name) {
@@ -111,10 +118,10 @@ function checkRequirements(name) {
       "Docker is not running. Start it and run the command again.",
     );
   }
-  const usesPython = existsSync(
-    join(folderOf(name), "service/requirements.txt"),
-  );
-  if (usesPython && spawnSync("uv", ["--version"]).error !== undefined) {
+  if (
+    backendOf(name) !== null &&
+    spawnSync("uv", ["--version"]).error !== undefined
+  ) {
     throw new ExampleError(
       "This example has a Python service and needs uv. See https://docs.astral.sh/uv/getting-started/installation/",
     );
@@ -187,6 +194,13 @@ function setEnvValue(text, key, value) {
   return line.test(text)
     ? text.replace(line, `${key}=${value}`)
     : `${text.trimEnd()}\n${key}=${value}\n`;
+}
+
+function writeBackendEnv(name) {
+  const backend = backendOf(name);
+  if (backend !== null && !existsSync(join(backend, ".env"))) {
+    copyFileSync(join(backend, ".env.example"), join(backend, ".env"));
+  }
 }
 
 async function writeEnv(name) {
@@ -344,6 +358,7 @@ async function start(name) {
   checkRequirements(name);
   mkdirSync(runDirectory, { recursive: true });
   await install(name);
+  writeBackendEnv(name);
   const url = await writeEnv(name);
 
   const stop = new AbortController();
@@ -454,6 +469,11 @@ async function reset(name) {
   await stop(name);
   deleteVolumes(name);
   rmSync(join(folderOf(name), ".env"), { force: true });
+  const backend = backendOf(name);
+  if (backend !== null) {
+    rmSync(join(backend, ".env"), { force: true });
+    rmSync(join(backend, "reports.db"), { force: true });
+  }
   console.log(`The data and the .env file of ${name} are deleted.`);
   return 0;
 }
