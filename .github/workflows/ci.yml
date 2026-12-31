@@ -20,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        example: [minimal, customer-portal, requests, ai-assistant, python-backend]
+        example: [minimal, customer-portal, requests, sales-dashboard, ai-assistant, python-backend]
         include:
           - example: python-backend
             folder: python-backend/frontend
