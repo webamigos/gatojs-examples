@@ -1,12 +1,82 @@
 # Sales Dashboard
 
-A Next.js app built on **GatoJS**: sign-in and invitations (better-auth), organizations
-(`MULTI_ORG`), user management, account, dashboard and the modules listed in `.gato/state.json`.
+A dashboard with one feature of its own: the sales of a company with five branches. You choose a period and a branch, and see three numbers with their trend and the change since the period before, a chart of revenue by branch, and two rankings. Owners and admins see every branch, a branch manager sees only their own. Module: `charts`.
 
-Stack: Next.js 16 · React 19 · TypeScript · Tailwind v4 · shadcn/ui (base-ui) · Prisma 7 + PostgreSQL ·
-better-auth · next-intl (languages: `locales` in `.gato/state.json`) · Vitest · Playwright. Node 22 (`.nvmrc`).
+## Screenshots
 
-Documentation: https://docs.gatojs.com. It describes the latest GatoJS version; the project's version is in `.gato/state.json`.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/sales-dark.png">
+  <img src="docs/screenshots/sales-light.png" alt="The Sales page of the owner: revenue, orders and average order value with their trends, and a chart of revenue by branch and week" width="720">
+</picture>
+
+_The Sales page of the owner: revenue, orders and average order value with their trends, and a chart of revenue by branch and week._
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/sales-lists-dark.png">
+  <img src="docs/screenshots/sales-lists-light.png" alt="The lower part of the page: revenue by branch, where each name opens the page of this branch, and the five best products" width="720">
+</picture>
+
+_The lower part of the page: revenue by branch, where each name opens the page of this branch, and the five best products._
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/branch-manager-dark.png">
+  <img src="docs/screenshots/branch-manager-light.png" alt="The same page for Pavel, who manages Station Road: only this branch, without a choice of the branch" width="720">
+</picture>
+
+_The same page for Pavel, who manages Station Road: only this branch, without a choice of the branch._
+
+## Start this example
+
+From the root of the repository:
+
+```bash
+npm start sales-dashboard
+```
+
+Or in this folder, without the script of the repository:
+
+```bash
+npm install
+npm run dev:local
+npm run seed:demo   # in a second terminal, when the app runs
+```
+
+The demo company is Orlefen Home, a shop with furniture and things for the home. It has 14 months of sales up to today. A later start adds the days since the last one. Accounts (local only, password `demo-password`):
+
+| Account              | Person          | Role in Orlefen Home | What they see                                     |
+| -------------------- | --------------- | -------------------- | ------------------------------------------------- |
+| `admin@example.com`  | Marta Lindqvist | owner                | Every branch; manages users                       |
+| `tomas@example.com`  | Tomas Berger    | admin                | Every branch                                      |
+| `ingrid@example.com` | Ingrid Solberg  | member               | Only Harbour, their branch                        |
+| `pavel@example.com`  | Pavel Novotny   | member               | Only Station Road, their branch, which is falling |
+
+## What to look at
+
+- **The period and the branch are in the address.** Sign in as `admin@example.com`, open **Sales** and change both. Copy the address: another person with the same rights sees the same page.
+- **One branch is falling.** Choose "Last 90 days". Station Road is the last one in **Revenue by branch**. Choose it, then "Own range" from the first month: the columns get lower over the year.
+- **Days, weeks and months.** The chart shows days for up to 31 days, weeks for up to 183 days, and months for a longer period.
+- **Nothing to compare with.** Choose "This year". The demo has no full year before it, so the page says "Nothing to compare with" and does not show a growth that never happened.
+- **A manager sees one branch.** Sign in as `pavel@example.com`. Put the id of another branch in the address (`?branch=…`): the page still shows only Station Road.
+- **The empty state.** Choose an own range from before the demo data.
+- The feature was started with `npx gato new feature sales`. Everything it owns is in `src/features/sales/`, one page and one Prisma file.
+- The tiles, the chart, the lists and the choice of the period come from the module `charts` (`npx gato add charts`). How they work: [Charts](https://docs.gatojs.com/modules/charts).
+
+| File                                                              | What it does                                                                                      |
+| ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `src/app/[locale]/(app)/sales/page.tsx`                           | The page: the filters, the tiles, the chart and the lists                                         |
+| `src/features/sales/module.ts`                                    | The menu entry and the permission to see every branch                                             |
+| `src/features/sales/services/branch-scope.ts`, `sale-scope.ts`    | Who sees which branches and sales, in one place (`defineDataScope`)                               |
+| `src/features/sales/services/queries/get-sales-overview-query.ts` | All numbers of the page                                                                           |
+| `src/features/sales/services/sales-sums.ts`                       | Sums and rankings with Prisma, through the scope                                                  |
+| `src/features/sales/services/sales-by-step.ts`                    | Sums by day, week or month in SQL, only for the branches that the scope gave                      |
+| `src/features/sales/contracts/sales-filters.ts`                   | Reads the period and the branch from the address; a wrong value is ignored                        |
+| `src/features/sales/chart-step.ts`, `revenue-series.ts`           | Days, weeks or months; one series for each branch                                                 |
+| `src/features/sales/__tests__/`                                   | Unit and integration tests, also for a manager with a foreign branch id and for two organizations |
+| `scripts/lib/demo-sales-plan.ts`                                  | The demo sales: always the same for the same days                                                 |
+| `prisma/schema/sales.prisma`                                      | The tables `Branch` and `Sale`                                                                    |
+| `projectModules` in `.gato/state.json`                            | How GatoJS knows the feature                                                                      |
+
+The rest of this file is the README of every GatoJS project.
 
 ## Getting started
 
