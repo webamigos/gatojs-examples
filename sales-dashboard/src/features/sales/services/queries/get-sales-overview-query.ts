@@ -7,6 +7,7 @@ import type { OrgContext } from "@/shared/lib/auth/org-context";
 import { requireModuleAccess } from "@/shared/lib/auth/require-module-access";
 import { compareDecimals } from "@/shared/lib/numbers";
 import { prisma } from "@/shared/lib/prisma";
+import { branchColors } from "../../branch-colors";
 import { chartStepOf } from "../../chart-step";
 import type {
   BranchName,
@@ -111,7 +112,13 @@ export async function getSalesOverviewQuery({
       previous: compared?.averageOrder ?? null,
       trend: trendOf(({ averageOrder }) => averageOrder, null),
     },
-    series: revenueSeries(period, step, bestBranches, branchRows),
+    series: revenueSeries(
+      period,
+      step,
+      bestBranches,
+      branchRows,
+      branchColors(branches),
+    ),
     bestBranches,
     bestProducts: products,
   };

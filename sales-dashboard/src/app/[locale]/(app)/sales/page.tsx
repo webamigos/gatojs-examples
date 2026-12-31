@@ -48,17 +48,10 @@ export default async function SalesPage({
       {branches.length === 0 && (
         <p className="text-sm text-muted-foreground">{t("no-branch")}</p>
       )}
-      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-end [&>div]:flex-wrap">
-        <PeriodFilter pathname={SALES_PATH} chosen={chosen} />
-        {hasChoice && (
-          <BranchFilter
-            branches={branches}
-            chosen={branch}
-            className={chosen.choice === "custom" ? "sm:mb-5" : undefined}
-          />
-        )}
-      </div>
-      <div className="grid gap-4 lg:grid-cols-3">
+      <PeriodFilter pathname={SALES_PATH} chosen={chosen}>
+        {hasChoice && <BranchFilter branches={branches} chosen={branch} />}
+      </PeriodFilter>
+      <div className="grid gap-4 md:grid-cols-3">
         <StatTile
           label={t("revenue")}
           {...overview.revenue}
