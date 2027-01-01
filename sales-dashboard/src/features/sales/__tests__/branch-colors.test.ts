@@ -1,3 +1,4 @@
+import { fc, test } from "@fast-check/vitest";
 import { describe, expect, it } from "vitest";
 import { branchColors } from "../branch-colors";
 
@@ -26,4 +27,18 @@ describe("branchColors", () => {
   it("has no colors without branches", () => {
     expect([...branchColors([])]).toEqual([]);
   });
+
+  test.prop([fc.uniqueArray(fc.uuid(), { minLength: 1, maxLength: 12 })])(
+    "gives each of the first six branches its own color, whatever branches come after them",
+    (ids) => {
+      const colors = branchColors(ids.map((id) => ({ id, name: id })));
+      const ofFirstSix = branchColors(
+        ids.slice(0, 6).map((id) => ({ id, name: id })),
+      );
+
+      expect([...colors.keys()]).toEqual(ids.slice(0, 6));
+      expect(new Set(colors.values()).size).toBe(colors.size);
+      expect([...colors]).toEqual([...ofFirstSix]);
+    },
+  );
 });
