@@ -8,7 +8,6 @@ import {
   SelectTrigger,
 } from "@/components/ui/select";
 import { useListUrlParams } from "@/shared/hooks/use-list-url-params";
-import { cn } from "@/shared/lib/utils";
 import type { BranchName } from "../contracts/sales.types";
 import { SALES_PATH } from "../sales-address";
 
@@ -17,14 +16,9 @@ const EVERY_BRANCH = "all";
 interface BranchFilterProps {
   branches: readonly BranchName[];
   chosen: BranchName | null;
-  className?: string;
 }
 
-export function BranchFilter({
-  branches,
-  chosen,
-  className,
-}: BranchFilterProps) {
+export function BranchFilter({ branches, chosen }: BranchFilterProps) {
   const t = useTranslations("sales");
   const { setFilter } = useListUrlParams(SALES_PATH);
 
@@ -35,10 +29,7 @@ export function BranchFilter({
     >
       <SelectTrigger
         aria-label={t("branch")}
-        className={cn(
-          "w-full sm:w-44 pointer-coarse:data-[size=default]:h-10",
-          className,
-        )}
+        className="w-full sm:w-44 pointer-coarse:data-[size=default]:h-10"
       >
         <span className="min-w-0 truncate">
           {chosen?.name ?? t("branch-all")}

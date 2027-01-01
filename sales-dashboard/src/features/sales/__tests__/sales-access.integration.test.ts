@@ -52,7 +52,12 @@ function onlyHarbour(): SalesOverview {
       trend: ["100.00", null],
     },
     series: [
-      { key: world.harbour.id, label: "Harbour", values: ["100.00", 0] },
+      {
+        key: world.harbour.id,
+        label: "Harbour",
+        color: 1,
+        values: ["100.00", 0],
+      },
     ],
     bestBranches: [
       { id: world.harbour.id, name: "Harbour", revenue: "100.00" },
@@ -101,6 +106,7 @@ describe("two organizations", () => {
         {
           key: world.globexHarbour.id,
           label: "Harbour",
+          color: 1,
           values: ["7000.00", 0],
         },
       ],

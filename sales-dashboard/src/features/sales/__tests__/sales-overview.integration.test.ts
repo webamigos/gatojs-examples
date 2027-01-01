@@ -251,11 +251,13 @@ describe("branches and products", () => {
       {
         key: world.oldMill.id,
         label: "Old Mill",
+        color: 2,
         values: [0, "1000.00", 0],
       },
       {
         key: world.harbour.id,
         label: "Harbour",
+        color: 1,
         values: ["50.00", 0, "40.00"],
       },
     ]);
@@ -363,6 +365,7 @@ describe("a chosen branch", () => {
         {
           key: world.harbour.id,
           label: "Harbour",
+          color: 1,
           values: ["100.00", 0, 0],
         },
       ],

@@ -1,6 +1,7 @@
 import type { ChosenPeriod } from "@/features/charts/chosen-period";
 import type { ChartValue } from "@/features/charts/contracts/chart-value";
 import type { Period } from "@/features/charts/periods";
+import type { ChartColor } from "@/features/charts/plotted-series";
 import type { Step } from "@/features/charts/steps";
 
 export interface SalesFilters {
@@ -42,6 +43,7 @@ export interface ProductRevenue {
 export interface RevenueSeries {
   key: string;
   label: string;
+  color?: ChartColor;
   values: ChartValue[];
 }
 
